@@ -44,6 +44,9 @@
                         <DataTrigger Binding="{Binding IsCopied}" Value="True">
                             <Setter Property="Background" Value="LightGreen"></Setter>
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding AgentName}" Value="NULL">
+                            <Setter Property="Background" Value="LightPink"></Setter>
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
@@ -64,6 +67,7 @@
                 <DataGridTextColumn Header="Юг 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="График" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </DataGrid.Columns>
         </DataGrid>

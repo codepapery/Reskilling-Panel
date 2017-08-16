@@ -59,13 +59,43 @@ namespace Reskilling_Panel
                 ListWorker = new List<Worker>();
                 foreach (DataRow row in edi.tb.Rows)
                     SearchAndAddWorker(row);
+
+                edi.filename = CSettings.sNameList[3];
+                if (!edi.Connection())
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                if (!edi.ImportTable(CSettings.sNameList[4]))
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                DataColumnCollection dcc = edi.tb.Columns;
+                int idxColName = dcc.IndexOf("ФИО"), idxColLogins = dcc.IndexOf("Login Name");
+                foreach (DataRow row in edi.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.FullName == row[idxColName].ToString());
+                    if (idx != -1)
+                        ListWorker[idx].AgentName = row[idxColLogins].ToString();
+                }
+
                 DGWorker.ItemsSource = ListWorker;
             }
         }
 
         private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            int index = DGWorker.CurrentCell.Column.DisplayIndex;
+            if (index > 1) return;
 
+            Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
+            if (SelectedWorker.AgentName != "NULL")
+            {
+                SelectedWorker.IsCopied = true;
+                Clipboard.SetText(SelectedWorker.AgentName);
+                lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+            }
         }
 
         private void SearchAndAddWorker(DataRow row)
