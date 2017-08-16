@@ -24,5 +24,19 @@ namespace Reskilling_Panel
         {
             InitializeComponent();
         }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (((MenuItem)sender).Header.ToString() == "Выход")
+                Application.Current.Shutdown();
+
+            if (((MenuItem)sender).Header.ToString() == "О программе")
+                MessageBox.Show("Панель рескиллинга для 09/009.\nАвтор: Маторыкин С.А.", "О программе");
+        }
+
+        private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+
+        }
     }
 }

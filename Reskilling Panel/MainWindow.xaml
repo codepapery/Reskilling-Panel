@@ -5,8 +5,62 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Reskilling_Panel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="350" Width="525">
-    <Grid>
-        
-    </Grid>
+        Title="Панель для рескиллинга" MinHeight="540" Height="547.368" MinWidth="830" Width="831.579">
+    <DockPanel LastChildFill="True">
+        <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
+            <MenuItem Header="Настройки" Height="25" Width="74" Click="MenuItem_Click"/>
+            <MenuItem Header="Извлечь данные" Height="25" Width="109">
+                <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
+                <MenuItem Header="На завтра" Click="MenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="Выход" Height="25" Width="51" Click="MenuItem_Click"/>
+            <MenuItem Header="О программе" Height="25" Width="89" Click="MenuItem_Click"/>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom" Margin="5,5,5,0" Height="30">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                            <ColumnDefinition Width="auto"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <TextBlock x:Name="lefttxtblock"/>
+            <StatusBarItem Grid.Column="1">
+                <TextBlock x:Name="righttxtblock"/>
+            </StatusBarItem>
+        </StatusBar>
+        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCopied}" Value="True">
+                            <Setter Property="Background" Value="LightGreen"></Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
+                <DataGridTextColumn Header="Agent Name" IsReadOnly="True" Binding="{Binding Path=AgentName}" />
+                <DataGridTextColumn Header="Центр 009" IsReadOnly="True" Binding="{Binding Path=Appoint[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Центр 09" IsReadOnly="True" Binding="{Binding Path=Appoint[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="СЗ 009" IsReadOnly="True" Binding="{Binding Path=Appoint[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="СЗ 09" IsReadOnly="True" Binding="{Binding Path=Appoint[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Сибирь 009" IsReadOnly="True" Binding="{Binding Path=Appoint[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Сибирь 09" IsReadOnly="True" Binding="{Binding Path=Appoint[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Урал 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Урал 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Волга 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Волга 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Юг 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Юг 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="ДВ 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="ДВ 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="График" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
 </Window>
