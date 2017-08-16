@@ -1,17 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Reskilling_Panel
 {
@@ -20,13 +10,29 @@ namespace Reskilling_Panel
     /// </summary>
     public partial class MainWindow : Window
     {
+        private SettingsStruct CSettings;
+
         public MainWindow()
         {
             InitializeComponent();
+            CSettings.Init();
+            lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
+            righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
+            if (((MenuItem)sender).Header.ToString() == "Настройки")
+            {
+                SettingsWindow wSettings = new SettingsWindow(CSettings);
+                wSettings.ShowDialog();
+                if (wSettings.DialogResult == true)
+                {
+                    CSettings = wSettings.InternalSet;
+                    lefttxtblock.Text = FileOperation.SaveSettings(CSettings);
+                }
+            }
+
             if (((MenuItem)sender).Header.ToString() == "Выход")
                 Application.Current.Shutdown();
 
