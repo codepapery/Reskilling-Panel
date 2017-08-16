@@ -80,6 +80,18 @@ namespace Reskilling_Panel
                         ListWorker[idx].AgentName = row[idxColLogins].ToString();
                 }
 
+                edi.filename = CSettings.sNameList[3];
+                if (!edi.Connection())
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                if (!edi.ImportTable("Обучение$"))
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+
                 DGWorker.ItemsSource = ListWorker;
             }
         }

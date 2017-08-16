@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace Reskilling_Panel
@@ -6,6 +6,8 @@ namespace Reskilling_Panel
     class Worker : INotifyPropertyChanged
     {
         private string mSchedule;
+        private List<string> mDirections;
+        private List<string> Training;
         private bool mIsCopied;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
@@ -15,6 +17,15 @@ namespace Reskilling_Panel
             set
             {
                 mSchedule = value;
+                OnPropertyChanged("Schedule");
+            }
+        }
+        public List<string> Directions
+        {
+            get { return mDirections; }
+            set
+            {
+                mDirections = value;
                 OnPropertyChanged("Schedule");
             }
         }
@@ -57,6 +68,8 @@ namespace Reskilling_Panel
             this.Schedule = Schedule;
             AgentName = "NULL";
             IsCopied = false;
+            Directions = new List<string>();
+            Training = new List<string>();
             //CalculatingFRV();
         }
 

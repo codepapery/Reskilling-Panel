@@ -32,6 +32,11 @@
                 <TextBlock x:Name="righttxtblock"/>
             </StatusBarItem>
         </StatusBar>
+        <StackPanel DockPanel.Dock="Left">
+            <GroupBox Margin="5,5,5,0" Header="Фильтры">
+      
+            </GroupBox>
+        </StackPanel>
         <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>
                 <Style TargetType="DataGridCell" x:Key="grayCell">
@@ -53,21 +58,21 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
                 <DataGridTextColumn Header="Agent Name" IsReadOnly="True" Binding="{Binding Path=AgentName}" />
-                <DataGridTextColumn Header="Центр 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Центр 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="СЗ 009" IsReadOnly="True" Binding="{Binding Path=Appoint[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="СЗ 09" IsReadOnly="True" Binding="{Binding Path=Appoint[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Сибирь 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Сибирь 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Урал 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Урал 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Волга 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Волга 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Юг 009" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Юг 09" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Appoint[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Центр 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Центр 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="СЗ 009" IsReadOnly="True" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="СЗ 09" IsReadOnly="True" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Сибирь 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Сибирь 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Урал 009" IsReadOnly="True" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Урал 09" IsReadOnly="True" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Волга 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Волга 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Юг 009" IsReadOnly="True" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="Юг 09" IsReadOnly="True" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="График" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </DataGrid.Columns>
         </DataGrid>
