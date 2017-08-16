@@ -51,7 +51,7 @@ namespace Reskilling_Panel
             }
         }
 
-        public Worker(string FullName, string Position, string Schedule)
+        public Worker(string FullName, string Schedule)
         {
             this.FullName = FullName;
             this.Schedule = Schedule;
