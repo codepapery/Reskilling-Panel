@@ -44,7 +44,7 @@
                 </Grid>
             </GroupBox>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="2" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>
                 <Style TargetType="DataGridCell" x:Key="grayCell">
                     <Setter Property="Background" Value="LightGray" />
@@ -63,8 +63,8 @@
                 </Style>
             </DataGrid.RowStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
                 <DataGridTextColumn Header="Agent Name" IsReadOnly="True" Binding="{Binding Path=AgentName}" />
+                <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
                 <DataGridTextColumn Header="Центр 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="Центр 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="СЗ 009" IsReadOnly="True" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
