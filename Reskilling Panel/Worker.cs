@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace Reskilling_Panel
@@ -8,7 +9,7 @@ namespace Reskilling_Panel
         private string mSchedule;
         private List<string> mDirections;
         private List<string> Training;
-        private bool mIsCopied;
+        private bool mIsOnline;
         public bool[] InDirections;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
@@ -30,12 +31,12 @@ namespace Reskilling_Panel
                 OnPropertyChanged("Schedule");
             }
         }
-        public bool IsCopied
+        public bool IsOnline
         {
-            get { return mIsCopied; }
+            get { return mIsOnline; }
             set
             {
-                mIsCopied = value;
+                mIsOnline = value;
                 OnPropertyChanged("isCopied");
             }
         }
@@ -68,7 +69,7 @@ namespace Reskilling_Panel
             this.FullName = FullName;
             this.Schedule = Schedule;
             AgentName = "NULL";
-            IsCopied = false;
+            IsOnline = false;
             Directions = new List<string>();
             Training = new List<string>();
             InDirections = new bool[15];
@@ -88,6 +89,11 @@ namespace Reskilling_Panel
                                 "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"};
             for (int i = 0; i < direct.Length; i++)
                 if (direct[i] == directname) InDirections[i] = true;
+        }
+
+        public void ClearInDirections()
+        {
+            Array.Clear(InDirections, 0, InDirections.Length);
         }
 
         public void ToDirections()

@@ -121,6 +121,23 @@ namespace Reskilling_Panel
                 foreach (Worker w in ListWorker)
                     w.ToDirections();
 
+                edi.filename = "agentskill.xlsx";
+                if (!edi.Connection())
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                if (!edi.ImportTable("Agent Skill Group$"))
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                foreach (DataRow row in edi.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
+                    if (idx != -1) ListWorker[idx].IsOnline = true;
+                }
+
                 DGWorker.ItemsSource = ListWorker;
             }
         }
@@ -133,7 +150,6 @@ namespace Reskilling_Panel
             Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
             if (SelectedWorker.AgentName != "NULL")
             {
-                SelectedWorker.IsCopied = true;
                 Clipboard.SetText(SelectedWorker.AgentName);
                 lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
             }
