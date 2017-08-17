@@ -118,8 +118,6 @@ namespace Reskilling_Panel
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
                 }
-                foreach (Worker w in ListWorker)
-                    w.ToDirections();
 
                 edi.filename = "agentskill.xlsx";
                 if (!edi.Connection())
@@ -135,8 +133,19 @@ namespace Reskilling_Panel
                 foreach (DataRow row in edi.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
-                    if (idx != -1) ListWorker[idx].IsOnline = true;
+                    if (idx != -1)
+                    {
+                        ListWorker[idx].IsOnline = true;
+                        ListWorker[idx].ClearInDirections();
+                    }
                 }
+                foreach (DataRow row in edi.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
+                    if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());
+                }
+                foreach (Worker w in ListWorker)
+                    w.ToDirections();
 
                 DGWorker.ItemsSource = ListWorker;
             }
