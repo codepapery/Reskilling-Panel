@@ -9,6 +9,7 @@ namespace Reskilling_Panel
         private List<string> mDirections;
         private List<string> Training;
         private bool mIsCopied;
+        public bool[] InDirections;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
         public string Schedule
@@ -70,7 +71,31 @@ namespace Reskilling_Panel
             IsCopied = false;
             Directions = new List<string>();
             Training = new List<string>();
+            InDirections = new bool[15];
             //CalculatingFRV();
+        }
+
+        public void AddTraining(string training)
+        {
+            Training.Add(training);
+        }
+
+        public void ToInDirections(string directname)
+        {
+            string[] direct = { "CCM.009_MRF_Siberia", "CCM.09_MRF_Siberia", "CCM.009_MRF_Ural", "CCM.09_MRF_Ural",
+                                "CCM.009_MRF_Volga", "CCM.09_MRF_Volga", "CCM.009_MRF_Centr", "CCM.09_MRF_Centr",
+                                "CCM.009_MRF_SZ", "CCM.09_MRF_SZ", "CCM.009_MRF_DV", "CCM.09_MRF_DV",
+                                "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"};
+            for (int i = 0; i < direct.Length; i++)
+                if (direct[i] == directname) InDirections[i] = true;
+        }
+
+        public void ToDirections()
+        {
+            Directions = Training;
+            for (int i = 0; i < InDirections.Length; i++)
+                if (InDirections[i] == true)
+                    Directions[i] = "1";
         }
 
         /*private void CalculatingFRV()

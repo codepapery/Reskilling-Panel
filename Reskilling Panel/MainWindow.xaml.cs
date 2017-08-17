@@ -91,6 +91,35 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = edi.ErrorMessage;
                     return;
                 }
+                foreach (DataRow row in edi.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
+                    if (idx != -1)
+                    {
+                        for (int i = 3; i < 18; i++)
+                            ListWorker[idx].AddTraining(row[i].ToString());
+                        ListWorker[idx].ToDirections();
+                    }
+                }
+
+                edi.filename = "agteam29.xlsx";
+                if (!edi.Connection())
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                if (!edi.ImportTable("agteam29$"))
+                {
+                    lefttxtblock.Text = edi.ErrorMessage;
+                    return;
+                }
+                foreach (DataRow row in edi.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
+                    if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
+                }
+                foreach (Worker w in ListWorker)
+                    w.ToDirections();
 
                 DGWorker.ItemsSource = ListWorker;
             }
