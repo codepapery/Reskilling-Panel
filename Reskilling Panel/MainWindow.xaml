@@ -40,7 +40,13 @@
                         <ColumnDefinition></ColumnDefinition>
                     </Grid.ColumnDefinitions>
                     <Label Grid.Column="0" Content="Логин активен?"/>
-                    <Button Grid.Column="1" Content="..." Width="25"/>
+                    <ComboBox Name="cbOnline" Grid.Column="1">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </Grid>
             </GroupBox>
         </StackPanel>

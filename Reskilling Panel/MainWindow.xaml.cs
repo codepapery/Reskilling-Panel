@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Windows;
 using System.Windows.Controls;
@@ -7,9 +8,6 @@ using System.Windows.Input;
 
 namespace Reskilling_Panel
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private SettingsStruct CSettings;
@@ -148,6 +146,7 @@ namespace Reskilling_Panel
                     w.ToDirections();
 
                 DGWorker.ItemsSource = ListWorker;
+                CreateFilters();
             }
         }
 
@@ -181,6 +180,16 @@ namespace Reskilling_Panel
             {
                 lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
             }
+        }
+
+        private void CreateFilters()
+        {
+            ObservableCollection<Item> OnlineFilter = new ObservableCollection<Item>()
+            {
+                new Item(){Text="Online", IsSelected=true},
+                new Item(){Text="Offline", IsSelected=true}
+            };
+            cbOnline.ItemsSource = OnlineFilter;
         }
     }
 }
