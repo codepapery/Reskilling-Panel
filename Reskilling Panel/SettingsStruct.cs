@@ -10,8 +10,8 @@ namespace Reskilling_Panel
         {
             if (sNameList == null)
             {
-                string[] sDefault = { "График.xlsx", "График$", "Оффлайн", "logins.xlsx", "Списки$",
-                "Тип 1", "Тип 2", "Тип 3", "Тип 4", "Тип 5", "Тип 6", "Тип 7" };
+                string[] sDefault = { "График 09 Август Рабочий.xlsx", "График$", "Статистика дня_Август.xlsx",
+                    "Списки$", "Обучение$", "agentskill.xlsx", "agteam29.xlsx" };
                 sNameList = new List<string>();
                 sNameList.AddRange(sDefault);
             }

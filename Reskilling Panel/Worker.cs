@@ -37,7 +37,7 @@ namespace Reskilling_Panel
             set
             {
                 mIsOnline = value;
-                OnPropertyChanged("isCopied");
+                OnPropertyChanged("isOnline");
             }
         }
 

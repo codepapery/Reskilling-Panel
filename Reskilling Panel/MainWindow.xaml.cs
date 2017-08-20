@@ -63,13 +63,13 @@ namespace Reskilling_Panel
                 foreach (DataRow row in edi.tb.Rows)
                     SearchAndAddWorker(row);
 
-                edi.filename = CSettings.sNameList[3];
+                edi.filename = CSettings.sNameList[2];
                 if (!edi.Connection())
                 {
                     lefttxtblock.Text = edi.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable(CSettings.sNameList[4]))
+                if (!edi.ImportTable(CSettings.sNameList[3]))
                 {
                     lefttxtblock.Text = edi.ErrorMessage;
                     return;
@@ -83,7 +83,7 @@ namespace Reskilling_Panel
                         ListWorker[idx].AgentName = row[idxColLogins].ToString();
                 }
 
-                edi.filename = CSettings.sNameList[3];
+                edi.filename = CSettings.sNameList[2];
                 if (!edi.Connection())
                 {
                     lefttxtblock.Text = edi.ErrorMessage;

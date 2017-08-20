@@ -26,19 +26,23 @@ namespace Reskilling_Panel
             InitializeComponent();
             InternalSet = ExternSet;
             tbSchedule.Text = ExternSet.sNameList[0];
-            tbNameListS.Text = ExternSet.sNameList[1];
-            tbArea.Text = ExternSet.sNameList[2];
-            tbLogins.Text = ExternSet.sNameList[3];
-            tbNameListL.Text = ExternSet.sNameList[4];
+            tbNameScheduleList.Text = ExternSet.sNameList[1];
+            tbStatistica.Text = ExternSet.sNameList[2];
+            tbNameList.Text = ExternSet.sNameList[3];
+            tbNameTrain.Text = ExternSet.sNameList[4];
+            tbAgSkillGroup.Text = ExternSet.sNameList[5];
+            tbAgTeam29.Text = ExternSet.sNameList[6];
         }
 
         private void Accept_Click(object sender, RoutedEventArgs e)
         {
             InternalSet.sNameList[0] = tbSchedule.Text;
-            InternalSet.sNameList[1] = tbNameListS.Text;
-            InternalSet.sNameList[2] = tbArea.Text;
-            InternalSet.sNameList[3] = tbLogins.Text;
-            InternalSet.sNameList[4] = tbNameListL.Text;
+            InternalSet.sNameList[1] = tbNameScheduleList.Text;
+            InternalSet.sNameList[2] = tbStatistica.Text;
+            InternalSet.sNameList[3] = tbNameList.Text;
+            InternalSet.sNameList[4] = tbNameTrain.Text;
+            InternalSet.sNameList[5] = tbAgSkillGroup.Text;
+            InternalSet.sNameList[6] = tbAgTeam29.Text;
             this.DialogResult = true;
         }
     }

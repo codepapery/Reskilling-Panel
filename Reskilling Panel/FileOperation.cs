@@ -16,7 +16,7 @@ namespace Reskilling_Panel
                     set.sNameList.Add(rdSettings.ReadLine());
                 }
                 rdSettings.Close();
-                if (set.sNameList.Count == 12)
+                if (set.sNameList.Count == 7)
                 {
                     return "";
                 }
