@@ -5,6 +5,7 @@ using System.Data;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace Reskilling_Panel
 {
@@ -19,6 +20,10 @@ namespace Reskilling_Panel
             CSettings.Init();
             lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
+            DispatcherTimer dtimer = new DispatcherTimer();
+            dtimer.Tick += new EventHandler(dispatcherTimer_Tick);
+            dtimer.Interval = new TimeSpan(0, 1, 0);
+            dtimer.Start();
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
@@ -190,6 +195,14 @@ namespace Reskilling_Panel
                 new Item(){Text="Offline", IsSelected=true}
             };
             cbOnline.ItemsSource = OnlineFilter;
+        }
+
+        private void dispatcherTimer_Tick(object sender, EventArgs e)
+        {
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes("agteam29.xlsx");
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes("agentskill.xlsx");
+            righttxtblock.Text = "Файл agteam29.xlsx: " + minutesFile1.ToString() + " минут назад";
+            righttxtblock.Text += "\nФайл agentskill.xlsx: " + minutesFile2.ToString() + " минут назад";
         }
     }
 }

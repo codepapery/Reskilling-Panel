@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 
 namespace Reskilling_Panel
 {
@@ -49,6 +50,14 @@ namespace Reskilling_Panel
                 wrSettings.WriteLine(str);
             wrSettings.Close();
             return "Настройки сохранены в файл: Reskilling.INI";
+        }
+
+        public static int GetLastUpdateFileInMinutes(string filename)
+        {
+            DateTime creation = File.GetCreationTime(filename);
+            DateTime current = DateTime.Now;
+            TimeSpan lastupdate = current - creation;
+            return (int)lastupdate.TotalMinutes;
         }
     }
 }
