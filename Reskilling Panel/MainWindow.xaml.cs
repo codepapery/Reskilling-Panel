@@ -13,12 +13,20 @@ namespace Reskilling_Panel
     {
         private SettingsStruct CSettings;
         private List<Worker> ListWorker;
+        private ExcelDataImport importSchedule;
+        private ExcelDataImport importStatistica;
+        private ExcelDataImport importAgSkill;
+        private ExcelDataImport importAgTeam29;
 
         public MainWindow()
         {
             InitializeComponent();
             CSettings.Init();
             lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
+            importSchedule = new ExcelDataImport(CSettings.sNameList[0]);
+            importStatistica = new ExcelDataImport(CSettings.sNameList[2]);
+            importAgSkill = new ExcelDataImport(CSettings.sNameList[5]);
+            importAgTeam29 = new ExcelDataImport(CSettings.sNameList[6]);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
             DispatcherTimer dtimer = new DispatcherTimer();
             dtimer.Tick += new EventHandler(dispatcherTimer_Tick);
@@ -47,54 +55,51 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
-                ExcelDataImport edi = new ExcelDataImport(CSettings.sNameList[0]);
-                if (!edi.Connection())
+                if (!importSchedule.Connection())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importSchedule.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable(CSettings.sNameList[1]))
+                if (!importSchedule.ImportTable(CSettings.sNameList[1]))
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importSchedule.ErrorMessage;
                     return;
                 }
 
                 ListWorker = new List<Worker>();
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importSchedule.tb.Rows)
                     SearchAndAddWorker(row);
 
-                edi.filename = CSettings.sNameList[2];
-                if (!edi.Connection())
+                if (!importStatistica.Connection())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable(CSettings.sNameList[3]))
+                if (!importStatistica.ImportTable(CSettings.sNameList[3]))
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
                     return;
                 }
-                DataColumnCollection dcc = edi.tb.Columns;
+                DataColumnCollection dcc = importStatistica.tb.Columns;
                 int idxColName = dcc.IndexOf("ФИО"), idxColLogins = dcc.IndexOf("Login Name");
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importStatistica.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.FullName == row[idxColName].ToString());
                     if (idx != -1)
                         ListWorker[idx].AgentName = row[idxColLogins].ToString();
                 }
 
-                edi.filename = CSettings.sNameList[2];
-                if (!edi.Connection())
+                if (!importStatistica.Connection())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable("Обучение$"))
+                if (!importStatistica.ImportTable(CSettings.sNameList[4]))
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
                     return;
                 }
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importStatistica.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
                     if (idx != -1)
@@ -105,35 +110,33 @@ namespace Reskilling_Panel
                     }
                 }
 
-                edi.filename = "agteam29.xlsx";
-                if (!edi.Connection())
+                if (!importAgTeam29.Connection())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable("agteam29$"))
+                if (!importAgTeam29.ImportTable())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
                     return;
                 }
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importAgTeam29.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
                 }
 
-                edi.filename = "agentskill.xlsx";
-                if (!edi.Connection())
+                if (!importAgSkill.Connection())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importAgSkill.ErrorMessage;
                     return;
                 }
-                if (!edi.ImportTable("Agent Skill Group$"))
+                if (!importAgSkill.ImportTable())
                 {
-                    lefttxtblock.Text = edi.ErrorMessage;
+                    lefttxtblock.Text = importAgSkill.ErrorMessage;
                     return;
                 }
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importAgSkill.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
                     if (idx != -1)
@@ -142,7 +145,7 @@ namespace Reskilling_Panel
                         ListWorker[idx].ClearInDirections();
                     }
                 }
-                foreach (DataRow row in edi.tb.Rows)
+                foreach (DataRow row in importAgSkill.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());

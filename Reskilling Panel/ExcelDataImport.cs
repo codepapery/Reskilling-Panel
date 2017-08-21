@@ -8,7 +8,7 @@ namespace Reskilling_Panel
     {
         private DataSet ds;
         private OleDbConnection cn;
-        public string filename;
+        private string filename;
         public string ErrorMessage;
         public DataTable tb;
 
@@ -52,8 +52,16 @@ namespace Reskilling_Panel
             return true;
         }
 
-        public bool ImportTable(string NameSheet)
+        public bool ImportTable(string NameSheet = "")
         {
+            if(NameSheet == "")
+            {
+                // Получаем спискок листов в файле
+                DataTable schemaTable =
+                    cn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables,
+                            new object[] { null, null, null, "TABLE" });
+                NameSheet = schemaTable.Rows[0].ItemArray[2].ToString();
+            }
             // Выбираем все данные с листа
             string select = $"SELECT * FROM [{NameSheet}]";   //$"SELECT * FROM [{NameSheet}A5:AE7]"
             OleDbDataAdapter ad = new OleDbDataAdapter(select, cn);
