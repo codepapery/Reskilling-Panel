@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Data;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,6 +12,7 @@ namespace Reskilling_Panel
     {
         private SettingsStruct CSettings;
         private List<Worker> ListWorker;
+        private List<Worker> FilteredListWorker;
         private ExcelDataImport importSchedule;
         private ExcelDataImport importStatistica;
         private ExcelDataImport importAgSkill;
@@ -155,9 +155,10 @@ namespace Reskilling_Panel
                     if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());
                 }
                 foreach (Worker w in ListWorker)
-                    w.ToDirections();
+                    w.ToDirections(true);
 
-                DGWorker.ItemsSource = ListWorker;
+                FilteredListWorker = ListWorker;
+                DGWorker.ItemsSource = FilteredListWorker;
                 CreateFilters();
             }
         }
@@ -196,13 +197,20 @@ namespace Reskilling_Panel
 
         private void CreateFilters()
         {
-            ObservableCollection<Item> OnlineFilter = new ObservableCollection<Item>()
-            {
-                new Item(){Text="Online", IsSelected=true},
-                new Item(){Text="Offline", IsSelected=true}
-            };
-            cbOnline.ItemsSource = OnlineFilter;
-            cbOnline.ItemsSource = Worker.FilterMask_009_MRF_Siberia;
+            cbOnline.ItemsSource = Worker.OnlineFilter;
+            cbSiberia009.ItemsSource = Worker.FilterMask_009_MRF_Siberia;
+            cbSiberia09.ItemsSource = Worker.FilterMask_09_MRF_Siberia;
+            cbUral009.ItemsSource = Worker.FilterMask_009_MRF_Ural;
+            cbUral09.ItemsSource = Worker.FilterMask_09_MRF_Ural;
+            cbVolga009.ItemsSource = Worker.FilterMask_009_MRF_Volga;
+            cbVolga09.ItemsSource = Worker.FilterMask_09_MRF_Volga;
+            cbCentr009.ItemsSource = Worker.FilterMask_009_MRF_Centr;
+            cbCentr09.ItemsSource = Worker.FilterMask_09_MRF_Centr;
+            cbDV009.ItemsSource = Worker.FilterMask_009_MRF_DV;
+            cbDV09.ItemsSource = Worker.FilterMask_09_MRF_DV;
+            cbSouth009.ItemsSource = Worker.FilterMask_009_MRF_South;
+            cbSouth09.ItemsSource = Worker.FilterMask_09_MRF_South;
+            cbTopaz.ItemsSource = Worker.FilterMask_TOPAZ;
         }
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)

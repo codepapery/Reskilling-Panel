@@ -44,7 +44,26 @@ namespace Reskilling_Panel
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        public static ObservableCollection<Item> OnlineFilter = new ObservableCollection<Item>()
+        {
+            new Item(){Text="Online", IsSelected=true},
+            new Item(){Text="Offline", IsSelected=true}
+        };
         public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_Siberia = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_Ural = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_Ural = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_Volga = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_Volga = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_Centr = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_Centr = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_SZ = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_SZ = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_DV = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_DV = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_TOPAZ = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_South = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_09_MRF_South = new ObservableCollection<Item>();
 
         protected void OnPropertyChanged(string propertyName)
         {
@@ -99,18 +118,68 @@ namespace Reskilling_Panel
             Array.Clear(InDirections, 0, InDirections.Length);
         }
 
-        public void ToDirections()
+        public void ToDirections(bool flag_addfilter = false)
         {
             Directions = Training;
             for (int i = 0; i < InDirections.Length; i++)
                 if (InDirections[i] == true)
                     Directions[i] = "1";
-            if (Directions.Count != 0)
-            {
-                Item ForFilter = new Item() { Text = Directions[0], IsSelected = true };
-                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_Siberia.Add(ForFilter);
-            }
+            if(flag_addfilter)
+                if (Directions.Count != 0)
+                {
+                    Item ForFilter = new Item() { Text = Directions[0], IsSelected = true };
+                    if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_Siberia.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[1], IsSelected = true };
+                    if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_Siberia.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[2], IsSelected = true };
+                    if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_Ural.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[3], IsSelected = true };
+                    if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_Ural.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[4], IsSelected = true };
+                    if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_Volga.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[5], IsSelected = true };
+                    if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_Volga.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[6], IsSelected = true };
+                    if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_Centr.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[7], IsSelected = true };
+                    if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_Centr.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[8], IsSelected = true };
+                    if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_SZ.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[9], IsSelected = true };
+                    if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_SZ.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[10], IsSelected = true };
+                    if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_DV.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[11], IsSelected = true };
+                    if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_DV.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[12], IsSelected = true };
+                    if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
+                        FilterMask_TOPAZ.Add(ForFilter);
+
+                    ForFilter = new Item() { Text = Directions[13], IsSelected = true };
+                    if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
+                        FilterMask_009_MRF_South.Add(ForFilter);
+                    ForFilter = new Item() { Text = Directions[14], IsSelected = true };
+                    if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
+                        FilterMask_09_MRF_South.Add(ForFilter);
+                }
         }
 
         /*private void CalculatingFRV()

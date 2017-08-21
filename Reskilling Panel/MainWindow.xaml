@@ -38,9 +38,143 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition></ColumnDefinition>
                         <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="Логин активен?"/>
-                    <ComboBox Name="cbOnline" Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Label Grid.Column="0" Grid.Row="0" Content="Логин активен?"/>
+                    <ComboBox Name="cbOnline" Grid.Column="1" Grid.Row="0" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="0" Content="TOPAZ"/>
+                    <ComboBox Name="cbTopaz" Grid.Column="3" Grid.Row="0" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="1" Content="Сибирь 009"/>
+                    <ComboBox Name="cbSiberia009" Grid.Column="1" Grid.Row="1" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="1" Content="Сибирь 09"/>
+                    <ComboBox Name="cbSiberia09" Grid.Column="3" Grid.Row="1" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="2" Content="Урал 009"/>
+                    <ComboBox Name="cbUral009" Grid.Column="1" Grid.Row="2" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="2" Content="Урал 09"/>
+                    <ComboBox Name="cbUral09" Grid.Column="3" Grid.Row="2" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="3" Content="Волга 009"/>
+                    <ComboBox Name="cbVolga009" Grid.Column="1" Grid.Row="3" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="3" Content="Волга 09"/>
+                    <ComboBox Name="cbVolga09" Grid.Column="3" Grid.Row="3" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="4" Content="Центр 009"/>
+                    <ComboBox Name="cbCentr009" Grid.Column="1" Grid.Row="4" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="4" Content="Центр 09"/>
+                    <ComboBox Name="cbCentr09" Grid.Column="3" Grid.Row="4" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="5" Content="СЗ 009"/>
+                    <ComboBox Name="cbSZ009" Grid.Column="1" Grid.Row="5" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="5" Content="СЗ 09"/>
+                    <ComboBox Name="cbSZ09" Grid.Column="3" Grid.Row="5" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="6" Content="ДВ 009"/>
+                    <ComboBox Name="cbDV009" Grid.Column="1" Grid.Row="6" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="6" Content="ДВ 09"/>
+                    <ComboBox Name="cbDV09" Grid.Column="3" Grid.Row="6" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="7" Content="Юг 009"/>
+                    <ComboBox Name="cbSouth009" Grid.Column="1" Grid.Row="7" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="7" Content="Юг 09"/>
+                    <ComboBox Name="cbSouth09" Grid.Column="3" Grid.Row="7" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
