@@ -1,47 +1,50 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 
 namespace Reskilling_Panel
 {
     class Worker : INotifyPropertyChanged
     {
-        private string mSchedule;
-        private List<string> mDirections;
+        private string _Schedule;
+        private List<string> _Directions;
         private List<string> Training;
-        private bool mIsOnline;
+        private bool _IsOnline;
         public bool[] InDirections;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
         public string Schedule
         {
-            get { return mSchedule; }
+            get { return _Schedule; }
             set
             {
-                mSchedule = value;
+                _Schedule = value;
                 OnPropertyChanged("Schedule");
             }
         }
         public List<string> Directions
         {
-            get { return mDirections; }
+            get { return _Directions; }
             set
             {
-                mDirections = value;
+                _Directions = value;
                 OnPropertyChanged("Schedule");
             }
         }
         public bool IsOnline
         {
-            get { return mIsOnline; }
+            get { return _IsOnline; }
             set
             {
-                mIsOnline = value;
+                _IsOnline = value;
                 OnPropertyChanged("isOnline");
             }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
+        public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
 
         protected void OnPropertyChanged(string propertyName)
         {
@@ -102,6 +105,12 @@ namespace Reskilling_Panel
             for (int i = 0; i < InDirections.Length; i++)
                 if (InDirections[i] == true)
                     Directions[i] = "1";
+            if (Directions.Count != 0)
+            {
+                Item ForFilter = new Item() { Text = Directions[0], IsSelected = true };
+                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
+                    FilterMask_009_MRF_Siberia.Add(ForFilter);
+            }
         }
 
         /*private void CalculatingFRV()

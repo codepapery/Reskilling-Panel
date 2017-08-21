@@ -43,6 +43,10 @@ namespace Reskilling_Panel
                 if (wSettings.DialogResult == true)
                 {
                     CSettings = wSettings.InternalSet;
+                    importSchedule.ChangeFile(CSettings.sNameList[0]);
+                    importStatistica.ChangeFile(CSettings.sNameList[2]);
+                    importAgSkill.ChangeFile(CSettings.sNameList[5]);
+                    importAgTeam29.ChangeFile(CSettings.sNameList[6]);
                     lefttxtblock.Text = FileOperation.SaveSettings(CSettings);
                 }
             }
@@ -198,6 +202,7 @@ namespace Reskilling_Panel
                 new Item(){Text="Offline", IsSelected=true}
             };
             cbOnline.ItemsSource = OnlineFilter;
+            cbOnline.ItemsSource = Worker.FilterMask_009_MRF_Siberia;
         }
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
@@ -206,6 +211,15 @@ namespace Reskilling_Panel
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes("agentskill.xlsx");
             righttxtblock.Text = "Файл agteam29.xlsx: " + minutesFile1.ToString() + " минут назад";
             righttxtblock.Text += "\nФайл agentskill.xlsx: " + minutesFile2.ToString() + " минут назад";
+        }
+
+        private void CheckBox_Click(object sender, RoutedEventArgs e)
+        {
+            ComboBox cmb = e.Source as ComboBox;
+            if (cmb != null)
+            {
+
+            }
         }
     }
 }

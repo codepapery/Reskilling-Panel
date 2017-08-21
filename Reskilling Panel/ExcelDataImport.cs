@@ -17,6 +17,11 @@ namespace Reskilling_Panel
             this.filename = @filename;
         }
 
+        public void ChangeFile(string filename)
+        {
+            this.filename = filename;
+        }
+
         public bool Connection()
         {
             // Строка подключения

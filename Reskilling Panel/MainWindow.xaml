@@ -43,7 +43,7 @@
                     <ComboBox Name="cbOnline" Grid.Column="1">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
-                                <CheckBox Content="{Binding Path=Text}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                                <CheckBox Content="{Binding Path=Text}" Click="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
