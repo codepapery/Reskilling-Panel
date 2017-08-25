@@ -197,7 +197,7 @@ namespace Reskilling_Panel
 
         private void CreateFilters()
         {
-            cbOnline.ItemsSource = Worker.OnlineFilter;
+            cbOnline.ItemsSource = Worker.FilterMask_Online;
             cbSiberia009.ItemsSource = Worker.FilterMask_009_MRF_Siberia;
             cbSiberia09.ItemsSource = Worker.FilterMask_09_MRF_Siberia;
             cbUral009.ItemsSource = Worker.FilterMask_009_MRF_Ural;
@@ -223,11 +223,85 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
-            ComboBox cmb = e.Source as ComboBox;
-            if (cmb != null)
-            {
+            CheckBox ckb = e.Source as CheckBox;
+            if (ckb != null)
+                switch (ckb.Name)
+                {
+                    case "ckOnline":
+                        ApplyNewFilter(cbOnline);
+                        break;
+                    case "ckTopaz":
+                        ApplyNewFilter(cbTopaz);
+                        break;
+                    case "ckSiberia009":
+                        ApplyNewFilter(cbSiberia009);
+                        break;
+                    case "ckSiberia09":
+                        ApplyNewFilter(cbSiberia09);
+                        break;
+                    case "ckUral009":
+                        ApplyNewFilter(cbUral009);
+                        break;
+                    case "ckUral09":
+                        ApplyNewFilter(cbUral09);
+                        break;
+                    case "ckVolga009":
+                        ApplyNewFilter(cbVolga009);
+                        break;
+                    case "ckVolga09":
+                        ApplyNewFilter(cbVolga09);
+                        break;
+                    case "ckCentr009":
+                        ApplyNewFilter(cbCentr009);
+                        break;
+                    case "ckCentr09":
+                        ApplyNewFilter(cbCentr09);
+                        break;
+                    case "ckSZ009":
+                        ApplyNewFilter(cbSZ009);
+                        break;
+                    case "ckSZ09":
+                        ApplyNewFilter(cbSZ09);
+                        break;
+                    case "ckDV009":
+                        ApplyNewFilter(cbDV009);
+                        break;
+                    case "ckDV09":
+                        ApplyNewFilter(cbDV09);
+                        break;
+                    case "ckSouth009":
+                        ApplyNewFilter(cbSouth009);
+                        break;
+                    case "ckSouth09":
+                        ApplyNewFilter(cbSouth09);
+                        break;
+                }
+        }
 
+        private void ApplyNewFilter(ComboBox cbb)
+        {
+            List<string> selectedItemsCaption = new List<string>();
+            List<Worker> wrkTemp = new List<Worker>();
+            foreach (Item item in cbb.Items)
+                if (item.IsSelected)
+                    selectedItemsCaption.Add(item.Text);
+            foreach (string s in selectedItemsCaption)
+            {
+                switch (cbb.Name)
+                {
+                    case "cbOnline":
+                        bool online = false;
+                        if (s == "Online") online = true;
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.IsOnline == online));
+                        break;
+                }
             }
+            Worker.ClearFilterMask();
+            foreach (Worker w in wrkTemp)
+                w.ToDirections(true);
+            FilteredListWorker = wrkTemp;
+            DGWorker.ItemsSource = null;
+            DGWorker.ItemsSource = FilteredListWorker;
         }
     }
 }

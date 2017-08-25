@@ -44,11 +44,7 @@ namespace Reskilling_Panel
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public static ObservableCollection<Item> OnlineFilter = new ObservableCollection<Item>()
-        {
-            new Item(){Text="Online", IsSelected=true},
-            new Item(){Text="Offline", IsSelected=true}
-        };
+        public static ObservableCollection<Item> FilterMask_Online = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_09_MRF_Siberia = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_Ural = new ObservableCollection<Item>();
@@ -124,7 +120,18 @@ namespace Reskilling_Panel
             for (int i = 0; i < InDirections.Length; i++)
                 if (InDirections[i] == true)
                     Directions[i] = "1";
-            if(flag_addfilter)
+            if (flag_addfilter)
+            {
+                if (IsOnline)
+                {
+                    if (FilterMask_Online.IndexOf(new Item() { Text = "Online", IsSelected = true }) == -1)
+                        FilterMask_Online.Add(new Item() { Text = "Online", IsSelected = true });
+                }
+                else
+                {
+                    if (FilterMask_Online.IndexOf(new Item() { Text = "Offline", IsSelected = true }) == -1)
+                        FilterMask_Online.Add(new Item() { Text = "Offline", IsSelected = true });
+                }
                 if (Directions.Count != 0)
                 {
                     Item ForFilter = new Item() { Text = Directions[0], IsSelected = true };
@@ -180,6 +187,28 @@ namespace Reskilling_Panel
                     if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
                         FilterMask_09_MRF_South.Add(ForFilter);
                 }
+            }
+  
+        }
+
+        public static void ClearFilterMask()
+        {
+            FilterMask_009_MRF_Centr.Clear();
+            FilterMask_009_MRF_DV.Clear();
+            FilterMask_009_MRF_Siberia.Clear();
+            FilterMask_009_MRF_South.Clear();
+            FilterMask_009_MRF_SZ.Clear();
+            FilterMask_009_MRF_Ural.Clear();
+            FilterMask_009_MRF_Volga.Clear();
+            FilterMask_09_MRF_Centr.Clear();
+            FilterMask_09_MRF_DV.Clear();
+            FilterMask_09_MRF_Siberia.Clear();
+            FilterMask_09_MRF_South.Clear();
+            FilterMask_09_MRF_SZ.Clear();
+            FilterMask_09_MRF_Ural.Clear();
+            FilterMask_09_MRF_Volga.Clear();
+            FilterMask_TOPAZ.Clear();
+            FilterMask_Online.Clear();
         }
 
         /*private void CalculatingFRV()
