@@ -8,13 +8,18 @@
         Title="Панель для рескиллинга" MinHeight="540" Height="547.368" MinWidth="830" Width="831.579">
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
-            <MenuItem Header="Настройки" Height="25" Width="74" Click="MenuItem_Click"/>
-            <MenuItem Header="Извлечь данные" Height="25" Width="109">
+            <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="Извлечь данные" Height="25">
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem Header="Выход" Height="25" Width="51" Click="MenuItem_Click"/>
-            <MenuItem Header="О программе" Height="25" Width="89" Click="MenuItem_Click"/>
+            <MenuItem Header="Обновить файлы отчетов" Height="25">
+                <MenuItem Header="Оба отчета" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+                <MenuItem Header="Отчет Agent Skill Group" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+                <MenuItem Header="Отчет Agteam29" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="Выход" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="О программе" Height="25" Click="MenuItem_Click"/>
         </Menu>
         <StatusBar DockPanel.Dock="Bottom" Margin="5,5,5,0" MinHeight="30">
             <StatusBar.ItemsPanel>
@@ -53,7 +58,7 @@
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
-                    <Label Grid.Column="0" Grid.Row="0" Content="Логин активен?"/>
+                    <Label Grid.Column="0" Grid.Row="0" Content="On/Off"/>
                     <ComboBox Name="cbOnline" Grid.Column="1" Grid.Row="0" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -220,7 +225,7 @@
                 <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="График" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

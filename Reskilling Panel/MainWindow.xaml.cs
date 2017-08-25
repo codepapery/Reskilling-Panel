@@ -206,6 +206,8 @@ namespace Reskilling_Panel
             cbVolga09.ItemsSource = Worker.FilterMask_09_MRF_Volga;
             cbCentr009.ItemsSource = Worker.FilterMask_009_MRF_Centr;
             cbCentr09.ItemsSource = Worker.FilterMask_09_MRF_Centr;
+            cbSZ009.ItemsSource = Worker.FilterMask_009_MRF_SZ;
+            cbSZ09.ItemsSource = Worker.FilterMask_09_MRF_SZ;
             cbDV009.ItemsSource = Worker.FilterMask_009_MRF_DV;
             cbDV09.ItemsSource = Worker.FilterMask_09_MRF_DV;
             cbSouth009.ItemsSource = Worker.FilterMask_009_MRF_South;
@@ -293,6 +295,51 @@ namespace Reskilling_Panel
                         bool online = false;
                         if (s == "Online") online = true;
                         wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.IsOnline == online));
+                        break;
+                    case "cbSiberia009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[0] == s));
+                        break;
+                    case "cbSiberia09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[1] == s));
+                        break;
+                    case "cbUral009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[2] == s));
+                        break;
+                    case "cbUral09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[3] == s));
+                        break;
+                    case "cbVolga009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[4] == s));
+                        break;
+                    case "cbVolga09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[5] == s));
+                        break;
+                    case "cbCentr009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[6] == s));
+                        break;
+                    case "cbCentr09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[7] == s));
+                        break;
+                    case "cbSZ009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[8] == s));
+                        break;
+                    case "cbSZ09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[9] == s));
+                        break;
+                    case "cbDV009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[10] == s));
+                        break;
+                    case "cbDV09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[11] == s));
+                        break;
+                    case "cbTopaz":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[12] == s));
+                        break;
+                    case "cbSouth009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[13] == s));
+                        break;
+                    case "cbSouth09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[14] == s));
                         break;
                 }
             }
