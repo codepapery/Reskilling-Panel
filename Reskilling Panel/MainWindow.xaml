@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Reskilling_Panel"
         mc:Ignorable="d"
-        Title="Панель для рескиллинга" MinHeight="540" Height="547.368" MinWidth="830" Width="831.579">
+        Title="Панель для рескиллинга" WindowState="Maximized" MinHeight="540" Height="547.368" MinWidth="830" Width="831.579">
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
             <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
