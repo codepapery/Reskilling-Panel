@@ -156,7 +156,7 @@ namespace Reskilling_Panel
                 }
                 foreach (Worker w in ListWorker)
                     w.ToDirections(true);
-
+                Worker.SortFilterMask();
                 FilteredListWorker = ListWorker;
                 DGWorker.ItemsSource = FilteredListWorker;
                 CreateFilters();
@@ -390,6 +390,8 @@ namespace Reskilling_Panel
             Worker.ClearFilterMask();
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);
+            Worker.SortFilterMask();
+            CreateFilters();
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = null;
             DGWorker.ItemsSource = FilteredListWorker;

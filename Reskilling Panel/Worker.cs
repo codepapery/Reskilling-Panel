@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 
 namespace Reskilling_Panel
 {
@@ -278,5 +279,28 @@ namespace Reskilling_Panel
             FilterMask_StartSchedule.Clear();
             FilterMask_EndSchedule.Clear();
         }
+        
+        public static void SortFilterMask()
+        {
+            FilterMask_StartSchedule = new ObservableCollection<Item>(FilterMask_StartSchedule.OrderBy(x=> x.Text));
+            FilterMask_EndSchedule = new ObservableCollection<Item>(FilterMask_EndSchedule.OrderBy(x => x.Text));
+            FilterMask_All009 = new ObservableCollection<Item>(FilterMask_All009.OrderBy(x => x.Text));
+            FilterMask_All09 = new ObservableCollection<Item>(FilterMask_All09.OrderBy(x => x.Text));
+            FilterMask_009_MRF_Siberia = new ObservableCollection<Item>(FilterMask_009_MRF_Siberia.OrderBy(x => x.Text));
+            FilterMask_09_MRF_Siberia = new ObservableCollection<Item>(FilterMask_09_MRF_Siberia.OrderBy(x => x.Text));
+            FilterMask_009_MRF_Ural = new ObservableCollection<Item>(FilterMask_009_MRF_Ural.OrderBy(x => x.Text));
+            FilterMask_09_MRF_Ural = new ObservableCollection<Item>(FilterMask_09_MRF_Ural.OrderBy(x => x.Text));
+            FilterMask_009_MRF_Volga = new ObservableCollection<Item>(FilterMask_009_MRF_Volga.OrderBy(x => x.Text));
+            FilterMask_09_MRF_Volga = new ObservableCollection<Item>(FilterMask_09_MRF_Volga.OrderBy(x => x.Text));
+            FilterMask_009_MRF_Centr = new ObservableCollection<Item>(FilterMask_009_MRF_Centr.OrderBy(x => x.Text));
+            FilterMask_09_MRF_Centr = new ObservableCollection<Item>(FilterMask_09_MRF_Centr.OrderBy(x => x.Text));
+            FilterMask_009_MRF_SZ = new ObservableCollection<Item>(FilterMask_009_MRF_SZ.OrderBy(x => x.Text));
+            FilterMask_09_MRF_SZ = new ObservableCollection<Item>(FilterMask_09_MRF_SZ.OrderBy(x => x.Text));
+            FilterMask_009_MRF_DV = new ObservableCollection<Item>(FilterMask_009_MRF_DV.OrderBy(x => x.Text));
+            FilterMask_09_MRF_DV = new ObservableCollection<Item>(FilterMask_09_MRF_DV.OrderBy(x => x.Text));
+            FilterMask_TOPAZ = new ObservableCollection<Item>(FilterMask_TOPAZ.OrderBy(x => x.Text));
+            FilterMask_009_MRF_South = new ObservableCollection<Item>(FilterMask_009_MRF_South.OrderBy(x => x.Text));
+            FilterMask_09_MRF_South = new ObservableCollection<Item>(FilterMask_09_MRF_South.OrderBy(x => x.Text));
+    }
     }
 }
