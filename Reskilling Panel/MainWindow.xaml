@@ -39,7 +39,7 @@
         </StatusBar>
         <StackPanel DockPanel.Dock="Left">
             <GroupBox Margin="5,5,5,0" Header="Фильтры">
-                <Grid>
+                <Grid ComboBox.SelectionChanged="CB_SelectionChanged">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition></ColumnDefinition>
                         <ColumnDefinition></ColumnDefinition>
@@ -47,6 +47,8 @@
                         <ColumnDefinition></ColumnDefinition>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
@@ -186,6 +188,40 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="8" Content="All 009"/>
+                    <ComboBox Name="cbAll009" Grid.Column="1" Grid.Row="8" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="8" Content="All 09"/>
+                    <ComboBox Name="cbAll09" Grid.Column="3" Grid.Row="8" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="0" Grid.Row="9" Content="Начало смены"/>
+                    <ComboBox Name="cbStartSchedule" Grid.Column="1" Grid.Row="9" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Column="2" Grid.Row="9" Content="Конец смены"/>
+                    <ComboBox Name="cbEndSchedule" Grid.Column="3" Grid.Row="9" Margin="0,2,0,2">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Row="10"/>
+                    <Button Padding="5" Margin="40,0,40,0" Click="Button_Click" Content="Сбросить фильтр" Grid.ColumnSpan="4" Grid.Row="11"/>
                 </Grid>
             </GroupBox>
         </StackPanel>
@@ -225,7 +261,11 @@
                 <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="All 009" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="All 09" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Начало смены" IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn Header="Конец смены" IsReadOnly="True" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

@@ -213,6 +213,10 @@ namespace Reskilling_Panel
             cbSouth009.ItemsSource = Worker.FilterMask_009_MRF_South;
             cbSouth09.ItemsSource = Worker.FilterMask_09_MRF_South;
             cbTopaz.ItemsSource = Worker.FilterMask_TOPAZ;
+            cbAll009.ItemsSource = Worker.FilterMask_All009;
+            cbAll09.ItemsSource = Worker.FilterMask_All09;
+            cbStartSchedule.ItemsSource = Worker.FilterMask_StartSchedule;
+            cbEndSchedule.ItemsSource = Worker.FilterMask_EndSchedule;
         }
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
@@ -276,6 +280,18 @@ namespace Reskilling_Panel
                         break;
                     case "ckSouth09":
                         ApplyNewFilter(cbSouth09);
+                        break;
+                    case "ckAll009":
+                        ApplyNewFilter(cbAll009);
+                        break;
+                    case "ckAll09":
+                        ApplyNewFilter(cbAll09);
+                        break;
+                    case "ckStartSchedule":
+                        ApplyNewFilter(cbStartSchedule);
+                        break;
+                    case "ckEndSchedule":
+                        ApplyNewFilter(cbEndSchedule);
                         break;
                 }
         }
@@ -341,12 +357,40 @@ namespace Reskilling_Panel
                     case "cbSouth09":
                         wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[14] == s));
                         break;
+                    case "cbAll009":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
+                        break;
+                    case "cbAll09":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
+                        break;
+                    case "cbStartSchedule":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.StartSchedule == s));
+                        break;
+                    case "cbEndSchedule":
+                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.EndSchedule == s));
+                        break;
                 }
             }
             Worker.ClearFilterMask();
             foreach (Worker w in wrkTemp)
                 w.ToDirections(true);
             FilteredListWorker = wrkTemp;
+            DGWorker.ItemsSource = null;
+            DGWorker.ItemsSource = FilteredListWorker;
+        }
+
+        private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBox cmb = e.Source as ComboBox;
+            cmb.Text = null;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Worker.ClearFilterMask();
+            foreach (Worker w in ListWorker)
+                w.ToDirections(true);
+            FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = null;
             DGWorker.ItemsSource = FilteredListWorker;
         }
