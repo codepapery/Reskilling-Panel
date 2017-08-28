@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Reskilling_Panel"
         mc:Ignorable="d"
-        Title="Панель для рескиллинга" WindowState="Maximized" MinHeight="540" Height="547.368" MinWidth="830" Width="831.579">
+        Title="Панель для рескиллинга" WindowState="Maximized" MinHeight="540" Height="719.826" MinWidth="830" Width="831.579">
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
             <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
@@ -39,7 +39,7 @@
         </StatusBar>
         <StackPanel DockPanel.Dock="Left">
             <GroupBox Header="Статистика" Margin="5,5,5,0">
-                <Grid>
+                <Grid ShowGridLines="True">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition></ColumnDefinition>
                         <ColumnDefinition></ColumnDefinition>
@@ -59,7 +59,28 @@
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
+                    <Label Content="Направл." Grid.Column="0" Grid.Row="0"/>
+                    <Label Content="Центр 009" Grid.Column="0" Grid.Row="1"/>
+                    <Label Content="Центр 09" Grid.Column="0" Grid.Row="2"/>
+                    <Label Content="СЗ 009" Grid.Column="0" Grid.Row="3"/>
+                    <Label Content="СЗ 09" Grid.Column="0" Grid.Row="4"/>
+                    <Label Content="Сибирь 009" Grid.Column="0" Grid.Row="5"/>
+                    <Label Content="Сибирь 09" Grid.Column="0" Grid.Row="6"/>
+                    <Label Content="Урал 009" Grid.Column="0" Grid.Row="7"/>
+                    <Label Content="Урал 09" Grid.Column="0" Grid.Row="8"/>
+                    <Label Content="Волга 009" Grid.Column="0" Grid.Row="9"/>
+                    <Label Content="Волга 09" Grid.Column="0" Grid.Row="10"/>
+                    <Label Content="Юг 009" Grid.Column="0" Grid.Row="11"/>
+                    <Label Content="Юг 09" Grid.Column="0" Grid.Row="12"/>
+                    <Label Content="ДВ 009" Grid.Column="0" Grid.Row="13"/>
+                    <Label Content="ДВ 09" Grid.Column="0" Grid.Row="14"/>
+                    <Label Content="Текущее" Grid.Column="1" Grid.Row="0"/>
+                    <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
+                    <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
                 </Grid>
             </GroupBox>
             <GroupBox Margin="5,5,5,0" Header="Фильтры">
@@ -85,7 +106,7 @@
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
                     <Label Grid.Column="0" Grid.Row="0" Content="On/Off"/>
-                    <ComboBox Name="cbOnline" Grid.Column="1" Grid.Row="0" Margin="0,2,0,2">
+                    <ComboBox Name="cbOnline" Width="28" Grid.Column="1" Grid.Row="0" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -93,7 +114,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="0" Content="TOPAZ"/>
-                    <ComboBox Name="cbTopaz" Grid.Column="3" Grid.Row="0" Margin="0,2,0,2">
+                    <ComboBox Name="cbTopaz" Width="28" Grid.Column="3" Grid.Row="0" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -101,7 +122,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="1" Content="Сибирь 009"/>
-                    <ComboBox Name="cbSiberia009" Grid.Column="1" Grid.Row="1" Margin="0,2,0,2">
+                    <ComboBox Name="cbSiberia009" Width="28" Grid.Column="1" Grid.Row="1" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -109,7 +130,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="1" Content="Сибирь 09"/>
-                    <ComboBox Name="cbSiberia09" Grid.Column="3" Grid.Row="1" Margin="0,2,0,2">
+                    <ComboBox Name="cbSiberia09" Width="28" Grid.Column="3" Grid.Row="1" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -117,7 +138,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="2" Content="Урал 009"/>
-                    <ComboBox Name="cbUral009" Grid.Column="1" Grid.Row="2" Margin="0,2,0,2">
+                    <ComboBox Name="cbUral009" Width="28" Grid.Column="1" Grid.Row="2" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -125,7 +146,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="2" Content="Урал 09"/>
-                    <ComboBox Name="cbUral09" Grid.Column="3" Grid.Row="2" Margin="0,2,0,2">
+                    <ComboBox Name="cbUral09" Width="28" Grid.Column="3" Grid.Row="2" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -133,7 +154,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="3" Content="Волга 009"/>
-                    <ComboBox Name="cbVolga009" Grid.Column="1" Grid.Row="3" Margin="0,2,0,2">
+                    <ComboBox Name="cbVolga009" Width="28" Grid.Column="1" Grid.Row="3" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -141,7 +162,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="3" Content="Волга 09"/>
-                    <ComboBox Name="cbVolga09" Grid.Column="3" Grid.Row="3" Margin="0,2,0,2">
+                    <ComboBox Name="cbVolga09" Width="28" Grid.Column="3" Grid.Row="3" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -149,7 +170,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="4" Content="Центр 009"/>
-                    <ComboBox Name="cbCentr009" Grid.Column="1" Grid.Row="4" Margin="0,2,0,2">
+                    <ComboBox Name="cbCentr009" Width="28" Grid.Column="1" Grid.Row="4" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -157,7 +178,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="4" Content="Центр 09"/>
-                    <ComboBox Name="cbCentr09" Grid.Column="3" Grid.Row="4" Margin="0,2,0,2">
+                    <ComboBox Name="cbCentr09" Width="28" Grid.Column="3" Grid.Row="4" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -165,7 +186,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="5" Content="СЗ 009"/>
-                    <ComboBox Name="cbSZ009" Grid.Column="1" Grid.Row="5" Margin="0,2,0,2">
+                    <ComboBox Name="cbSZ009" Width="28" Grid.Column="1" Grid.Row="5" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -173,7 +194,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="5" Content="СЗ 09"/>
-                    <ComboBox Name="cbSZ09" Grid.Column="3" Grid.Row="5" Margin="0,2,0,2">
+                    <ComboBox Name="cbSZ09" Width="28" Grid.Column="3" Grid.Row="5" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -181,7 +202,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="6" Content="ДВ 009"/>
-                    <ComboBox Name="cbDV009" Grid.Column="1" Grid.Row="6" Margin="0,2,0,2">
+                    <ComboBox Name="cbDV009" Width="28" Grid.Column="1" Grid.Row="6" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -189,7 +210,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="6" Content="ДВ 09"/>
-                    <ComboBox Name="cbDV09" Grid.Column="3" Grid.Row="6" Margin="0,2,0,2">
+                    <ComboBox Name="cbDV09" Width="28" Grid.Column="3" Grid.Row="6" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -197,7 +218,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="7" Content="Юг 009"/>
-                    <ComboBox Name="cbSouth009" Grid.Column="1" Grid.Row="7" Margin="0,2,0,2">
+                    <ComboBox Name="cbSouth009" Width="28" Grid.Column="1" Grid.Row="7" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -205,7 +226,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="7" Content="Юг 09"/>
-                    <ComboBox Name="cbSouth09" Grid.Column="3" Grid.Row="7" Margin="0,2,0,2">
+                    <ComboBox Name="cbSouth09" Width="28" Grid.Column="3" Grid.Row="7" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -213,7 +234,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="8" Content="All 009"/>
-                    <ComboBox Name="cbAll009" Grid.Column="1" Grid.Row="8" Margin="0,2,0,2">
+                    <ComboBox Name="cbAll009" Width="28" Grid.Column="1" Grid.Row="8" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -221,7 +242,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="8" Content="All 09"/>
-                    <ComboBox Name="cbAll09" Grid.Column="3" Grid.Row="8" Margin="0,2,0,2">
+                    <ComboBox Name="cbAll09" Width="28" Grid.Column="3" Grid.Row="8" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -229,7 +250,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="0" Grid.Row="9" Content="Начало смены"/>
-                    <ComboBox Name="cbStartSchedule" Grid.Column="1" Grid.Row="9" Margin="0,2,0,2">
+                    <ComboBox Name="cbStartSchedule" Width="28" Grid.Column="1" Grid.Row="9" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
@@ -237,7 +258,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Label Grid.Column="2" Grid.Row="9" Content="Конец смены"/>
-                    <ComboBox Name="cbEndSchedule" Grid.Column="3" Grid.Row="9" Margin="0,2,0,2">
+                    <ComboBox Name="cbEndSchedule" Width="28" Grid.Column="3" Grid.Row="9" Margin="0,2,0,2">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
