@@ -83,6 +83,19 @@ namespace Reskilling_Panel
             {
                 EjectData(0, Constants.AgTeam29DataEject);
             }
+
+            if (((MenuItem)sender).Header.ToString() == "Сбросить фильтр")
+            {
+                if (ListWorker == null) return;
+                Worker.ClearFilterMask();
+                foreach (Worker w in ListWorker)
+                    w.ToDirections(true);
+                Worker.SortFilterMask();
+                CreateFilters();
+                FilteredListWorker = ListWorker;
+                DGWorker.ItemsSource = null;
+                DGWorker.ItemsSource = FilteredListWorker;
+            }
         }
 
         private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -305,19 +318,6 @@ namespace Reskilling_Panel
         {
             ComboBox cmb = e.Source as ComboBox;
             cmb.Text = null;
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            if (ListWorker == null) return;
-            Worker.ClearFilterMask();
-            foreach (Worker w in ListWorker)
-                w.ToDirections(true);
-            Worker.SortFilterMask();
-            CreateFilters();
-            FilteredListWorker = ListWorker;
-            DGWorker.ItemsSource = null;
-            DGWorker.ItemsSource = FilteredListWorker;
         }
 
         private void EjectData(int date, int type_eject = 100)

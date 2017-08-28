@@ -18,6 +18,7 @@
                 <MenuItem Header="Отчет Agent Skill Group" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
                 <MenuItem Header="Отчет Agteam29" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
             </MenuItem>
+            <MenuItem Header="Сбросить фильтр" Height="25" Click="MenuItem_Click"/>
             <MenuItem Header="Выход" Height="25" Click="MenuItem_Click"/>
             <MenuItem Header="О программе" Height="25" Click="MenuItem_Click"/>
         </Menu>
@@ -62,6 +63,7 @@
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
                     <Label Content="Направл." Grid.Column="0" Grid.Row="0"/>
                     <Label Content="Центр 009" Grid.Column="0" Grid.Row="1"/>
@@ -83,193 +85,8 @@
                     <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
                 </Grid>
             </GroupBox>
-            <GroupBox Margin="5,5,5,0" Header="Фильтры">
-                <Grid ComboBox.SelectionChanged="CB_SelectionChanged">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition></ColumnDefinition>
-                        <ColumnDefinition></ColumnDefinition>
-                        <ColumnDefinition></ColumnDefinition>
-                        <ColumnDefinition></ColumnDefinition>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                        <RowDefinition></RowDefinition>
-                    </Grid.RowDefinitions>
-                    <Label Grid.Column="0" Grid.Row="0" Content="On/Off"/>
-                    <ComboBox Name="cbOnline" Width="28" Grid.Column="1" Grid.Row="0" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="0" Content="TOPAZ"/>
-                    <ComboBox Name="cbTopaz" Width="28" Grid.Column="3" Grid.Row="0" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="1" Content="Сибирь 009"/>
-                    <ComboBox Name="cbSiberia009" Width="28" Grid.Column="1" Grid.Row="1" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="1" Content="Сибирь 09"/>
-                    <ComboBox Name="cbSiberia09" Width="28" Grid.Column="3" Grid.Row="1" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="2" Content="Урал 009"/>
-                    <ComboBox Name="cbUral009" Width="28" Grid.Column="1" Grid.Row="2" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="2" Content="Урал 09"/>
-                    <ComboBox Name="cbUral09" Width="28" Grid.Column="3" Grid.Row="2" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="3" Content="Волга 009"/>
-                    <ComboBox Name="cbVolga009" Width="28" Grid.Column="1" Grid.Row="3" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="3" Content="Волга 09"/>
-                    <ComboBox Name="cbVolga09" Width="28" Grid.Column="3" Grid.Row="3" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="4" Content="Центр 009"/>
-                    <ComboBox Name="cbCentr009" Width="28" Grid.Column="1" Grid.Row="4" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="4" Content="Центр 09"/>
-                    <ComboBox Name="cbCentr09" Width="28" Grid.Column="3" Grid.Row="4" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="5" Content="СЗ 009"/>
-                    <ComboBox Name="cbSZ009" Width="28" Grid.Column="1" Grid.Row="5" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="5" Content="СЗ 09"/>
-                    <ComboBox Name="cbSZ09" Width="28" Grid.Column="3" Grid.Row="5" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="6" Content="ДВ 009"/>
-                    <ComboBox Name="cbDV009" Width="28" Grid.Column="1" Grid.Row="6" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="6" Content="ДВ 09"/>
-                    <ComboBox Name="cbDV09" Width="28" Grid.Column="3" Grid.Row="6" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="7" Content="Юг 009"/>
-                    <ComboBox Name="cbSouth009" Width="28" Grid.Column="1" Grid.Row="7" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="7" Content="Юг 09"/>
-                    <ComboBox Name="cbSouth09" Width="28" Grid.Column="3" Grid.Row="7" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="8" Content="All 009"/>
-                    <ComboBox Name="cbAll009" Width="28" Grid.Column="1" Grid.Row="8" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="8" Content="All 09"/>
-                    <ComboBox Name="cbAll09" Width="28" Grid.Column="3" Grid.Row="8" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="0" Grid.Row="9" Content="Начало смены"/>
-                    <ComboBox Name="cbStartSchedule" Width="28" Grid.Column="1" Grid.Row="9" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    <Label Grid.Column="2" Grid.Row="9" Content="Конец смены"/>
-                    <ComboBox Name="cbEndSchedule" Width="28" Grid.Column="3" Grid.Row="9" Margin="0,2,0,2">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}" Margin="2,3.5" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </Grid>
-            </GroupBox>
-            <Button Padding="3" Margin="0,3,12,0" HorizontalAlignment="Right" Click="Button_Click" Content="Сбросить фильтр"/>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" ComboBox.SelectionChanged="CB_SelectionChanged" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>
                 <Style TargetType="DataGridCell" x:Key="grayCell">
                     <Setter Property="Background" Value="LightGray" />
@@ -288,28 +105,288 @@
                 </Style>
             </DataGrid.RowStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Agent Name" IsReadOnly="True" Binding="{Binding Path=AgentName}" />
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=AgentName}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Agent Name"/>
+                            <ComboBox Name="cbOnline">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
-                <DataGridTextColumn Header="Центр 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Центр 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="СЗ 009" IsReadOnly="True" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="СЗ 09" IsReadOnly="True" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Сибирь 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Сибирь 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Урал 009" IsReadOnly="True" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Урал 09" IsReadOnly="True" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Волга 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Волга 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Юг 009" IsReadOnly="True" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="Юг 09" IsReadOnly="True" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="All 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="All 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Центр 009"/>
+                            <ComboBox Name="cbCentr009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Центр 09"/>
+                            <ComboBox Name="cbCentr09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="СЗ 009"/>
+                            <ComboBox Name="cbSZ009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="СЗ 09"/>
+                            <ComboBox Name="cbSZ09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Сибирь 009"/>
+                            <ComboBox Name="cbSiberia009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Сибирь 09"/>
+                            <ComboBox Name="cbSiberia09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Урал 009"/>
+                            <ComboBox Name="cbUral009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Урал 09"/>
+                            <ComboBox Name="cbUral09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Волга 009"/>
+                            <ComboBox Name="cbVolga009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Волга 09"/>
+                            <ComboBox Name="cbVolga09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Юг 009"/>
+                            <ComboBox Name="cbSouth009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Юг 09"/>
+                            <ComboBox Name="cbSouth09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="ДВ 009"/>
+                            <ComboBox Name="cbDV009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="ДВ 09"/>
+                            <ComboBox Name="cbDV09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="TOPAZ"/>
+                            <ComboBox Name="cbTopaz">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="All 009"/>
+                            <ComboBox Name="cbAll009">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="All 09"/>
+                            <ComboBox Name="cbAll09">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <DataGridTextColumn Header="Начало смены" IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <DataGridTextColumn Header="Конец смены" IsReadOnly="True" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Начало смены"/>
+                            <ComboBox Name="cbStartSchedule">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Конец смены"/>
+                            <ComboBox Name="cbEndSchedule">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>
