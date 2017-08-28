@@ -86,7 +86,7 @@
                 </Grid>
             </GroupBox>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" ComboBox.SelectionChanged="CB_SelectionChanged" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>
                 <Style TargetType="DataGridCell" x:Key="grayCell">
                     <Setter Property="Background" Value="LightGray" />
@@ -109,7 +109,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Agent Name"/>
-                            <ComboBox Name="cbOnline">
+                            <ComboBox Name="cbOnline" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -124,7 +124,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Центр 009"/>
-                            <ComboBox Name="cbCentr009">
+                            <ComboBox Name="cbCentr009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -138,7 +138,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Центр 09"/>
-                            <ComboBox Name="cbCentr09">
+                            <ComboBox Name="cbCentr09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -152,7 +152,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="СЗ 009"/>
-                            <ComboBox Name="cbSZ009">
+                            <ComboBox Name="cbSZ009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -166,7 +166,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="СЗ 09"/>
-                            <ComboBox Name="cbSZ09">
+                            <ComboBox Name="cbSZ09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -180,7 +180,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Сибирь 009"/>
-                            <ComboBox Name="cbSiberia009">
+                            <ComboBox Name="cbSiberia009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -194,7 +194,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Сибирь 09"/>
-                            <ComboBox Name="cbSiberia09">
+                            <ComboBox Name="cbSiberia09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -208,7 +208,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Урал 009"/>
-                            <ComboBox Name="cbUral009">
+                            <ComboBox Name="cbUral009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -222,7 +222,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Урал 09"/>
-                            <ComboBox Name="cbUral09">
+                            <ComboBox Name="cbUral09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -236,7 +236,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Волга 009"/>
-                            <ComboBox Name="cbVolga009">
+                            <ComboBox Name="cbVolga009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -250,7 +250,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Волга 09"/>
-                            <ComboBox Name="cbVolga09">
+                            <ComboBox Name="cbVolga09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -264,7 +264,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Юг 009"/>
-                            <ComboBox Name="cbSouth009">
+                            <ComboBox Name="cbSouth009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -278,7 +278,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Юг 09"/>
-                            <ComboBox Name="cbSouth09">
+                            <ComboBox Name="cbSouth09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -292,7 +292,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="ДВ 009"/>
-                            <ComboBox Name="cbDV009">
+                            <ComboBox Name="cbDV009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -306,7 +306,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="ДВ 09"/>
-                            <ComboBox Name="cbDV09">
+                            <ComboBox Name="cbDV09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -320,7 +320,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="TOPAZ"/>
-                            <ComboBox Name="cbTopaz">
+                            <ComboBox Name="cbTopaz" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -334,7 +334,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 009"/>
-                            <ComboBox Name="cbAll009">
+                            <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -348,7 +348,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 09"/>
-                            <ComboBox Name="cbAll09">
+                            <ComboBox Name="cbAll09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -363,7 +363,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Начало смены"/>
-                            <ComboBox Name="cbStartSchedule">
+                            <ComboBox Name="cbStartSchedule" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -377,7 +377,7 @@
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Конец смены"/>
-                            <ComboBox Name="cbEndSchedule">
+                            <ComboBox Name="cbEndSchedule" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
