@@ -38,6 +38,30 @@
             </StatusBarItem>
         </StatusBar>
         <StackPanel DockPanel.Dock="Left">
+            <GroupBox Header="Статистика" Margin="5,5,5,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                </Grid>
+            </GroupBox>
             <GroupBox Margin="5,5,5,0" Header="Фильтры">
                 <Grid ComboBox.SelectionChanged="CB_SelectionChanged">
                     <Grid.ColumnDefinitions>
@@ -220,10 +244,9 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <Label Grid.Row="10"/>
-                    <Button Padding="5" Margin="40,0,40,0" Click="Button_Click" Content="Сбросить фильтр" Grid.ColumnSpan="4" Grid.Row="11"/>
                 </Grid>
             </GroupBox>
+            <Button Padding="3" Margin="0,3,12,0" HorizontalAlignment="Right" Click="Button_Click" Content="Сбросить фильтр"/>
         </StackPanel>
         <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>

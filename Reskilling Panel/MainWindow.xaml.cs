@@ -309,6 +309,7 @@ namespace Reskilling_Panel
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            if (ListWorker == null) return;
             Worker.ClearFilterMask();
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);
