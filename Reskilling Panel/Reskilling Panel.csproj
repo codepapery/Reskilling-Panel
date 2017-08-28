@@ -54,6 +54,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Constants.cs" />
     <Compile Include="Item.cs" />
     <Compile Include="SettingsStruct.cs" />
     <Compile Include="SettingsWindow.xaml.cs">

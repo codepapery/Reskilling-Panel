@@ -13,7 +13,7 @@
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem Header="Обновить файлы отчетов" Height="25">
+            <MenuItem x:Name="MIUpdate" Header="Обновить файлы отчетов" Height="25">
                 <MenuItem Header="Оба отчета" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
                 <MenuItem Header="Отчет Agent Skill Group" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
                 <MenuItem Header="Отчет Agteam29" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
@@ -261,8 +261,8 @@
                 <DataGridTextColumn Header="ДВ 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="ДВ 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="TOPAZ" IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="All 009" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridTextColumn Header="All 09" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="All 009" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Header="All 09" CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <DataGridTextColumn Header="Начало смены" IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <DataGridTextColumn Header="Конец смены" IsReadOnly="True" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

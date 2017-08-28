@@ -22,6 +22,7 @@ namespace Reskilling_Panel
         {
             InitializeComponent();
             CSettings.Init();
+            MIUpdate.IsEnabled = false;
             lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
             importSchedule = new ExcelDataImport(CSettings.sNameList[0]);
             importStatistica = new ExcelDataImport(CSettings.sNameList[2]);
@@ -59,107 +60,28 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
-                if (!importSchedule.Connection())
-                {
-                    lefttxtblock.Text = importSchedule.ErrorMessage;
-                    return;
-                }
-                if (!importSchedule.ImportTable(CSettings.sNameList[1]))
-                {
-                    lefttxtblock.Text = importSchedule.ErrorMessage;
-                    return;
-                }
+                EjectData(DateTime.Now.Day);
+            }
 
-                ListWorker = new List<Worker>();
-                foreach (DataRow row in importSchedule.tb.Rows)
-                    SearchAndAddWorker(row);
+            if (((MenuItem)sender).Header.ToString() == "На завтра")
+            {
+                DateTime Tomorrow = DateTime.Now.AddDays(1);
+                EjectData(Tomorrow.Day);
+            }
 
-                if (!importStatistica.Connection())
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                if (!importStatistica.ImportTable(CSettings.sNameList[3]))
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                DataColumnCollection dcc = importStatistica.tb.Columns;
-                int idxColName = dcc.IndexOf("ФИО"), idxColLogins = dcc.IndexOf("Login Name");
-                foreach (DataRow row in importStatistica.tb.Rows)
-                {
-                    int idx = ListWorker.FindIndex(x => x.FullName == row[idxColName].ToString());
-                    if (idx != -1)
-                        ListWorker[idx].AgentName = row[idxColLogins].ToString();
-                }
+            if (((MenuItem)sender).Header.ToString() == "Оба отчета")
+            {
+                EjectData(0, Constants.AgSkillAndAgTeam29DataEject);
+            }
 
-                if (!importStatistica.Connection())
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                if (!importStatistica.ImportTable(CSettings.sNameList[4]))
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                foreach (DataRow row in importStatistica.tb.Rows)
-                {
-                    int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
-                    if (idx != -1)
-                    {
-                        for (int i = 3; i < 18; i++)
-                            ListWorker[idx].AddTraining(row[i].ToString());
-                        ListWorker[idx].ToDirections();
-                    }
-                }
+            if (((MenuItem)sender).Header.ToString() == "Отчет Agent Skill Group")
+            {
+                EjectData(0, Constants.AgSkillDataEject);
+            }
 
-                if (!importAgTeam29.Connection())
-                {
-                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
-                    return;
-                }
-                if (!importAgTeam29.ImportTable())
-                {
-                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
-                    return;
-                }
-                foreach (DataRow row in importAgTeam29.tb.Rows)
-                {
-                    int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
-                    if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
-                }
-
-                if (!importAgSkill.Connection())
-                {
-                    lefttxtblock.Text = importAgSkill.ErrorMessage;
-                    return;
-                }
-                if (!importAgSkill.ImportTable())
-                {
-                    lefttxtblock.Text = importAgSkill.ErrorMessage;
-                    return;
-                }
-                foreach (DataRow row in importAgSkill.tb.Rows)
-                {
-                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
-                    if (idx != -1)
-                    {
-                        ListWorker[idx].IsOnline = true;
-                        ListWorker[idx].ClearInDirections();
-                    }
-                }
-                foreach (DataRow row in importAgSkill.tb.Rows)
-                {
-                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
-                    if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());
-                }
-                foreach (Worker w in ListWorker)
-                    w.ToDirections(true);
-                Worker.SortFilterMask();
-                FilteredListWorker = ListWorker;
-                DGWorker.ItemsSource = FilteredListWorker;
-                CreateFilters();
+            if (((MenuItem)sender).Header.ToString() == "Отчет Agteam29")
+            {
+                EjectData(0, Constants.AgTeam29DataEject);
             }
         }
 
@@ -395,6 +317,123 @@ namespace Reskilling_Panel
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = null;
             DGWorker.ItemsSource = FilteredListWorker;
+        }
+
+        private void EjectData(int date, int type_eject = 100)
+        {
+            if(type_eject == Constants.AllDataEject)
+            {
+                if (!importSchedule.Connection())
+                {
+                    lefttxtblock.Text = importSchedule.ErrorMessage;
+                    return;
+                }
+                if (!importSchedule.ImportTable(CSettings.sNameList[1]))
+                {
+                    lefttxtblock.Text = importSchedule.ErrorMessage;
+                    return;
+                }
+                ListWorker = new List<Worker>();
+                foreach (DataRow row in importSchedule.tb.Rows)
+                    SearchAndAddWorker(row);
+
+                if (!importStatistica.Connection())
+                {
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
+                    return;
+                }
+                if (!importStatistica.ImportTable(CSettings.sNameList[3]))
+                {
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
+                    return;
+                }
+                DataColumnCollection dcc = importStatistica.tb.Columns;
+                int idxColName = dcc.IndexOf("ФИО"), idxColLogins = dcc.IndexOf("Login Name");
+                foreach (DataRow row in importStatistica.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.FullName == row[idxColName].ToString());
+                    if (idx != -1)
+                        ListWorker[idx].AgentName = row[idxColLogins].ToString();
+                }
+
+                if (!importStatistica.Connection())
+                {
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
+                    return;
+                }
+                if (!importStatistica.ImportTable(CSettings.sNameList[4]))
+                {
+                    lefttxtblock.Text = importStatistica.ErrorMessage;
+                    return;
+                }
+                foreach (DataRow row in importStatistica.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
+                    if (idx != -1)
+                    {
+                        for (int i = 3; i < 18; i++)
+                            ListWorker[idx].AddTraining(row[i].ToString());
+                        ListWorker[idx].ToDirections();
+                    }
+                }
+            }
+
+            if(type_eject == Constants.AllDataEject || 
+                type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgTeam29DataEject)
+            {
+                if (!importAgTeam29.Connection())
+                {
+                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
+                    return;
+                }
+                if (!importAgTeam29.ImportTable())
+                {
+                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
+                    return;
+                }
+                foreach (DataRow row in importAgTeam29.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
+                    if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
+                }
+            }
+
+            if(type_eject == Constants.AllDataEject || 
+                type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgSkillDataEject)
+            {
+                if (!importAgSkill.Connection())
+                {
+                    lefttxtblock.Text = importAgSkill.ErrorMessage;
+                    return;
+                }
+                if (!importAgSkill.ImportTable())
+                {
+                    lefttxtblock.Text = importAgSkill.ErrorMessage;
+                    return;
+                }
+                foreach (DataRow row in importAgSkill.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
+                    if (idx != -1)
+                    {
+                        ListWorker[idx].IsOnline = true;
+                        ListWorker[idx].ClearInDirections();
+                    }
+                }
+                foreach (DataRow row in importAgSkill.tb.Rows)
+                {
+                    int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
+                    if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());
+                }
+            }
+
+            foreach (Worker w in ListWorker)
+                w.ToDirections(true);
+            Worker.SortFilterMask();
+            FilteredListWorker = ListWorker;
+            DGWorker.ItemsSource = FilteredListWorker;
+            CreateFilters();
+            MIUpdate.IsEnabled = true;
         }
     }
 }
