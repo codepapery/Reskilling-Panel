@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,7 +18,8 @@ namespace Reskilling_Panel
         private ExcelDataImport importStatistica;
         private ExcelDataImport importAgSkill;
         private ExcelDataImport importAgTeam29;
-        private TextBox TBSiberia09Count = null;
+        private TextBox TBDirectionsCount = null;
+        private Label SaveLabel = null;
 
         public MainWindow()
         {
@@ -446,19 +448,23 @@ namespace Reskilling_Panel
         {
             Label label = e.Source as Label;
             if (label != null)
-            {
-                object RowPos = 6, ColPos = 2;
-                TBSiberia09Count = new TextBox();
-                TBSiberia09Count.Margin = new Thickness(0, 5, 0, 10);
-                TBSiberia09Count.VerticalContentAlignment = VerticalAlignment.Center;
-                TBSiberia09Count.Name = "TBLabel";
-                TBSiberia09Count.KeyUp += TextBox_KeyUp;
-                Grid4Label.Children.Add(TBSiberia09Count);
-                Grid4Label.RegisterName(TBSiberia09Count.Name, TBSiberia09Count);
-                TBSiberia09Count.SetValue(Grid.RowProperty, RowPos);
-                TBSiberia09Count.SetValue(Grid.ColumnProperty, ColPos);
-                TBSiberia09Count.Focus();
-            }
+                if (TBDirectionsCount == null)
+                {
+                    object RowPos = label.GetValue(Grid.RowProperty);
+                    object ColPos = label.GetValue(Grid.ColumnProperty);
+                    SaveLabel = label;
+                    TBDirectionsCount = new TextBox();
+                    TBDirectionsCount.Margin = new Thickness(0, 5, 0, 10);
+                    TBDirectionsCount.VerticalContentAlignment = VerticalAlignment.Center;
+                    TBDirectionsCount.Name = "TBLabel";
+                    TBDirectionsCount.KeyUp += TextBox_KeyUp;
+                    TBDirectionsCount.PreviewTextInput += TextValidation;
+                    Grid4Label.Children.Add(TBDirectionsCount);
+                    Grid4Label.RegisterName(TBDirectionsCount.Name, TBDirectionsCount);
+                    TBDirectionsCount.SetValue(Grid.RowProperty, RowPos);
+                    TBDirectionsCount.SetValue(Grid.ColumnProperty, ColPos);
+                    TBDirectionsCount.Focus();
+                }
         }
 
         private void TextBox_KeyUp(object sender, KeyEventArgs e)
@@ -466,24 +472,36 @@ namespace Reskilling_Panel
             if (e.Key == Key.Enter)
             {
                 TextBox txtBox = e.Source as TextBox;
+                double dcount;
+                int d;
                 if (txtBox != null)
                 {
                     if (txtBox.Name == "TBLabel")
                     {
-                        LSiberia09.Content = txtBox.Text;
-                        Grid4Label.UnregisterName(TBSiberia09Count.Name);
-                        Grid4Label.Children.Remove(TBSiberia09Count);
-                        TBSiberia09Count = null;
-                        double dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
-                        int d = Convert.ToInt32(dcount);
-                        LUral09.Content = d.ToString();
-                        LVolga09.Content = d.ToString();
-                        dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
-                        d = Convert.ToInt32(dcount);
-                        LSouth09.Content = d.ToString();
+                        if (txtBox.Text == "") SaveLabel.Content = "0";
+                        else SaveLabel.Content = txtBox.Text;
+                        Grid4Label.UnregisterName(TBDirectionsCount.Name);
+                        Grid4Label.Children.Remove(TBDirectionsCount);
+                        TBDirectionsCount = null;
+                        if(SaveLabel.Name == "LSiberia09")
+                        {
+                            dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
+                            d = Convert.ToInt32(dcount);
+                            LUral09.Content = d.ToString();
+                            LVolga09.Content = d.ToString();
+                            dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
+                            d = Convert.ToInt32(dcount);
+                            LSouth09.Content = d.ToString();
+                        }
+                        SaveLabel = null;
                     }
                 }
             }
+        }
+
+        private void TextValidation(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !new Regex("^[0-9]").IsMatch(e.Text);
         }
     }
 }

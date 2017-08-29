@@ -73,44 +73,44 @@
                     <Label Content="Сибирь 009" Grid.Column="0" Grid.Row="5"/>
                     <Label Content="Сибирь 09" Grid.Column="0" Grid.Row="6"/>
                     <Label Content="Урал 009" Grid.Column="0" Grid.Row="7"/>
-                    <Label Content="Урал 09" Grid.Column="0" Grid.Row="8"/>
+                    <Label Content="Урал 09*" Grid.Column="0" Grid.Row="8"/>
                     <Label Content="Волга 009" Grid.Column="0" Grid.Row="9"/>
-                    <Label Content="Волга 09" Grid.Column="0" Grid.Row="10"/>
+                    <Label Content="Волга 09*" Grid.Column="0" Grid.Row="10"/>
                     <Label Content="Юг 009" Grid.Column="0" Grid.Row="11"/>
-                    <Label Content="Юг 09" Grid.Column="0" Grid.Row="12"/>
+                    <Label Content="Юг 09*" Grid.Column="0" Grid.Row="12"/>
                     <Label Content="ДВ 009" Grid.Column="0" Grid.Row="13"/>
                     <Label Content="ДВ 09" Grid.Column="0" Grid.Row="14"/>
                     <Label Content="Текущее" Grid.Column="1" Grid.Row="0"/>
                     <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
-                    <Label Content="15" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center"/>
-                    <Label Content="25" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center"/>
-                    <Label Content="10" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center"/>
-                    <Label Content="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center"/>
-                    <Label Content="10" Grid.Column="2" Grid.Row="5" HorizontalAlignment="Center"/>
+                    <Label Content="15" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="25" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="10" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="10" Grid.Column="2" Grid.Row="5" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label x:Name="LSiberia09" Content="Click me" Grid.Column="2" Grid.Row="6" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
-                    <Label Content="10" Grid.Column="2" Grid.Row="7" HorizontalAlignment="Center"/>
-                    <Label x:Name="LUral09" Content="0" Grid.Column="2" Grid.Row="8" HorizontalAlignment="Center"/>
-                    <Label Content="10" Grid.Column="2" Grid.Row="9" HorizontalAlignment="Center"/>
-                    <Label x:Name="LVolga09" Content="0" Grid.Column="2" Grid.Row="10" HorizontalAlignment="Center"/>
-                    <Label Content="15" Grid.Column="2" Grid.Row="11" HorizontalAlignment="Center"/>
-                    <Label x:Name="LSouth09" Content="0" Grid.Column="2" Grid.Row="12" HorizontalAlignment="Center"/>
-                    <Label Content="14" Grid.Column="2" Grid.Row="13" HorizontalAlignment="Center"/>
-                    <Label Content="15" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center"/>
+                    <Label Content="10" Grid.Column="2" Grid.Row="7" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label x:Name="LUral09" Content="0" Grid.Column="2" Grid.Row="8" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="10" Grid.Column="2" Grid.Row="9" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label x:Name="LVolga09" Content="0" Grid.Column="2" Grid.Row="10" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="15" Grid.Column="2" Grid.Row="11" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label x:Name="LSouth09" Content="0" Grid.Column="2" Grid.Row="12" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="14" Grid.Column="2" Grid.Row="13" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="15" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
-                    <Label Content="12" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center"/>
-                    <Label Content="20" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center"/>
-                    <Label Content="9" Grid.Column="3" Grid.Row="3" HorizontalAlignment="Center"/>
-                    <Label Content="15" Grid.Column="3" Grid.Row="4" HorizontalAlignment="Center"/>
-                    <Label Content="9" Grid.Column="3" Grid.Row="5" HorizontalAlignment="Center"/>
-                    <Label Content="15" Grid.Column="3" Grid.Row="6" HorizontalAlignment="Center"/>
-                    <Label Content="9" Grid.Column="3" Grid.Row="7" HorizontalAlignment="Center"/>
-                    <Label Content="16" Grid.Column="3" Grid.Row="8" HorizontalAlignment="Center"/>
-                    <Label Content="9" Grid.Column="3" Grid.Row="9" HorizontalAlignment="Center"/>
-                    <Label Content="18" Grid.Column="3" Grid.Row="10" HorizontalAlignment="Center"/>
-                    <Label Content="12" Grid.Column="3" Grid.Row="11" HorizontalAlignment="Center"/>
-                    <Label Content="25" Grid.Column="3" Grid.Row="12" HorizontalAlignment="Center"/>
-                    <Label Content="6" Grid.Column="3" Grid.Row="13" HorizontalAlignment="Center"/>
-                    <Label Content="8" Grid.Column="3" Grid.Row="14" HorizontalAlignment="Center"/>
+                    <Label Content="12" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="20" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="9" Grid.Column="3" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="15" Grid.Column="3" Grid.Row="4" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="9" Grid.Column="3" Grid.Row="5" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="15" Grid.Column="3" Grid.Row="6" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="9" Grid.Column="3" Grid.Row="7" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="16" Grid.Column="3" Grid.Row="8" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="9" Grid.Column="3" Grid.Row="9" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="18" Grid.Column="3" Grid.Row="10" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="12" Grid.Column="3" Grid.Row="11" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="25" Grid.Column="3" Grid.Row="12" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="6" Grid.Column="3" Grid.Row="13" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label Content="8" Grid.Column="3" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                 </Grid>
             </GroupBox>
         </StackPanel>
