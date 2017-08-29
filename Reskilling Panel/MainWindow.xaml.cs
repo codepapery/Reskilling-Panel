@@ -17,6 +17,7 @@ namespace Reskilling_Panel
         private ExcelDataImport importStatistica;
         private ExcelDataImport importAgSkill;
         private ExcelDataImport importAgTeam29;
+        private TextBox TBEnterCaptionLabel = null;
 
         public MainWindow()
         {
@@ -309,6 +310,8 @@ namespace Reskilling_Panel
             Worker.ClearFilterMask();
             foreach (Worker w in wrkTemp)
                 w.ToDirections(true);
+            Worker.SortFilterMask();
+            CreateFilters();
             FilteredListWorker = wrkTemp;
             DGWorker.ItemsSource = null;
             DGWorker.ItemsSource = FilteredListWorker;
@@ -317,12 +320,12 @@ namespace Reskilling_Panel
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ComboBox cmb = e.Source as ComboBox;
-            cmb.Text = null;
+            if (cmb != null) cmb.Text = null;
         }
 
         private void EjectData(int date, int type_eject = 100)
         {
-            if(type_eject == Constants.AllDataEject)
+            if (type_eject == Constants.AllDataEject)
             {
                 if (!importSchedule.Connection())
                 {
@@ -379,7 +382,7 @@ namespace Reskilling_Panel
                 }
             }
 
-            if(type_eject == Constants.AllDataEject || 
+            if (type_eject == Constants.AllDataEject ||
                 type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgTeam29DataEject)
             {
                 if (!importAgTeam29.Connection())
@@ -399,7 +402,7 @@ namespace Reskilling_Panel
                 }
             }
 
-            if(type_eject == Constants.AllDataEject || 
+            if (type_eject == Constants.AllDataEject ||
                 type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgSkillDataEject)
             {
                 if (!importAgSkill.Connection())
@@ -412,6 +415,8 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = importAgSkill.ErrorMessage;
                     return;
                 }
+                foreach (Worker w in ListWorker)
+                    w.IsOnline = false;
                 foreach (DataRow row in importAgSkill.tb.Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
@@ -435,6 +440,45 @@ namespace Reskilling_Panel
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
             MIUpdate.IsEnabled = true;
+        }
+
+        private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            Label label = e.Source as Label;
+            if (label != null)
+            {
+                object RowPos = 6, ColPos = 2;
+                TBEnterCaptionLabel = new TextBox();
+                TBEnterCaptionLabel.Margin = new Thickness(0, 5, 0, 10);
+                TBEnterCaptionLabel.VerticalContentAlignment = VerticalAlignment.Center;
+                TBEnterCaptionLabel.Name = "TBLabel";
+                TBEnterCaptionLabel.Text = label.Content.ToString();
+                TBEnterCaptionLabel.KeyUp += TextBox_KeyUp;
+                Grid4Label.Children.Add(TBEnterCaptionLabel);
+                Grid4Label.RegisterName(TBEnterCaptionLabel.Name, TBEnterCaptionLabel);
+                TBEnterCaptionLabel.SetValue(Grid.RowProperty, RowPos);
+                TBEnterCaptionLabel.SetValue(Grid.ColumnProperty, ColPos);
+                TBEnterCaptionLabel.Focus();
+                TBEnterCaptionLabel.SelectAll();
+            }
+        }
+
+        private void TextBox_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox txtBox = e.Source as TextBox;
+                if (txtBox != null)
+                {
+                    if (txtBox.Name == "TBLabel")
+                    {
+                        LSiberia.Content = txtBox.Text;
+                        Grid4Label.UnregisterName(TBEnterCaptionLabel.Name);
+                        Grid4Label.Children.Remove(TBEnterCaptionLabel);
+                        TBEnterCaptionLabel = null;
+                    }
+                }
+            }
         }
     }
 }
