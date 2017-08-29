@@ -17,7 +17,7 @@ namespace Reskilling_Panel
         private ExcelDataImport importStatistica;
         private ExcelDataImport importAgSkill;
         private ExcelDataImport importAgTeam29;
-        private TextBox TBEnterCaptionLabel = null;
+        private TextBox TBSiberia09Count = null;
 
         public MainWindow()
         {
@@ -448,18 +448,16 @@ namespace Reskilling_Panel
             if (label != null)
             {
                 object RowPos = 6, ColPos = 2;
-                TBEnterCaptionLabel = new TextBox();
-                TBEnterCaptionLabel.Margin = new Thickness(0, 5, 0, 10);
-                TBEnterCaptionLabel.VerticalContentAlignment = VerticalAlignment.Center;
-                TBEnterCaptionLabel.Name = "TBLabel";
-                TBEnterCaptionLabel.Text = label.Content.ToString();
-                TBEnterCaptionLabel.KeyUp += TextBox_KeyUp;
-                Grid4Label.Children.Add(TBEnterCaptionLabel);
-                Grid4Label.RegisterName(TBEnterCaptionLabel.Name, TBEnterCaptionLabel);
-                TBEnterCaptionLabel.SetValue(Grid.RowProperty, RowPos);
-                TBEnterCaptionLabel.SetValue(Grid.ColumnProperty, ColPos);
-                TBEnterCaptionLabel.Focus();
-                TBEnterCaptionLabel.SelectAll();
+                TBSiberia09Count = new TextBox();
+                TBSiberia09Count.Margin = new Thickness(0, 5, 0, 10);
+                TBSiberia09Count.VerticalContentAlignment = VerticalAlignment.Center;
+                TBSiberia09Count.Name = "TBLabel";
+                TBSiberia09Count.KeyUp += TextBox_KeyUp;
+                Grid4Label.Children.Add(TBSiberia09Count);
+                Grid4Label.RegisterName(TBSiberia09Count.Name, TBSiberia09Count);
+                TBSiberia09Count.SetValue(Grid.RowProperty, RowPos);
+                TBSiberia09Count.SetValue(Grid.ColumnProperty, ColPos);
+                TBSiberia09Count.Focus();
             }
         }
 
@@ -472,10 +470,17 @@ namespace Reskilling_Panel
                 {
                     if (txtBox.Name == "TBLabel")
                     {
-                        LSiberia.Content = txtBox.Text;
-                        Grid4Label.UnregisterName(TBEnterCaptionLabel.Name);
-                        Grid4Label.Children.Remove(TBEnterCaptionLabel);
-                        TBEnterCaptionLabel = null;
+                        LSiberia09.Content = txtBox.Text;
+                        Grid4Label.UnregisterName(TBSiberia09Count.Name);
+                        Grid4Label.Children.Remove(TBSiberia09Count);
+                        TBSiberia09Count = null;
+                        double dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
+                        int d = Convert.ToInt32(dcount);
+                        LUral09.Content = d.ToString();
+                        LVolga09.Content = d.ToString();
+                        dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
+                        d = Convert.ToInt32(dcount);
+                        LSouth09.Content = d.ToString();
                     }
                 }
             }
