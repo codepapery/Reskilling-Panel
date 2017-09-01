@@ -80,7 +80,23 @@
                     <Label Content="Юг 09*" Grid.Column="0" Grid.Row="12"/>
                     <Label Content="ДВ 009" Grid.Column="0" Grid.Row="13"/>
                     <Label Content="ДВ 09" Grid.Column="0" Grid.Row="14"/>
+                    
                     <Label Content="Текущее" Grid.Column="1" Grid.Row="0"/>
+                    <Label x:Name="LC009Centr" Content="0" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Centr" Content="0" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009SZ" Content="0" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09SZ" Content="0" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Siberia" Content="0" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Siberia" Content="0" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Ural" Content="0" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Ural" Content="0" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Volga" Content="0" Grid.Column="1" Grid.Row="9" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Volga" Content="0" Grid.Column="1" Grid.Row="10" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009South" Content="0" Grid.Column="1" Grid.Row="11" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09South" Content="0" Grid.Column="1" Grid.Row="12" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009DV" Content="0" Grid.Column="1" Grid.Row="13" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09DV" Content="0" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
+                    
                     <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
                     <Label Content="15" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="25" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>

@@ -94,6 +94,7 @@ namespace Reskilling_Panel
                 foreach (Worker w in ListWorker)
                     w.ToDirections(true);
                 Worker.SortFilterMask();
+                FillLabelCountDirections();
                 CreateFilters();
                 FilteredListWorker = ListWorker;
                 DGWorker.ItemsSource = null;
@@ -313,6 +314,7 @@ namespace Reskilling_Panel
             foreach (Worker w in wrkTemp)
                 w.ToDirections(true);
             Worker.SortFilterMask();
+            FillLabelCountDirections();
             CreateFilters();
             FilteredListWorker = wrkTemp;
             DGWorker.ItemsSource = null;
@@ -438,6 +440,7 @@ namespace Reskilling_Panel
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);
             Worker.SortFilterMask();
+            FillLabelCountDirections();
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
@@ -502,6 +505,24 @@ namespace Reskilling_Panel
         private void TextValidation(object sender, TextCompositionEventArgs e)
         {
             e.Handled = !new Regex("^[0-9]").IsMatch(e.Text);
+        }
+
+        private void FillLabelCountDirections()
+        {
+            LC009Centr.Content = Worker.CountDirections[6].ToString();
+            LC09Centr.Content = Worker.CountDirections[7].ToString();
+            LC009SZ.Content = Worker.CountDirections[8].ToString();
+            LC09SZ.Content = Worker.CountDirections[9].ToString();
+            LC009Siberia.Content = Worker.CountDirections[0].ToString();
+            LC09Siberia.Content = Worker.CountDirections[1].ToString();
+            LC009Ural.Content = Worker.CountDirections[2].ToString();
+            LC09Ural.Content = Worker.CountDirections[3].ToString();
+            LC009Volga.Content = Worker.CountDirections[4].ToString();
+            LC09Volga.Content = Worker.CountDirections[5].ToString();
+            LC009South.Content = Worker.CountDirections[13].ToString();
+            LC09South.Content = Worker.CountDirections[14].ToString();
+            LC009DV.Content = Worker.CountDirections[10].ToString();
+            LC09DV.Content = Worker.CountDirections[11].ToString();
         }
     }
 }
