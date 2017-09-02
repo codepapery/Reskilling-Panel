@@ -96,7 +96,7 @@ namespace Reskilling_Panel
         public static ObservableCollection<Item> FilterMask_StartSchedule = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_EndSchedule = new ObservableCollection<Item>();
 
-        public static int[] CountDirections = new int[15];
+        public static int[] CountInDirections = new int[15];
 
         protected void OnPropertyChanged(string propertyName)
         {
@@ -175,7 +175,7 @@ namespace Reskilling_Panel
                 if (InDirections[i] == true)
                 {
                     Directions[i] = "1";
-                    CountDirections[i]++;
+                    CountInDirections[i]++;
                     if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
                     if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
                 }
@@ -282,7 +282,7 @@ namespace Reskilling_Panel
             FilterMask_All09.Clear();
             FilterMask_StartSchedule.Clear();
             FilterMask_EndSchedule.Clear();
-            Array.Clear(CountDirections, 0, CountDirections.Length);
+            Array.Clear(CountInDirections, 0, CountInDirections.Length);
         }
         
         public static void SortFilterMask()
@@ -310,6 +310,8 @@ namespace Reskilling_Panel
 
         public void ChangeContentInDirections(int index)
         {
+            for (int i = 0; i < InDirections.Length; i++)
+                if (InDirections[i] == true) CountInDirections[i]--;
             if (InDirections[index] == true) InDirections[index] = false;
             else InDirections[index] = true;
             ToDirections();

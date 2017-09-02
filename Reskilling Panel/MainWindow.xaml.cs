@@ -20,13 +20,14 @@ namespace Reskilling_Panel
         private ExcelDataImport importAgTeam29;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
-        private ComboBox prevcbb = null;
+        private List<ComboBox> listApplyFilter;
 
         public MainWindow()
         {
             InitializeComponent();
             CSettings.Init();
             MIUpdate.IsEnabled = false;
+            listApplyFilter = new List<ComboBox>();
             lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
             importSchedule = new ExcelDataImport(CSettings.sNameList[0]);
             importStatistica = new ExcelDataImport(CSettings.sNameList[2]);
@@ -90,12 +91,17 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Применить повторно")
             {
-                if (prevcbb != null) ApplyNewFilter(prevcbb);
+                if (listApplyFilter.Count != 0)
+                {
+                    foreach (ComboBox cb in listApplyFilter)
+                        ApplyNewFilter(cb);
+                }
             }
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
                 if (ListWorker == null) return;
+                listApplyFilter.Clear();
                 Worker.ClearFilterMask();
                 foreach (Worker w in ListWorker)
                     w.ToDirections(true);
@@ -133,62 +139,77 @@ namespace Reskilling_Panel
                 case 2:
                     SelectedWorker.ChangeContentInDirections(6);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 3:
                     SelectedWorker.ChangeContentInDirections(7);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 4:
                     SelectedWorker.ChangeContentInDirections(8);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 5:
                     SelectedWorker.ChangeContentInDirections(9);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 6:
                     SelectedWorker.ChangeContentInDirections(0);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 7:
                     SelectedWorker.ChangeContentInDirections(1);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 8:
                     SelectedWorker.ChangeContentInDirections(2);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 9:
                     SelectedWorker.ChangeContentInDirections(3);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 10:
                     SelectedWorker.ChangeContentInDirections(4);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 11:
                     SelectedWorker.ChangeContentInDirections(5);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 12:
                     SelectedWorker.ChangeContentInDirections(13);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 13:
                     SelectedWorker.ChangeContentInDirections(14);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 14:
                     SelectedWorker.ChangeContentInDirections(10);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 15:
                     SelectedWorker.ChangeContentInDirections(11);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
                 case 16:
                     SelectedWorker.ChangeContentInDirections(12);
                     DGWorker.Items.Refresh();
+                    FillLabelCountDirections();
                     break;
             }
         }
@@ -254,54 +275,71 @@ namespace Reskilling_Panel
                         ApplyNewFilter(cbOnline);
                         break;
                     case "ckTopaz":
+                        listApplyFilter.Add(cbTopaz);
                         ApplyNewFilter(cbTopaz);
                         break;
                     case "ckSiberia009":
+                        listApplyFilter.Add(cbSiberia009);
                         ApplyNewFilter(cbSiberia009);
                         break;
                     case "ckSiberia09":
+                        listApplyFilter.Add(cbSiberia09);
                         ApplyNewFilter(cbSiberia09);
                         break;
                     case "ckUral009":
+                        listApplyFilter.Add(cbUral009);
                         ApplyNewFilter(cbUral009);
                         break;
                     case "ckUral09":
+                        listApplyFilter.Add(cbUral09);
                         ApplyNewFilter(cbUral09);
                         break;
                     case "ckVolga009":
+                        listApplyFilter.Add(cbVolga009);
                         ApplyNewFilter(cbVolga009);
                         break;
                     case "ckVolga09":
+                        listApplyFilter.Add(cbVolga09);
                         ApplyNewFilter(cbVolga09);
                         break;
                     case "ckCentr009":
+                        listApplyFilter.Add(cbCentr009);
                         ApplyNewFilter(cbCentr009);
                         break;
                     case "ckCentr09":
+                        listApplyFilter.Add(cbCentr09);
                         ApplyNewFilter(cbCentr09);
                         break;
                     case "ckSZ009":
+                        listApplyFilter.Add(cbSZ009);
                         ApplyNewFilter(cbSZ009);
                         break;
                     case "ckSZ09":
+                        listApplyFilter.Add(cbSZ09);
                         ApplyNewFilter(cbSZ09);
                         break;
                     case "ckDV009":
+                        listApplyFilter.Add(cbDV009);
                         ApplyNewFilter(cbDV009);
                         break;
                     case "ckDV09":
+                        listApplyFilter.Add(cbDV09);
                         ApplyNewFilter(cbDV09);
                         break;
                     case "ckSouth009":
+                        listApplyFilter.Add(cbSouth009);
                         ApplyNewFilter(cbSouth009);
                         break;
                     case "ckSouth09":
+                        listApplyFilter.Add(cbSouth09);
                         ApplyNewFilter(cbSouth09);
                         break;
                     case "ckAll009":
+                        listApplyFilter.Add(cbAll009);
                         ApplyNewFilter(cbAll009);
                         break;
                     case "ckAll09":
+                        listApplyFilter.Add(cbAll09);
                         ApplyNewFilter(cbAll09);
                         break;
                     case "ckStartSchedule":
@@ -315,7 +353,6 @@ namespace Reskilling_Panel
 
         private void ApplyNewFilter(ComboBox cbb)
         {
-            prevcbb = cbb;
             List<string> selectedItemsCaption = new List<string>();
             List<Worker> wrkTemp = new List<Worker>();
             foreach (Item item in cbb.Items)
@@ -520,6 +557,7 @@ namespace Reskilling_Panel
                 w.ToDirections(true);
             Worker.SortFilterMask();
             FillLabelCountDirections();
+            listApplyFilter.Clear();
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
@@ -588,20 +626,20 @@ namespace Reskilling_Panel
 
         private void FillLabelCountDirections()
         {
-            LC009Centr.Content = Worker.CountDirections[6].ToString();
-            LC09Centr.Content = Worker.CountDirections[7].ToString();
-            LC009SZ.Content = Worker.CountDirections[8].ToString();
-            LC09SZ.Content = Worker.CountDirections[9].ToString();
-            LC009Siberia.Content = Worker.CountDirections[0].ToString();
-            LC09Siberia.Content = Worker.CountDirections[1].ToString();
-            LC009Ural.Content = Worker.CountDirections[2].ToString();
-            LC09Ural.Content = Worker.CountDirections[3].ToString();
-            LC009Volga.Content = Worker.CountDirections[4].ToString();
-            LC09Volga.Content = Worker.CountDirections[5].ToString();
-            LC009South.Content = Worker.CountDirections[13].ToString();
-            LC09South.Content = Worker.CountDirections[14].ToString();
-            LC009DV.Content = Worker.CountDirections[10].ToString();
-            LC09DV.Content = Worker.CountDirections[11].ToString();
+            LC009Centr.Content = Worker.CountInDirections[6].ToString();
+            LC09Centr.Content = Worker.CountInDirections[7].ToString();
+            LC009SZ.Content = Worker.CountInDirections[8].ToString();
+            LC09SZ.Content = Worker.CountInDirections[9].ToString();
+            LC009Siberia.Content = Worker.CountInDirections[0].ToString();
+            LC09Siberia.Content = Worker.CountInDirections[1].ToString();
+            LC009Ural.Content = Worker.CountInDirections[2].ToString();
+            LC09Ural.Content = Worker.CountInDirections[3].ToString();
+            LC009Volga.Content = Worker.CountInDirections[4].ToString();
+            LC09Volga.Content = Worker.CountInDirections[5].ToString();
+            LC009South.Content = Worker.CountInDirections[13].ToString();
+            LC09South.Content = Worker.CountInDirections[14].ToString();
+            LC009DV.Content = Worker.CountInDirections[10].ToString();
+            LC09DV.Content = Worker.CountInDirections[11].ToString();
         }
     }
 }
