@@ -20,6 +20,7 @@ namespace Reskilling_Panel
         private ExcelDataImport importAgTeam29;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
+        private ComboBox prevcbb = null;
 
         public MainWindow()
         {
@@ -87,7 +88,12 @@ namespace Reskilling_Panel
                 EjectData(0, Constants.AgTeam29DataEject);
             }
 
-            if (((MenuItem)sender).Header.ToString() == "Сбросить фильтр")
+            if (((MenuItem)sender).Header.ToString() == "Применить повторно")
+            {
+                if (prevcbb != null) ApplyNewFilter(prevcbb);
+            }
+
+            if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
                 if (ListWorker == null) return;
                 Worker.ClearFilterMask();
@@ -104,14 +110,86 @@ namespace Reskilling_Panel
 
         private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            int index = DGWorker.CurrentCell.Column.DisplayIndex;
-            if (index > 1) return;
+            int index;
+            try
+            {
+                index = DGWorker.CurrentCell.Column.DisplayIndex;
+            }
+            catch (NullReferenceException)
+            {
+                return;
+            }
 
             Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
-            if (SelectedWorker.AgentName != "NULL")
+            switch (index)
             {
-                Clipboard.SetText(SelectedWorker.AgentName);
-                lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                case 0:
+                    if (SelectedWorker.AgentName != "NULL")
+                    {
+                        Clipboard.SetText(SelectedWorker.AgentName);
+                        lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                    }
+                    break;
+                case 2:
+                    SelectedWorker.ChangeContentInDirections(6);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 3:
+                    SelectedWorker.ChangeContentInDirections(7);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 4:
+                    SelectedWorker.ChangeContentInDirections(8);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 5:
+                    SelectedWorker.ChangeContentInDirections(9);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 6:
+                    SelectedWorker.ChangeContentInDirections(0);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 7:
+                    SelectedWorker.ChangeContentInDirections(1);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 8:
+                    SelectedWorker.ChangeContentInDirections(2);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 9:
+                    SelectedWorker.ChangeContentInDirections(3);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 10:
+                    SelectedWorker.ChangeContentInDirections(4);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 11:
+                    SelectedWorker.ChangeContentInDirections(5);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 12:
+                    SelectedWorker.ChangeContentInDirections(13);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 13:
+                    SelectedWorker.ChangeContentInDirections(14);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 14:
+                    SelectedWorker.ChangeContentInDirections(10);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 15:
+                    SelectedWorker.ChangeContentInDirections(11);
+                    DGWorker.Items.Refresh();
+                    break;
+                case 16:
+                    SelectedWorker.ChangeContentInDirections(12);
+                    DGWorker.Items.Refresh();
+                    break;
             }
         }
 
@@ -237,6 +315,7 @@ namespace Reskilling_Panel
 
         private void ApplyNewFilter(ComboBox cbb)
         {
+            prevcbb = cbb;
             List<string> selectedItemsCaption = new List<string>();
             List<Worker> wrkTemp = new List<Worker>();
             foreach (Item item in cbb.Items)

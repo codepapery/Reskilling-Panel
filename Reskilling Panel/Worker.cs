@@ -161,14 +161,15 @@ namespace Reskilling_Panel
 
         public void ToDirections(bool flag_addfilter = false)
         {
+            Directions.Clear();
             if (Training.Count == 0)
             {
                 for (int i = 0; i < InDirections.Length; i++)
                     Training.Add("не заполнено");
-                Directions = Training;
+                Directions.AddRange(Training);
                 return;
             }
-            Directions = Training;
+            Directions.AddRange(Training);
             Array.Clear(CountAllDirections, 0, CountAllDirections.Length);
             for (int i = 0; i < InDirections.Length; i++)
                 if (InDirections[i] == true)
@@ -305,6 +306,13 @@ namespace Reskilling_Panel
             FilterMask_TOPAZ = new ObservableCollection<Item>(FilterMask_TOPAZ.OrderBy(x => x.Text));
             FilterMask_009_MRF_South = new ObservableCollection<Item>(FilterMask_009_MRF_South.OrderBy(x => x.Text));
             FilterMask_09_MRF_South = new ObservableCollection<Item>(FilterMask_09_MRF_South.OrderBy(x => x.Text));
-    }
+        }
+
+        public void ChangeContentInDirections(int index)
+        {
+            if (InDirections[index] == true) InDirections[index] = false;
+            else InDirections[index] = true;
+            ToDirections();
+        }
     }
 }

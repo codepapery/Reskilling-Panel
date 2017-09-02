@@ -18,7 +18,10 @@
                 <MenuItem Header="Отчет Agent Skill Group" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
                 <MenuItem Header="Отчет Agteam29" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem Header="Сбросить фильтр" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="Настройки фильтра" Height="25">
+                <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+                <MenuItem Header="Сбросить" Width="204" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+            </MenuItem>
             <MenuItem Header="Выход" Height="25" Click="MenuItem_Click"/>
             <MenuItem Header="О программе" Height="25" Click="MenuItem_Click"/>
         </Menu>
