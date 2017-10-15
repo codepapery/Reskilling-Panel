@@ -167,7 +167,7 @@
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
                 <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Центр 009"/>
@@ -181,7 +181,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Центр 09"/>
@@ -223,7 +223,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Сибирь 009"/>
@@ -237,7 +237,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Сибирь 09"/>
@@ -279,7 +279,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Волга 009"/>
@@ -293,7 +293,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="Волга 09"/>
@@ -335,7 +335,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="ДВ 009"/>
@@ -349,7 +349,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="ДВ 09"/>
@@ -377,7 +377,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 009"/>
@@ -391,7 +391,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 09"/>

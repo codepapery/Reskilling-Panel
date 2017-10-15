@@ -138,77 +138,77 @@ namespace Reskilling_Panel
                     break;
                 case 2:
                     SelectedWorker.ChangeContentInDirections(6);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 3:
                     SelectedWorker.ChangeContentInDirections(7);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 4:
                     SelectedWorker.ChangeContentInDirections(8);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 5:
                     SelectedWorker.ChangeContentInDirections(9);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 6:
                     SelectedWorker.ChangeContentInDirections(0);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 7:
                     SelectedWorker.ChangeContentInDirections(1);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 8:
                     SelectedWorker.ChangeContentInDirections(2);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 9:
                     SelectedWorker.ChangeContentInDirections(3);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 10:
                     SelectedWorker.ChangeContentInDirections(4);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 11:
                     SelectedWorker.ChangeContentInDirections(5);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 12:
                     SelectedWorker.ChangeContentInDirections(13);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 13:
                     SelectedWorker.ChangeContentInDirections(14);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 14:
                     SelectedWorker.ChangeContentInDirections(10);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 15:
                     SelectedWorker.ChangeContentInDirections(11);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 16:
                     SelectedWorker.ChangeContentInDirections(12);
-                    DGWorker.Items.Refresh();
+                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
             }
