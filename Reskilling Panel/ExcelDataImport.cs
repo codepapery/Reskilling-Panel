@@ -4,25 +4,14 @@ using System.Data.OleDb;
 
 namespace Reskilling_Panel
 {
-    class ExcelDataImport
+    public static class ExcelDataImport
     {
-        private DataSet ds;
-        private OleDbConnection cn;
-        private string filename;
-        public string ErrorMessage;
-        public DataTable tb;
+        private static DataSet ds;
+        private static OleDbConnection cn;
+        public static string ErrorMessage;
+        public static DataTable tb;
 
-        public ExcelDataImport(string filename)
-        {
-            this.filename = @filename;
-        }
-
-        public void ChangeFile(string filename)
-        {
-            this.filename = filename;
-        }
-
-        public bool Connection()
+        public static bool Connection(string filename, string NameSheet = "")
         {
             // Строка подключения
             string ConnectionString;
@@ -53,11 +42,11 @@ namespace Reskilling_Panel
                 ErrorMessage = "Ошибка! Поставщик \"Microsoft.ACE.OLEDB.12.0\" не зарегистрирован на локальном компьютере.";
                 return false;
             }
-
-            return true;
+            if (ImportTable(NameSheet)) return true;
+            else return false;
         }
 
-        public bool ImportTable(string NameSheet = "")
+        private static bool ImportTable(string NameSheet = "")
         {
             if(NameSheet == "")
             {

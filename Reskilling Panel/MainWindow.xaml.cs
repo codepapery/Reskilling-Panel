@@ -14,6 +14,7 @@ namespace Reskilling_Panel
         private SettingsStruct CSettings;
         private List<Worker> ListWorker;
         private List<Worker> FilteredListWorker;
+        private MainViewModel sets;
         private ExcelDataImport importSchedule;
         private ExcelDataImport importStatistica;
         private ExcelDataImport importAgSkill;
@@ -28,11 +29,9 @@ namespace Reskilling_Panel
             CSettings.Init();
             MIUpdate.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
-            lefttxtblock.Text = FileOperation.LoadingSettings(CSettings);
-            importSchedule = new ExcelDataImport(CSettings.sNameList[0]);
-            importStatistica = new ExcelDataImport(CSettings.sNameList[2]);
-            importAgSkill = new ExcelDataImport(CSettings.sNameList[5]);
-            importAgTeam29 = new ExcelDataImport(CSettings.sNameList[6]);
+            sets = new MainViewModel();
+            if (sets.PrevVersionSetFile) FileOperation.SaveSetFile(sets);
+            else if (!FileOperation.LoadingSetFile(ref sets)) lefttxtblock.Text = FileOperation.SaveSetFile(sets);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
             DispatcherTimer dtimer = new DispatcherTimer();
             dtimer.Tick += new EventHandler(dispatcherTimer_Tick);
@@ -47,14 +46,7 @@ namespace Reskilling_Panel
                 SettingsWindow wSettings = new SettingsWindow(CSettings);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
-                {
-                    CSettings = wSettings.InternalSet;
-                    importSchedule.ChangeFile(CSettings.sNameList[0]);
-                    importStatistica.ChangeFile(CSettings.sNameList[2]);
-                    importAgSkill.ChangeFile(CSettings.sNameList[5]);
-                    importAgTeam29.ChangeFile(CSettings.sNameList[6]);
-                    lefttxtblock.Text = FileOperation.SaveSettings(CSettings);
-                }
+                    lefttxtblock.Text = FileOperation.SaveSetFile(sets);
             }
 
             if (((MenuItem)sender).Header.ToString() == "Выход")
@@ -138,77 +130,62 @@ namespace Reskilling_Panel
                     break;
                 case 2:
                     SelectedWorker.ChangeContentInDirections(6);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 3:
                     SelectedWorker.ChangeContentInDirections(7);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 4:
                     SelectedWorker.ChangeContentInDirections(8);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 5:
                     SelectedWorker.ChangeContentInDirections(9);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 6:
                     SelectedWorker.ChangeContentInDirections(0);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 7:
                     SelectedWorker.ChangeContentInDirections(1);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 8:
                     SelectedWorker.ChangeContentInDirections(2);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 9:
                     SelectedWorker.ChangeContentInDirections(3);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 10:
                     SelectedWorker.ChangeContentInDirections(4);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 11:
                     SelectedWorker.ChangeContentInDirections(5);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 12:
                     SelectedWorker.ChangeContentInDirections(13);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 13:
                     SelectedWorker.ChangeContentInDirections(14);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 14:
                     SelectedWorker.ChangeContentInDirections(10);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 15:
                     SelectedWorker.ChangeContentInDirections(11);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
                 case 16:
                     SelectedWorker.ChangeContentInDirections(12);
-                    //DGWorker.Items.Refresh();
                     FillLabelCountDirections();
                     break;
             }

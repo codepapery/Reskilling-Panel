@@ -1,55 +1,37 @@
 ﻿using System;
 using System.IO;
+using System.Xml.Serialization;
 
 namespace Reskilling_Panel
 {
     public static class FileOperation
     {
-        public static string LoadingSettings(SettingsStruct set)
+        public static bool LoadingSetFile(ref MainViewModel set)
         {
+            XmlSerializer formatter = new XmlSerializer(typeof(MainViewModel));
             try
             {
-                StreamReader rdSettings = new StreamReader(@"Reskilling.INI", System.Text.Encoding.Default);
-                set.sNameList.Clear();
-                while (!rdSettings.EndOfStream)
+                using (FileStream fs = new FileStream("Reskilling.xml", FileMode.OpenOrCreate))
                 {
-                    set.sNameList.Add(rdSettings.ReadLine());
+                    set = (MainViewModel)formatter.Deserialize(fs);
                 }
-                rdSettings.Close();
-                if (set.sNameList.Count == 7)
-                {
-                    return "";
-                }
-                else
-                {
-                    set = new SettingsStruct();
-                    set.Init();
-                    StreamWriter wrSettings = new StreamWriter(@"Reskilling.INI", false, System.Text.Encoding.Default);
-                    foreach (string str in set.sNameList)
-                        wrSettings.WriteLine(str);
-                    wrSettings.Close();
-                    return "Создан новый файл: Reskilling.INI";
-                }
+                return true;
             }
-            catch (FileNotFoundException)
+            catch (InvalidOperationException)
             {
-                set = new SettingsStruct();
-                set.Init();
-                StreamWriter wrSettings = new StreamWriter(@"Reskilling.INI", false, System.Text.Encoding.Default);
-                foreach (string str in set.sNameList)
-                    wrSettings.WriteLine(str);
-                wrSettings.Close();
-                return "Создан новый файл: Reskilling.INI";
+                return false;
             }
+
         }
 
-        public static string SaveSettings(SettingsStruct set)
+        public static string SaveSetFile(MainViewModel set)
         {
-            StreamWriter wrSettings = new StreamWriter(@"Reskilling.INI", false, System.Text.Encoding.Default);
-            foreach (string str in set.sNameList)
-                wrSettings.WriteLine(str);
-            wrSettings.Close();
-            return "Настройки сохранены в файл: Reskilling.INI";
+            XmlSerializer formatter = new XmlSerializer(typeof(MainViewModel));
+            using (FileStream fs = new FileStream("Reskilling.xml", FileMode.Create))
+            {
+                formatter.Serialize(fs, set);
+            }
+            return "Настройки сохранены в файл: Reskilling.xml";
         }
 
         public static int GetLastUpdateFileInMinutes(string filename)
