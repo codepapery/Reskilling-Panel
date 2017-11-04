@@ -420,54 +420,31 @@ namespace Reskilling_Panel
             if (cmb != null) cmb.Text = null;
         }
 
-        private void EjectData(int date, int type_eject = 100)
+        private void EjectData(int date, int type_eject = 100)  //100 - All data eject
         {
+            Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
             if (type_eject == Constants.AllDataEject)
             {
-                if (!importSchedule.Connection())
+                if (!ExcelDataImport.Connection(dic))
                 {
-                    lefttxtblock.Text = importSchedule.ErrorMessage;
+                    lefttxtblock.Text = ExcelDataImport.ErrorMessage;
                     return;
                 }
-                if (!importSchedule.ImportTable(CSettings.sNameList[1]))
-                {
-                    lefttxtblock.Text = importSchedule.ErrorMessage;
-                    return;
-                }
+
                 ListWorker = new List<Worker>();
-                foreach (DataRow row in importSchedule.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
                     SearchAndAddWorker(row);
 
-                if (!importStatistica.Connection())
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                if (!importStatistica.ImportTable(CSettings.sNameList[3]))
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                DataColumnCollection dcc = importStatistica.tb.Columns;
+                DataColumnCollection dcc = ExcelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
                 int idxColName = dcc.IndexOf("ФИО"), idxColLogins = dcc.IndexOf("Login Name");
-                foreach (DataRow row in importStatistica.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[1][0].Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.FullName == row[idxColName].ToString());
                     if (idx != -1)
                         ListWorker[idx].AgentName = row[idxColLogins].ToString();
                 }
 
-                if (!importStatistica.Connection())
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                if (!importStatistica.ImportTable(CSettings.sNameList[4]))
-                {
-                    lefttxtblock.Text = importStatistica.ErrorMessage;
-                    return;
-                }
-                foreach (DataRow row in importStatistica.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
                     if (idx != -1)
@@ -482,17 +459,7 @@ namespace Reskilling_Panel
             if (type_eject == Constants.AllDataEject ||
                 type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgTeam29DataEject)
             {
-                if (!importAgTeam29.Connection())
-                {
-                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
-                    return;
-                }
-                if (!importAgTeam29.ImportTable())
-                {
-                    lefttxtblock.Text = importAgTeam29.ErrorMessage;
-                    return;
-                }
-                foreach (DataRow row in importAgTeam29.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
@@ -502,19 +469,9 @@ namespace Reskilling_Panel
             if (type_eject == Constants.AllDataEject ||
                 type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgSkillDataEject)
             {
-                if (!importAgSkill.Connection())
-                {
-                    lefttxtblock.Text = importAgSkill.ErrorMessage;
-                    return;
-                }
-                if (!importAgSkill.ImportTable())
-                {
-                    lefttxtblock.Text = importAgSkill.ErrorMessage;
-                    return;
-                }
                 foreach (Worker w in ListWorker)
                     w.IsOnline = false;
-                foreach (DataRow row in importAgSkill.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
                     if (idx != -1)
@@ -523,7 +480,7 @@ namespace Reskilling_Panel
                         ListWorker[idx].ClearInDirections();
                     }
                 }
-                foreach (DataRow row in importAgSkill.tb.Rows)
+                foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());

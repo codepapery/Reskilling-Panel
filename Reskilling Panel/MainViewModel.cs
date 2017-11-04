@@ -127,5 +127,30 @@ namespace Reskilling_Panel
             if (handler != null)
                 handler(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        public Dictionary<string, List<string>> ConvertStringToDic()
+        {
+            Dictionary<string, List<string>> dictionary = new Dictionary<string, List<string>>
+            {
+                [ScheduleFileName] = new List<string>
+                {
+                    ScheduleNameContentList
+                },
+                [StatisticaFileName] = new List<string>
+                {
+                    ST_NameContentList,
+                    ST_LeaningList
+                },
+                [AgentSkillFileName] = new List<string>
+                {
+                    ""
+                },
+                [AgTeam29FileName] = new List<string>
+                {
+                    ""
+                }
+            };
+            return dictionary;
+        }
     }
 }

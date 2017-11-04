@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
 
@@ -10,43 +11,53 @@ namespace Reskilling_Panel
         private static OleDbConnection cn;
         public static string ErrorMessage;
         public static DataTable tb;
+        public static Dictionary<int, List<DataTable>> dicDataTable;
 
-        public static bool Connection(string filename, string NameSheet = "")
+        public static bool Connection(Dictionary<string, List<string>> dictionary)
         {
             // Строка подключения
             string ConnectionString;
-            if (filename.EndsWith("xls"))
-                ConnectionString = String.Format($"Provider=Microsoft.Jet.OLEDB.4.0; Data Source={filename}; Extended Properties=Excel 8.0;");
-            else ConnectionString = String.Format($"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={filename};Extended Properties=\"Excel 12.0;HDR=YES;\"");
-
-            // Открываем соединение
-            ds = new DataSet("EXCEL");
-            cn = new OleDbConnection(ConnectionString);
-            try
+            ICollection<string> keys_fn = dictionary.Keys;
+            int count = 0;
+            foreach(string fn in keys_fn)
             {
-                cn.Open();
-            }
-            catch (OleDbException e)
-            {
-                ErrorMessage = "";
-                for (int i = 0; i < e.Errors.Count; i++)
+                if (fn.EndsWith("xls"))
+                    ConnectionString = String.Format($"Provider=Microsoft.Jet.OLEDB.4.0; Data Source={fn}; Extended Properties=Excel 8.0;");
+                else ConnectionString = String.Format($"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={fn};Extended Properties=\"Excel 12.0;HDR=YES;\"");
+                // Открываем соединение
+                ds = new DataSet("EXCEL");
+                cn = new OleDbConnection(ConnectionString);
+                try
                 {
-                    ErrorMessage += "Message: " + e.Errors[i].Message +
-                                     " Source: " + e.Errors[i].Source +
-                                     " SQLState: " + e.Errors[i].SQLState;
+                    cn.Open();
                 }
-                return false;
+                catch (OleDbException e)
+                {
+                    ErrorMessage = "";
+                    for (int i = 0; i < e.Errors.Count; i++)
+                    {
+                        ErrorMessage += "Message: " + e.Errors[i].Message +
+                                         " Source: " + e.Errors[i].Source +
+                                         " SQLState: " + e.Errors[i].SQLState;
+                    }
+                    return false;
+                }
+                catch (InvalidOperationException)
+                {
+                    ErrorMessage = "Ошибка! Поставщик \"Microsoft.ACE.OLEDB.12.0\" не зарегистрирован на локальном компьютере.";
+                    return false;
+                }
+                count++;
+                foreach (string ns in dictionary[fn])
+                {
+                    if (ImportTable(count, fn, ns)) return true;
+                    else return false;
+                }
             }
-            catch (InvalidOperationException)
-            {
-                ErrorMessage = "Ошибка! Поставщик \"Microsoft.ACE.OLEDB.12.0\" не зарегистрирован на локальном компьютере.";
-                return false;
-            }
-            if (ImportTable(NameSheet)) return true;
-            else return false;
+            return true;
         }
 
-        private static bool ImportTable(string NameSheet = "")
+        private static bool ImportTable(int CountFN, string FileName, string NameSheet)
         {
             if(NameSheet == "")
             {
@@ -65,10 +76,19 @@ namespace Reskilling_Panel
             }
             catch (OleDbException)
             {
-                ErrorMessage = $"Ошибка! Проверьте имя файла {filename} и название листа {NameSheet}.";
+                ErrorMessage = $"Ошибка! Проверьте имя файла {FileName} и название листа {NameSheet}.";
                 return false;
             }
             tb = ds.Tables[0];
+            if (dicDataTable.ContainsKey(CountFN))
+                dicDataTable[CountFN].Add(tb);
+            else
+            {
+                dicDataTable[CountFN] = new List<DataTable>
+                {
+                    tb
+                };
+            }
             cn.Close();
             return true;
         }
