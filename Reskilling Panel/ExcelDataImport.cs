@@ -9,9 +9,57 @@ namespace Reskilling_Panel
     {
         private static DataSet ds;
         private static OleDbConnection cn;
+        private static DataTable tb;
         public static string ErrorMessage;
-        public static DataTable tb;
         public static Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
+
+        public static void ImportDataTables(Dictionary<string, List<string>> dictionary)
+        {
+            ICollection<string> keys_fn = dictionary.Keys;
+            int count = 0;
+            foreach (string fn in keys_fn)
+            {
+                string ConnectionString;
+                if (fn.EndsWith("xls"))
+                    ConnectionString = String.Format($"Provider=Microsoft.Jet.OLEDB.4.0; Data Source={fn}; Extended Properties=Excel 8.0;");
+                else ConnectionString = String.Format($"Provider=Microsoft.ACE.OLEDB.12.0;Data Source={fn};Extended Properties=\"Excel 12.0;HDR=YES;\"");
+                cn = new OleDbConnection(ConnectionString);
+                cn.Open();
+                foreach (string ns in dictionary[fn])
+                {
+                    DataSet ds = new DataSet();
+                    string NameSheet = ns;
+                    if(NameSheet == "")
+                    {
+                        DataTable sheets = GetSchemaTable(ConnectionString);
+                        NameSheet = sheets.Rows[0].ItemArray[2].ToString();
+                    }
+                    string query = "SELECT * FROM [" + NameSheet + "]";
+                    OleDbDataAdapter data = new OleDbDataAdapter(query, cn);
+                    data.Fill(ds);
+                    tb = ds.Tables[0];
+                    if (dicDataTable.ContainsKey(count))
+                        dicDataTable[count].Add(tb);
+                    else
+                    {
+                        dicDataTable[count] = new List<DataTable>
+                        {
+                            tb
+                        };
+                    }
+                }
+                count++;
+                cn.Close();
+            }
+        }
+
+        static DataTable GetSchemaTable(string connectionString)
+        {
+                DataTable schemaTable = cn.GetOleDbSchemaTable(
+                    OleDbSchemaGuid.Tables,
+                    new object[] { null, null, null, "TABLE" });
+                return schemaTable;
+        }
 
         public static bool Connection(Dictionary<string, List<string>> dictionary)
         {
@@ -48,46 +96,47 @@ namespace Reskilling_Panel
                     return false;
                 }
            
-                foreach (string ns in dictionary[fn])
-                {
-                    if (!ImportTable(count, fn, ns)) return false;
-                }
+                if (!ImportTable(count, fn, dictionary[fn])) return false;
                 count++;
             }
             return true;
         }
 
-        private static bool ImportTable(int CountFN, string FileName, string NameSheet)
+        private static bool ImportTable(int CountFN, string FileName, List<string> NameSheets)
         {
-            if(NameSheet == "")
+            foreach(string ns in NameSheets)
             {
-                // Получаем спискок листов в файле
-                DataTable schemaTable =
-                    cn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables,
-                            new object[] { null, null, null, "TABLE" });
-                NameSheet = schemaTable.Rows[0].ItemArray[2].ToString();
-            }
-            // Выбираем все данные с листа
-            string select = $"SELECT * FROM [{NameSheet}]";   //$"SELECT * FROM [{NameSheet}A5:AE7]"
-            OleDbDataAdapter ad = new OleDbDataAdapter(select, cn);
-            try
-            {
-                ad.Fill(ds);
-            }
-            catch (OleDbException)
-            {
-                ErrorMessage = $"Ошибка! Проверьте имя файла {FileName} и название листа {NameSheet}.";
-                return false;
-            }
-            tb = ds.Tables[0];
-            if (dicDataTable.ContainsKey(CountFN))
-                dicDataTable[CountFN].Add(tb);
-            else
-            {
-                dicDataTable[CountFN] = new List<DataTable>
+                string NameSheet = ns;
+                if (NameSheet == "")
                 {
-                    tb
-                };
+                    // Получаем спискок листов в файле
+                    DataTable schemaTable =
+                        cn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables,
+                                new object[] { null, null, null, "TABLE" });
+                    NameSheet = schemaTable.Rows[0].ItemArray[2].ToString();
+                }
+                // Выбираем все данные с листа
+                string select = $"SELECT * FROM [{NameSheet}]";   //$"SELECT * FROM [{NameSheet}A5:AE7]"
+                OleDbDataAdapter ad = new OleDbDataAdapter(select, cn);
+                try
+                {
+                    ad.Fill(ds);
+                }
+                catch (OleDbException)
+                {
+                    ErrorMessage = $"Ошибка! Проверьте имя файла {FileName} и название листа {NameSheet}.";
+                    return false;
+                }
+                tb = ds.Tables[0];
+                if (dicDataTable.ContainsKey(CountFN))
+                    dicDataTable[CountFN].Add(tb);
+                else
+                {
+                    dicDataTable[CountFN] = new List<DataTable>
+                    {
+                        tb
+                    };
+                }
             }
             cn.Close();
             return true;

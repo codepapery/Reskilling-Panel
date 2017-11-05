@@ -419,11 +419,12 @@ namespace Reskilling_Panel
         private void EjectData(int date, int type_eject = 100)  //100 - All data eject
         {
             Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
-            if (!ExcelDataImport.Connection(dic))
+            ExcelDataImport.ImportDataTables(dic);
+            /*if (!ExcelDataImport.Connection(dic))
             {
                 lefttxtblock.Text = ExcelDataImport.ErrorMessage;
                 return;
-            }
+            }*/
             if (type_eject == Constants.AllDataEject)
             {
                 ListWorker = new List<Worker>();
