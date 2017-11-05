@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -83,6 +84,10 @@ namespace Reskilling_Panel
 
         [XmlIgnore]
         public bool PrevVersionSetFile = false;
+        [XmlIgnore]
+        public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
+        [XmlIgnore]
+        public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -119,6 +124,14 @@ namespace Reskilling_Panel
                 AgTeam29FileName = "agteam29.xlsx";
                 PrevVersionSetFile = false;
             }
+            RecommendedNumberOfWorkerDay = new ObservableCollection<string>
+            {
+                "15", "25", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
+            };
+            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>
+            {
+                "12", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
+            };
         }
 
         protected virtual void NotifyPropertyChanged([CallerMemberName] string propertyName = "")

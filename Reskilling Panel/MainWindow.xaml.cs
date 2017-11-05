@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -11,7 +12,6 @@ namespace Reskilling_Panel
 {
     public partial class MainWindow : Window
     {
-        private SettingsStruct CSettings;
         private List<Worker> ListWorker;
         private List<Worker> FilteredListWorker;
         private MainViewModel sets;
@@ -22,10 +22,10 @@ namespace Reskilling_Panel
         public MainWindow()
         {
             InitializeComponent();
-            CSettings.Init();
             MIUpdate.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
             sets = new MainViewModel();
+            this.DataContext = sets;
             if (sets.PrevVersionSetFile) FileOperation.SaveSetFile(sets);
             else if (!FileOperation.LoadingSetFile(ref sets)) lefttxtblock.Text = FileOperation.SaveSetFile(sets);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
@@ -419,12 +419,13 @@ namespace Reskilling_Panel
         private void EjectData(int date, int type_eject = 100)  //100 - All data eject
         {
             Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
-            ExcelDataImport.ImportDataTables(dic);
-            /*if (!ExcelDataImport.Connection(dic))
+
+            if (!ExcelDataImport.ImportDataTables(dic))
             {
                 lefttxtblock.Text = ExcelDataImport.ErrorMessage;
                 return;
-            }*/
+            }
+
             if (type_eject == Constants.AllDataEject)
             {
                 ListWorker = new List<Worker>();
