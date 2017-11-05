@@ -57,7 +57,6 @@
     <Compile Include="Constants.cs" />
     <Compile Include="Item.cs" />
     <Compile Include="MainViewModel.cs" />
-    <Compile Include="SettingsStruct.cs" />
     <Compile Include="SettingsWindow.xaml.cs">
       <DependentUpon>SettingsWindow.xaml</DependentUpon>
     </Compile>

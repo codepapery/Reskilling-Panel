@@ -7,7 +7,6 @@ namespace Reskilling_Panel
 {
     public static class ExcelDataImport
     {
-        private static DataSet ds;
         private static OleDbConnection cn;
         private static DataTable tb;
         public static string ErrorMessage;

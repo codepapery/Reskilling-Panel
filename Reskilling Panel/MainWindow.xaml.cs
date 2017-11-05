@@ -39,7 +39,7 @@ namespace Reskilling_Panel
         {
             if (((MenuItem)sender).Header.ToString() == "Настройки")
             {
-                SettingsWindow wSettings = new SettingsWindow(CSettings);
+                SettingsWindow wSettings = new SettingsWindow(sets);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
                     lefttxtblock.Text = FileOperation.SaveSetFile(sets);
