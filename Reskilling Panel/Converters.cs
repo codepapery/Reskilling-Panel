@@ -12,7 +12,7 @@ namespace Reskilling_Panel
             int a = System.Convert.ToInt32(values[0]);
             int b = System.Convert.ToInt32(values[1]);
             return (a < b) ?
-                new SolidColorBrush(Colors.OrangeRed)
+                new SolidColorBrush(Colors.LightPink)
                 : new SolidColorBrush(Colors.LightGreen);
         }
 
