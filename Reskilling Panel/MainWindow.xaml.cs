@@ -15,10 +15,6 @@ namespace Reskilling_Panel
         private List<Worker> ListWorker;
         private List<Worker> FilteredListWorker;
         private MainViewModel sets;
-        private ExcelDataImport importSchedule;
-        private ExcelDataImport importStatistica;
-        private ExcelDataImport importAgSkill;
-        private ExcelDataImport importAgTeam29;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
         private List<ComboBox> listApplyFilter;
@@ -423,14 +419,13 @@ namespace Reskilling_Panel
         private void EjectData(int date, int type_eject = 100)  //100 - All data eject
         {
             Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
+            if (!ExcelDataImport.Connection(dic))
+            {
+                lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                return;
+            }
             if (type_eject == Constants.AllDataEject)
             {
-                if (!ExcelDataImport.Connection(dic))
-                {
-                    lefttxtblock.Text = ExcelDataImport.ErrorMessage;
-                    return;
-                }
-
                 ListWorker = new List<Worker>();
                 foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
                     SearchAndAddWorker(row);
@@ -446,6 +441,7 @@ namespace Reskilling_Panel
 
                 foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
                 {
+                    string s = row[1].ToString();
                     int idx = ListWorker.FindIndex(x => x.FullName == row[1].ToString());
                     if (idx != -1)
                     {

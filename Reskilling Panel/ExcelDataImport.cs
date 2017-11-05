@@ -11,7 +11,7 @@ namespace Reskilling_Panel
         private static OleDbConnection cn;
         public static string ErrorMessage;
         public static DataTable tb;
-        public static Dictionary<int, List<DataTable>> dicDataTable;
+        public static Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
 
         public static bool Connection(Dictionary<string, List<string>> dictionary)
         {
@@ -47,12 +47,12 @@ namespace Reskilling_Panel
                     ErrorMessage = "Ошибка! Поставщик \"Microsoft.ACE.OLEDB.12.0\" не зарегистрирован на локальном компьютере.";
                     return false;
                 }
-                count++;
+           
                 foreach (string ns in dictionary[fn])
                 {
-                    if (ImportTable(count, fn, ns)) return true;
-                    else return false;
+                    if (!ImportTable(count, fn, ns)) return false;
                 }
+                count++;
             }
             return true;
         }
