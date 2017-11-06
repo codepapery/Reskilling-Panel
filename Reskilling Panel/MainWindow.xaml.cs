@@ -485,6 +485,7 @@ namespace Reskilling_Panel
                 }
             }
 
+            Worker.ClearFilterMask();
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);
             Worker.SortFilterMask();

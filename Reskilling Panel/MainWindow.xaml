@@ -9,6 +9,8 @@
 
     <Window.Resources>
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
+        <local:DayToColorConverter x:Key="DayToColorConverter"/>
+        <local:EveningToColorConverter x:Key="EveningToColorConverter"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -92,130 +94,145 @@
                     <Rectangle Grid.Row="1" Grid.Column="1">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[0]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Centr" Content="0" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Centr" Content="{Binding Path=CurrentNumberOfWorker[0], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="2">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[1]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Centr" Content="0" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Centr" Content="{Binding Path=CurrentNumberOfWorker[1], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="3">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[2]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009SZ" Content="0" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009SZ" Content="{Binding Path=CurrentNumberOfWorker[2], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="4">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[3]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09SZ" Content="0" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09SZ" Content="{Binding Path=CurrentNumberOfWorker[3], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="5">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[4]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Siberia" Content="0" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Siberia" Content="{Binding Path=CurrentNumberOfWorker[4], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="6">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[5]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Siberia" Content="0" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Siberia" Content="{Binding Path=CurrentNumberOfWorker[5], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="7">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[6]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Ural" Content="0" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Ural" Content="{Binding Path=CurrentNumberOfWorker[6], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="8">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[7]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Ural" Content="0" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Ural" Content="{Binding Path=CurrentNumberOfWorker[7], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="9">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[8]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Volga" Content="0" Grid.Column="1" Grid.Row="9" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Volga" Content="{Binding Path=CurrentNumberOfWorker[8], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="9" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="10">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[9]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Volga" Content="0" Grid.Column="1" Grid.Row="10" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Volga" Content="{Binding Path=CurrentNumberOfWorker[9], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="10" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="11">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[10]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009South" Content="0" Grid.Column="1" Grid.Row="11" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009South" Content="{Binding Path=CurrentNumberOfWorker[10], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="11" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="12">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[11]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09South" Content="0" Grid.Column="1" Grid.Row="12" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09South" Content="{Binding Path=CurrentNumberOfWorker[11], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="12" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="13">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[12]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[12]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[12]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009DV" Content="0" Grid.Column="1" Grid.Row="13" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009DV" Content="{Binding Path=CurrentNumberOfWorker[12], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="13" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="14">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
+                                <Binding Path="CurrentNumberOfWorker[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[13]"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09DV" Content="0" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
-                    
+                    <Label x:Name="LC09DV" Content="{Binding Path=CurrentNumberOfWorker[13], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
+
+                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding RecommendedNumberOfWorkerDay[0], Converter={StaticResource DayToColorConverter}}"/>
                     <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
@@ -231,6 +248,8 @@
                     <Label x:Name="LSouth09" Content="{Binding Path=RecommendedNumberOfWorkerDay[11], Mode=TwoWay}" Grid.Column="2" Grid.Row="12" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[12], Mode=TwoWay}" Grid.Column="2" Grid.Row="13" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[13], Mode=TwoWay}" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    
+                    <Rectangle Grid.Row="0" Grid.Column="3" Fill="{Binding RecommendedNumberOfWorkerDay[0], Converter={StaticResource EveningToColorConverter}}"/>
                     <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[0], Mode=TwoWay}" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[1], Mode=TwoWay}" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>

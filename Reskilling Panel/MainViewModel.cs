@@ -88,6 +88,8 @@ namespace Reskilling_Panel
         public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
         [XmlIgnore]
         public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
+        [XmlIgnore]
+        public ObservableCollection<string> CurrentNumberOfWorker { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -131,6 +133,10 @@ namespace Reskilling_Panel
             RecommendedNumberOfWorkerEvening = new ObservableCollection<string>
             {
                 "12", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
+            };
+            CurrentNumberOfWorker = new ObservableCollection<string>
+            {
+                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
             };
         }
 
