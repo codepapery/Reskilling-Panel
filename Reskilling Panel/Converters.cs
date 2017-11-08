@@ -30,7 +30,7 @@ namespace Reskilling_Panel
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            int hour = DateTime.Now.Hour;
+            int hour = (int)value;
             if (hour < 15) return new SolidColorBrush(Colors.LightGreen);
             else return new SolidColorBrush(Colors.White);
         }
@@ -45,7 +45,7 @@ namespace Reskilling_Panel
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            int hour = DateTime.Now.Hour;
+            int hour = (int)value;
             if (hour > 15) return new SolidColorBrush(Colors.LightGreen);
             else return new SolidColorBrush(Colors.White);
         }

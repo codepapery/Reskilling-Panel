@@ -19,10 +19,7 @@
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem x:Name="MIUpdate" Header="Обновить файлы отчетов" Height="25">
-                <MenuItem Header="Оба отчета" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
-                <MenuItem Header="Отчет Agent Skill Group" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
-                <MenuItem Header="Отчет Agteam29" Width="215" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+            <MenuItem x:Name="MIUpdate" Header="Обновить файлы отчетов" Height="25" Click="MenuItem_Click">
             </MenuItem>
             <MenuItem Header="Настройки фильтра" Height="25">
                 <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>
@@ -232,7 +229,7 @@
                     </Rectangle>
                     <Label x:Name="LC09DV" Content="{Binding Path=CurrentNumberOfWorker[13], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
 
-                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding RecommendedNumberOfWorkerDay[0], Converter={StaticResource DayToColorConverter}}"/>
+                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding ColorOfHour, Converter={StaticResource DayToColorConverter}}"/>
                     <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
@@ -249,7 +246,7 @@
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[12], Mode=TwoWay}" Grid.Column="2" Grid.Row="13" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[13], Mode=TwoWay}" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     
-                    <Rectangle Grid.Row="0" Grid.Column="3" Fill="{Binding RecommendedNumberOfWorkerDay[0], Converter={StaticResource EveningToColorConverter}}"/>
+                    <Rectangle Grid.Row="0" Grid.Column="3" Fill="{Binding ColorOfHour, Converter={StaticResource EveningToColorConverter}}"/>
                     <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[0], Mode=TwoWay}" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[1], Mode=TwoWay}" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>

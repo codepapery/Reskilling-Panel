@@ -53,28 +53,18 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
-                EjectData(DateTime.Now.Day);
+                EjectData(DateTime.Now.Day, Constants.UpdateAllData);
             }
 
             if (((MenuItem)sender).Header.ToString() == "На завтра")
             {
                 DateTime Tomorrow = DateTime.Now.AddDays(1);
-                EjectData(Tomorrow.Day);
+                EjectData(Tomorrow.Day, Constants.UpdateAllData);
             }
 
-            if (((MenuItem)sender).Header.ToString() == "Оба отчета")
+            if (((MenuItem)sender).Header.ToString() == "Обновить файлы отчетов")
             {
-                EjectData(0, Constants.AgSkillAndAgTeam29DataEject);
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Отчет Agent Skill Group")
-            {
-                EjectData(0, Constants.AgSkillDataEject);
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Отчет Agteam29")
-            {
-                EjectData(0, Constants.AgTeam29DataEject);
+                EjectData(0, Constants.UpdateWithoutSchedule);
             }
 
             if (((MenuItem)sender).Header.ToString() == "Применить повторно")
@@ -232,6 +222,7 @@ namespace Reskilling_Panel
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
+            sets.ColorOfHour = DateTime.Now.Hour;
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes("agteam29.xlsx");
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes("agentskill.xlsx");
             righttxtblock.Text = "Файл agteam29.xlsx: " + minutesFile1.ToString() + " минут назад";
@@ -416,7 +407,7 @@ namespace Reskilling_Panel
             if (cmb != null) cmb.Text = null;
         }
 
-        private void EjectData(int date, int type_eject = 100)  //100 - All data eject
+        private void EjectData(int date, int TypeOfUpdate)  //100 - All data eject
         {
             Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
 
@@ -426,7 +417,7 @@ namespace Reskilling_Panel
                 return;
             }
 
-            if (type_eject == Constants.AllDataEject)
+            if (TypeOfUpdate == Constants.UpdateAllData)
             {
                 ListWorker = new List<Worker>();
                 foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
@@ -454,19 +445,14 @@ namespace Reskilling_Panel
                 }
             }
 
-            if (type_eject == Constants.AllDataEject ||
-                type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgTeam29DataEject)
+            if (TypeOfUpdate == Constants.UpdateWithoutSchedule || TypeOfUpdate == Constants.UpdateAllData)
             {
                 foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
                 {
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[2].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[3].ToString());
                 }
-            }
 
-            if (type_eject == Constants.AllDataEject ||
-                type_eject == Constants.AgSkillAndAgTeam29DataEject || type_eject == Constants.AgSkillDataEject)
-            {
                 foreach (Worker w in ListWorker)
                     w.IsOnline = false;
                 foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
