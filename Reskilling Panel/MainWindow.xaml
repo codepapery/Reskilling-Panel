@@ -271,18 +271,6 @@
                     <Setter Property="Background" Value="LightGray" />
                 </Style>
             </DataGrid.Resources>
-            <DataGrid.RowStyle>
-                <Style TargetType="DataGridRow">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsOnline}" Value="True">
-                            <Setter Property="Background" Value="LightGreen"></Setter>
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding AgentName}" Value="NULL">
-                            <Setter Property="Background" Value="LightPink"></Setter>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </DataGrid.RowStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>
@@ -297,8 +285,21 @@
                             </ComboBox>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="ToolTip" Value="{Binding FullName}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOnline}" Value="true">
+                                    <Setter Property="Background" Value="LightGreen"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding AgentName}" Value="NULL">
+                                    <Setter Property="Background" Value="LightPink"></Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" />
+                <!--DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" /-->
                 <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
