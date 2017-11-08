@@ -72,9 +72,9 @@ namespace Reskilling_Panel
         private string _StartSchedule;
         private string _EndSchedule;
         public ObservableRangeCollection<string> Directions { get; set; }
+        public ObservableCollection<int> CountAllDirections { get; set; }
         private List<string> Training;
         private bool _IsOnline;
-        private int[] _CountAllDirections;
         public bool[] InDirections;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
@@ -112,15 +112,6 @@ namespace Reskilling_Panel
             {
                 _IsOnline = value;
                 OnPropertyChanged("isOnline");
-            }
-        }
-        public int[] CountAllDirections
-        {
-            get { return _CountAllDirections; }
-            set
-            {
-                _CountAllDirections = value;
-                OnPropertyChanged("CountAllDirections");
             }
         }
 
@@ -180,7 +171,10 @@ namespace Reskilling_Panel
             Directions = new ObservableRangeCollection<string>();
             Training = new List<string>();
             InDirections = new bool[15];
-            CountAllDirections = new int[2];
+            CountAllDirections = new ObservableCollection<int>()
+            {
+                0, 0
+            };
         }
 
         private void SetStartAndEndSchedule()
@@ -213,6 +207,7 @@ namespace Reskilling_Panel
         public void ToDirections(bool flag_addfilter = false)
         {
             Directions.Clear();
+            CountAllDirections[0] = CountAllDirections[1] = 0;
             if (Training.Count == 0)
             {
                 for (int i = 0; i < InDirections.Length; i++)
@@ -221,7 +216,6 @@ namespace Reskilling_Panel
                 return;
             }
             Directions.AddRange(Training);
-            Array.Clear(CountAllDirections, 0, CountAllDirections.Length);
             for (int i = 0; i < InDirections.Length; i++)
                 if (InDirections[i] == true)
                 {

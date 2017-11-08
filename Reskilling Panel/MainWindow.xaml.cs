@@ -105,15 +105,13 @@ namespace Reskilling_Panel
             }
 
             Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
+            if (SelectedWorker.AgentName != "NULL")
+            {
+                Clipboard.SetText(SelectedWorker.AgentName);
+                lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+            }
             switch (index)
             {
-                case 0:
-                    if (SelectedWorker.AgentName != "NULL")
-                    {
-                        Clipboard.SetText(SelectedWorker.AgentName);
-                        lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
-                    }
-                    break;
                 case 2:
                     SelectedWorker.ChangeContentInDirections(6);
                     FillLabelCountDirections();
