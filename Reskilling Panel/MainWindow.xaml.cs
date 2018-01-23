@@ -112,63 +112,63 @@ namespace Reskilling_Panel
             }
             switch (index)
             {
-                case 2:
+                case 1:
                     SelectedWorker.ChangeContentInDirections(6);
                     FillLabelCountDirections();
                     break;
-                case 3:
+                case 2:
                     SelectedWorker.ChangeContentInDirections(7);
                     FillLabelCountDirections();
                     break;
-                case 4:
+                case 3:
                     SelectedWorker.ChangeContentInDirections(8);
                     FillLabelCountDirections();
                     break;
-                case 5:
+                case 4:
                     SelectedWorker.ChangeContentInDirections(9);
                     FillLabelCountDirections();
                     break;
-                case 6:
+                case 5:
                     SelectedWorker.ChangeContentInDirections(0);
                     FillLabelCountDirections();
                     break;
-                case 7:
+                case 6:
                     SelectedWorker.ChangeContentInDirections(1);
                     FillLabelCountDirections();
                     break;
-                case 8:
+                case 7:
                     SelectedWorker.ChangeContentInDirections(2);
                     FillLabelCountDirections();
                     break;
-                case 9:
+                case 8:
                     SelectedWorker.ChangeContentInDirections(3);
                     FillLabelCountDirections();
                     break;
-                case 10:
+                case 9:
                     SelectedWorker.ChangeContentInDirections(4);
                     FillLabelCountDirections();
                     break;
-                case 11:
+                case 10:
                     SelectedWorker.ChangeContentInDirections(5);
                     FillLabelCountDirections();
                     break;
-                case 12:
+                case 11:
                     SelectedWorker.ChangeContentInDirections(13);
                     FillLabelCountDirections();
                     break;
-                case 13:
+                case 12:
                     SelectedWorker.ChangeContentInDirections(14);
                     FillLabelCountDirections();
                     break;
-                case 14:
+                case 13:
                     SelectedWorker.ChangeContentInDirections(10);
                     FillLabelCountDirections();
                     break;
-                case 15:
+                case 14:
                     SelectedWorker.ChangeContentInDirections(11);
                     FillLabelCountDirections();
                     break;
-                case 16:
+                case 15:
                     SelectedWorker.ChangeContentInDirections(12);
                     FillLabelCountDirections();
                     break;
