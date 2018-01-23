@@ -230,7 +230,10 @@
                     <Label x:Name="LC09DV" Content="{Binding Path=CurrentNumberOfWorker[13], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
 
                     <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding ColorOfHour, Converter={StaticResource DayToColorConverter}}"/>
-                    <Label Content="На день" Grid.Column="2" Grid.Row="0"/>
+                    <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0">
+                        <Label Content="На день"/>
+                        <RadioButton HorizontalAlignment="Center"/>
+                    </StackPanel>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[2], Mode=TwoWay}" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
@@ -247,7 +250,10 @@
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[13], Mode=TwoWay}" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     
                     <Rectangle Grid.Row="0" Grid.Column="3" Fill="{Binding ColorOfHour, Converter={StaticResource EveningToColorConverter}}"/>
-                    <Label Content="На вечер" Grid.Column="3" Grid.Row="0"/>
+                    <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0">
+                        <Label Content="На вечер"/>
+                        <RadioButton HorizontalAlignment="Center"/>
+                    </StackPanel>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[0], Mode=TwoWay}" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[1], Mode=TwoWay}" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[2], Mode=TwoWay}" Grid.Column="3" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
