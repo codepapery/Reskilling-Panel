@@ -229,10 +229,21 @@
                     </Rectangle>
                     <Label x:Name="LC09DV" Content="{Binding Path=CurrentNumberOfWorker[13], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
 
-                    <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding ColorOfHour, Converter={StaticResource DayToColorConverter}}"/>
+                    <Rectangle Grid.Row="0" Grid.Column="2">
+                        <Rectangle.Style>
+                            <Style TargetType="Rectangle">
+                                <Setter Property="Fill" Value="White"></Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=RBDay,Path=IsChecked}" Value="True">
+                                        <Setter Property="Fill" Value="LightGreen"></Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
                     <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0">
                         <Label Content="На день"/>
-                        <RadioButton HorizontalAlignment="Center"/>
+                        <RadioButton x:Name="RBDay" HorizontalAlignment="Center" IsChecked="True" Checked="RadioButton_Checked"/>
                     </StackPanel>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
@@ -248,11 +259,22 @@
                     <Label x:Name="LSouth09" Content="{Binding Path=RecommendedNumberOfWorkerDay[11], Mode=TwoWay}" Grid.Column="2" Grid.Row="12" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[12], Mode=TwoWay}" Grid.Column="2" Grid.Row="13" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[13], Mode=TwoWay}" Grid.Column="2" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
-                    
-                    <Rectangle Grid.Row="0" Grid.Column="3" Fill="{Binding ColorOfHour, Converter={StaticResource EveningToColorConverter}}"/>
+
+                    <Rectangle Grid.Row="0" Grid.Column="3">
+                        <Rectangle.Style>
+                            <Style TargetType="Rectangle">
+                                <Setter Property="Fill" Value="White"></Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=RBEvening,Path=IsChecked}" Value="True">
+                                        <Setter Property="Fill" Value="LightGreen"></Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
                     <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0">
                         <Label Content="На вечер"/>
-                        <RadioButton HorizontalAlignment="Center"/>
+                        <RadioButton x:Name="RBEvening" HorizontalAlignment="Center" Checked="RadioButton_Checked"/>
                     </StackPanel>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[0], Mode=TwoWay}" Grid.Column="3" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[1], Mode=TwoWay}" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>

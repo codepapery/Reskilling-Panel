@@ -558,5 +558,16 @@ namespace Reskilling_Panel
             LC009DV.Content = Worker.CountInDirections[10].ToString();
             LC09DV.Content = Worker.CountInDirections[11].ToString();
         }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            RadioButton radioButton = e.Source as RadioButton;
+            if (radioButton.Name == "RBDay")
+            {
+                if (RBEvening != null) RBEvening.IsChecked = false;
+            }
+            else
+                RBDay.IsChecked = false;
+        }
     }
 }
