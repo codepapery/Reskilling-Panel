@@ -9,9 +9,9 @@ namespace Reskilling_Panel
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
-            int hour = DateTime.Now.Hour;
+            bool isDaySelected = (bool)values[3];
             double b;
-            if(hour < 15) b = System.Convert.ToDouble(values[1]);
+            if(isDaySelected) b = System.Convert.ToDouble(values[1]);
             else b = System.Convert.ToDouble(values[2]);
             double a = System.Convert.ToDouble(values[0]);
             double c = (a / b) * 100;
@@ -21,36 +21,6 @@ namespace Reskilling_Panel
         }
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
-
-    class DayToColorConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            int hour = (int)value;
-            if (hour < 15) return new SolidColorBrush(Colors.LightGreen);
-            else return new SolidColorBrush(Colors.White);
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
-
-    class EveningToColorConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            int hour = (int)value;
-            if (hour > 15) return new SolidColorBrush(Colors.LightGreen);
-            else return new SolidColorBrush(Colors.White);
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }

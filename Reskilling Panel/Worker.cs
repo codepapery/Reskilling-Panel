@@ -177,11 +177,31 @@ namespace Reskilling_Panel
             };
         }
 
+        public Worker(string AgentName, bool isOnline)
+        {
+            this.FullName = "";
+            this.Schedule = "NULL";
+            this.AgentName = AgentName;
+            IsOnline = isOnline;
+            Directions = new ObservableRangeCollection<string>();
+            Training = new List<string>();
+            InDirections = new bool[15];
+            CountAllDirections = new ObservableCollection<int>()
+            {
+                0, 0
+            };
+        }
+
         private void SetStartAndEndSchedule()
         {
-            int offset = Schedule.IndexOf('-');
-            StartSchedule = Schedule.Substring(0, offset);
-            EndSchedule = Schedule.Substring(offset + 1);
+            if (Schedule == "NULL")
+                StartSchedule = EndSchedule = "NULL";
+            else
+            {
+                int offset = Schedule.IndexOf('-');
+                StartSchedule = Schedule.Substring(0, offset);
+                EndSchedule = Schedule.Substring(offset + 1);
+            }
         }
 
         public void AddTraining(string training)

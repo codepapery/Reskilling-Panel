@@ -9,8 +9,6 @@
 
     <Window.Resources>
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
-        <local:DayToColorConverter x:Key="DayToColorConverter"/>
-        <local:EveningToColorConverter x:Key="EveningToColorConverter"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -94,6 +92,7 @@
                                 <Binding Path="CurrentNumberOfWorker[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[0]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -104,6 +103,7 @@
                                 <Binding Path="CurrentNumberOfWorker[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[1]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -114,6 +114,7 @@
                                 <Binding Path="CurrentNumberOfWorker[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[2]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -124,6 +125,7 @@
                                 <Binding Path="CurrentNumberOfWorker[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[3]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -134,6 +136,7 @@
                                 <Binding Path="CurrentNumberOfWorker[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[4]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -144,6 +147,7 @@
                                 <Binding Path="CurrentNumberOfWorker[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[5]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -154,6 +158,7 @@
                                 <Binding Path="CurrentNumberOfWorker[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[6]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -164,6 +169,7 @@
                                 <Binding Path="CurrentNumberOfWorker[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[7]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -174,6 +180,7 @@
                                 <Binding Path="CurrentNumberOfWorker[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[8]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -184,6 +191,7 @@
                                 <Binding Path="CurrentNumberOfWorker[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[9]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -194,6 +202,7 @@
                                 <Binding Path="CurrentNumberOfWorker[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[10]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -204,6 +213,7 @@
                                 <Binding Path="CurrentNumberOfWorker[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[11]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -214,6 +224,7 @@
                                 <Binding Path="CurrentNumberOfWorker[12]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[12]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[12]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
@@ -224,6 +235,7 @@
                                 <Binding Path="CurrentNumberOfWorker[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[13]"/>
+                                <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
