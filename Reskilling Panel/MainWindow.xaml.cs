@@ -93,6 +93,7 @@ namespace Reskilling_Panel
 
         private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if (DGWorker.SelectedItem == null) return;
             int index;
             try
             {
@@ -484,7 +485,83 @@ namespace Reskilling_Panel
                 return;
             }
 
-            if (TypeOfUpdate == Constants.UpdateAllData)
+
+
+
+            List<Worker> AllWorkers = new List<Worker>();
+            //Формируем список всех сотрудников: ФИО и Логин
+            DataColumnCollection dcc1 = ExcelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
+            int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
+            foreach (DataRow row in ExcelDataImport.dicDataTable[1][0].Rows)
+                AllWorkers.Add(new Worker(row[idxFullName].ToString(), row[idxLogins].ToString(), false));
+            //Заполняем данные по обучению
+            foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
+            {
+                string s = row[1].ToString();
+                int idx = AllWorkers.FindIndex(x => x.FullName == row[1].ToString());
+                if (idx != -1)
+                {
+                    for (int i = 3; i < 18; i++)
+                        AllWorkers[idx].AddTraining(row[i].ToString());
+                    AllWorkers[idx].ToDirections();
+                }
+            }
+            //Заполняем данные по подключеным направлениям
+            foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[3].ToString());
+            }
+            //Заполняем время смены согласно графику
+            foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            {
+                string name = row[4].ToString();
+                name = name.ToLower();
+                if (name.StartsWith("вакансия")) continue;
+                int offsetday = 5 + DateTime.Now.Day;
+                int idxWorker = AllWorkers.FindIndex(x => x.FullName == row[4].ToString());
+                if (idxWorker == -1) continue;
+                try
+                {
+                    string schema = row[offsetday].ToString();
+                    if (schema.IndexOf(':') != -1)
+                    {
+                        int offset = schema.IndexOf('-');
+                        AllWorkers[idxWorker].StartSchedule = schema.Substring(0, offset);
+                        AllWorkers[idxWorker].EndSchedule = schema.Substring(offset + 1).TrimEnd(',');
+                        AllWorkers[idxWorker].IsWorksToday = true;
+                    }                    
+                }
+                catch (IndexOutOfRangeException)
+                {
+                    lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
+                }
+            }
+            //Отмечаем тех кто онлайн и актуализируем подключенные направления
+            foreach (Worker w in AllWorkers)
+                w.IsOnline = false;
+            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1)
+                {
+                    AllWorkers[idx].IsOnline = true;
+                    AllWorkers[idx].IsWorksToday = true;
+                    AllWorkers[idx].ClearInDirections();
+                }
+            }
+            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
+            }
+
+
+
+
+
+
+            /*if (TypeOfUpdate == Constants.UpdateAllData)
             {
                 int today = DateTime.Now.Day;
                 ListWorker = new List<Worker>();
@@ -537,8 +614,9 @@ namespace Reskilling_Panel
                     int idx = ListWorker.FindIndex(x => x.AgentName == row[1].ToString());
                     if (idx != -1) ListWorker[idx].ToInDirections(row[0].ToString());
                 }
-            }
+            }*/
 
+            ListWorker = AllWorkers.FindAll(x => x.IsWorksToday == true);
             Worker.ClearFilterMask();
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);

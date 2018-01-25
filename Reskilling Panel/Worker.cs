@@ -75,6 +75,7 @@ namespace Reskilling_Panel
         public ObservableCollection<int> CountAllDirections { get; set; }
         private List<string> Training;
         private bool _IsOnline;
+        public bool IsWorksToday;
         public bool[] InDirections;
         public string FullName { get; protected set; }
         public string AgentName { get; set; }
@@ -177,12 +178,12 @@ namespace Reskilling_Panel
             };
         }
 
-        public Worker(string AgentName, bool isOnline)
+        public Worker(string FullName, string AgentName, bool isWorksToday)
         {
-            this.FullName = "";
-            this.Schedule = "NULL";
+            this.FullName = FullName;
             this.AgentName = AgentName;
-            IsOnline = isOnline;
+            Schedule = "-1";
+            IsOnline = false;
             Directions = new ObservableRangeCollection<string>();
             Training = new List<string>();
             InDirections = new bool[15];
