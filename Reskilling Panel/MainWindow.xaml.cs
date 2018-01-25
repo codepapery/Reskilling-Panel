@@ -538,8 +538,8 @@ namespace Reskilling_Panel
                 }
             }
             //Отмечаем тех кто онлайн и актуализируем подключенные направления
-            foreach (Worker w in AllWorkers)
-                w.IsOnline = false;
+            //foreach (Worker w in AllWorkers)
+            //    w.IsOnline = false;
             foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
