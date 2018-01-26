@@ -394,6 +394,7 @@ namespace Reskilling_Panel
             FillLabelCountDirections();
             CreateFilters();
             FilteredListWorker = wrkTemp;
+            LSelectedWorkers.Content = FilteredListWorker.Count;
             DGWorker.ItemsSource = null;
             DGWorker.ItemsSource = FilteredListWorker;
         }
@@ -470,6 +471,7 @@ namespace Reskilling_Panel
             FillLabelCountDirections();
             listApplyFilter.Clear();
             FilteredListWorker = ListWorker;
+            LSelectedWorkers.Content = FilteredListWorker.Count;
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
             MIUpdate.IsEnabled = true;
@@ -617,6 +619,7 @@ namespace Reskilling_Panel
             }*/
 
             ListWorker = AllWorkers.FindAll(x => x.IsWorksToday == true);
+            LSelectedWorkers.Content = ListWorker.Count;
             Worker.ClearFilterMask();
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);

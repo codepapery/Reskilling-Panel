@@ -304,6 +304,14 @@
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[13], Mode=TwoWay}" Grid.Column="3" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                 </Grid>
             </GroupBox>
+            <GroupBox Header="Инфо панель" Height="136" Width="256">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Количество сотрудников:"/>
+                        <Label x:Name="LSelectedWorkers" Content="0"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
         </StackPanel>
         <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Resources>
