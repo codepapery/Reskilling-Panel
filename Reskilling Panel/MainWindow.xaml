@@ -352,7 +352,7 @@
                                 <DataTrigger Binding="{Binding IsOnline}" Value="true">
                                     <Setter Property="Background" Value="LightGreen"/>
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding AgentName}" Value="NULL">
+                                <DataTrigger Binding="{Binding FullName}" Value="NULL">
                                     <Setter Property="Background" Value="LightPink"></Setter>
                                 </DataTrigger>
                             </Style.Triggers>

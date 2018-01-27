@@ -12,9 +12,10 @@ namespace Reskilling_Panel
 {
     public partial class MainWindow : Window
     {
+        private DateTime SelectedDate;
         private List<Worker> ListWorker;
         private List<Worker> FilteredListWorker;
-        private MainViewModel sets;
+        private MainViewModel mainViewModel;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
         private List<ComboBox> listApplyFilter;
@@ -24,16 +25,16 @@ namespace Reskilling_Panel
             InitializeComponent();
             MIUpdate.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
-            sets = new MainViewModel();
-            this.DataContext = sets;
-            if (sets.PrevVersionSetFile) FileOperation.SaveSetFile(sets);
-            else if (!FileOperation.LoadingSetFile(ref sets)) lefttxtblock.Text = FileOperation.SaveSetFile(sets);
+            mainViewModel = new MainViewModel();
+            this.DataContext = mainViewModel;
+            if (mainViewModel.PrevVersionSetFile) FileOperation.SaveSetFile(mainViewModel);
+            else if (!FileOperation.LoadingSetFile(ref mainViewModel)) lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
 
-            LLastUpdateFileName1.Content = "Файл " + sets.AgTeam29FileName + ":";
-            LLastUpdateFileName2.Content = "Файл " + sets.AgentSkillFileName + ":";
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(sets.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(sets.AgentSkillFileName);
+            LLastUpdateFileName1.Content = "Файл " + mainViewModel.AgTeam29FileName + ":";
+            LLastUpdateFileName2.Content = "Файл " + mainViewModel.AgentSkillFileName + ":";
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
 
@@ -47,10 +48,10 @@ namespace Reskilling_Panel
         {
             if (((MenuItem)sender).Header.ToString() == "Настройки")
             {
-                SettingsWindow wSettings = new SettingsWindow(sets);
+                SettingsWindow wSettings = new SettingsWindow(mainViewModel);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
-                    lefttxtblock.Text = FileOperation.SaveSetFile(sets);
+                    lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
             }
 
             if (((MenuItem)sender).Header.ToString() == "Выход")
@@ -61,19 +62,22 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
+                SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                WorkerForToday(Constants.UpdateAllData);
+                WorkerForToday();
             }
 
             if (((MenuItem)sender).Header.ToString() == "На завтра")
             {
+                SelectedDate = DateTime.Now.AddDays(1);
                 LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
                 WorkerForTomorrow();
             }
 
             if (((MenuItem)sender).Header.ToString() == "Обновить файлы отчетов")
             {
-                WorkerForToday(Constants.UpdateWithoutSchedule);
+                if (SelectedDate == DateTime.Now) WorkerForToday();
+                else WorkerForTomorrow();
             }
 
             if (((MenuItem)sender).Header.ToString() == "Применить повторно")
@@ -229,8 +233,8 @@ namespace Reskilling_Panel
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(sets.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(sets.AgentSkillFileName);
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
@@ -416,7 +420,7 @@ namespace Reskilling_Panel
 
         private void WorkerForTomorrow()
         {
-            Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
 
             if (!ExcelDataImport.ImportDataTables(dic))
             {
@@ -486,9 +490,9 @@ namespace Reskilling_Panel
             MIUpdate.IsEnabled = true;
         }
 
-        private void WorkerForToday(int TypeOfUpdate)  //100 - All data eject
+        private void WorkerForToday()
         {
-            Dictionary<string, List<string>> dic = sets.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
 
             if (!ExcelDataImport.ImportDataTables(dic))
             {
@@ -500,28 +504,56 @@ namespace Reskilling_Panel
 
 
             List<Worker> AllWorkers = new List<Worker>();
-            //Формируем список всех сотрудников: ФИО и Логин
+            //Формируем список: Логин - Направления
+            foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            {
+                if (!row[2].ToString().StartsWith("09")) continue;
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[3].ToString());
+                else
+                {
+                    AllWorkers.Add(new Worker(row[2].ToString()));
+                    idx = AllWorkers.Count - 1;
+                    AllWorkers[idx].ToInDirections(row[3].ToString());
+                }
+            }
+            //Заолняем ФИО известных сотрудников
             DataColumnCollection dcc1 = ExcelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
             int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
             foreach (DataRow row in ExcelDataImport.dicDataTable[1][0].Rows)
-                AllWorkers.Add(new Worker(row[idxFullName].ToString(), row[idxLogins].ToString(), false));
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[idxLogins].ToString());
+                if (idx != -1) AllWorkers[idx].FullName = row[idxFullName].ToString();
+            }
+            //Отмечаем тех кто онлайн и актуализируем подключенные направления
+            //foreach (Worker w in AllWorkers)
+            //    w.IsOnline = false;
+            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1)
+                {
+                    AllWorkers[idx].IsOnline = true;
+                    AllWorkers[idx].IsWorksToday = true;
+                    AllWorkers[idx].ClearInDirections();
+                }
+            }
+            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
+            {
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
+            }
             //Заполняем данные по обучению
             foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
             {
-                string s = row[1].ToString();
-                int idx = AllWorkers.FindIndex(x => x.FullName == row[1].ToString());
+                string s = row[2].ToString();
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
                 if (idx != -1)
                 {
                     for (int i = 3; i < 18; i++)
-                        AllWorkers[idx].AddTraining(row[i].ToString());
+                        AllWorkers[idx].Training[i - 3] = row[i].ToString();
                     AllWorkers[idx].ToDirections();
                 }
-            }
-            //Заполняем данные по подключеным направлениям
-            foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[3].ToString());
             }
             //Заполняем время смены согласно графику
             foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
@@ -548,25 +580,6 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
                 }
             }
-            //Отмечаем тех кто онлайн и актуализируем подключенные направления
-            //foreach (Worker w in AllWorkers)
-            //    w.IsOnline = false;
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1)
-                {
-                    AllWorkers[idx].IsOnline = true;
-                    AllWorkers[idx].IsWorksToday = true;
-                    AllWorkers[idx].ClearInDirections();
-                }
-            }
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
-            }
-
 
 
 
