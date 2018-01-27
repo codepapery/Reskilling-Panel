@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace Reskilling_Panel
@@ -62,6 +63,9 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
+                lefttxtblock.Text = "";
+                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
                 WorkerForToday();
@@ -69,6 +73,9 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На завтра")
             {
+                lefttxtblock.Text = "";
+                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now.AddDays(1);
                 LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
                 WorkerForTomorrow();
@@ -76,6 +83,9 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Обновить файлы отчетов")
             {
+                lefttxtblock.Text = "";
+                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 if (SelectedDate == DateTime.Now) WorkerForToday();
                 else WorkerForTomorrow();
             }
@@ -425,6 +435,9 @@ namespace Reskilling_Panel
             if (!ExcelDataImport.ImportDataTables(dic))
             {
                 lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
             }
 
@@ -497,6 +510,8 @@ namespace Reskilling_Panel
             if (!ExcelDataImport.ImportDataTables(dic))
             {
                 lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
             }
 

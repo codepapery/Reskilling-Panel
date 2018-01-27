@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
+using System.Runtime.ExceptionServices;
 
 namespace Reskilling_Panel
 {
@@ -12,6 +13,7 @@ namespace Reskilling_Panel
         public static string ErrorMessage;
         public static Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
 
+        [HandleProcessCorruptedStateExceptions]
         public static bool ImportDataTables(Dictionary<string, List<string>> dictionary)
         {
             ICollection<string> keys_fn = dictionary.Keys;
@@ -62,6 +64,12 @@ namespace Reskilling_Panel
                     catch (OleDbException)
                     {
                         ErrorMessage = $"Ошибка! Проверьте имя файла {fn} и название листа {NameSheet}.";
+                        cn.Close();
+                        return false;
+                    }
+                    catch (AccessViolationException)
+                    {
+                        ErrorMessage = $"Ошибка! Необходимо закрыть файл {fn} перед использованием программы. Перезапустите программу.";
                         cn.Close();
                         return false;
                     }
