@@ -310,6 +310,18 @@
                         <Label Content="Количество сотрудников:"/>
                         <Label x:Name="LSelectedWorkers" Content="0"/>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Дата:"/>
+                        <Label x:Name="LSelectedDate" Content="01.01.1970"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label x:Name="LLastUpdateFileName1" Content=""/>
+                        <Label x:Name="LLastUpdateMinute1" Content=""/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label x:Name="LLastUpdateFileName2" Content=""/>
+                        <Label x:Name="LLastUpdateMinute2" Content=""/>
+                    </StackPanel>
                 </StackPanel>
             </GroupBox>
         </StackPanel>
@@ -558,7 +570,7 @@
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 009"/>
@@ -571,8 +583,20 @@
                             </ComboBox>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="3">
+                                    <Setter Property="Background" Value="#E6B8B7"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="2">
+                                    <Setter Property="Background" Value="#FABF8F"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <Label Content="All 09"/>
@@ -585,6 +609,18 @@
                             </ComboBox>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CountAllDirections[1]}" Value="3">
+                                    <Setter Property="Background" Value="#E6B8B7"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CountAllDirections[1]}" Value="2">
+                                    <Setter Property="Background" Value="#FABF8F"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <!--DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" /-->
                 <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">

@@ -81,16 +81,6 @@ namespace Reskilling_Panel
                 NotifyPropertyChanged();
             }
         }
-        private int _ColorOfHour;
-        public int ColorOfHour
-        {
-            get { return _ColorOfHour; }
-            set
-            {
-                _ColorOfHour = value;
-                NotifyPropertyChanged();
-            }
-        }
 
         [XmlIgnore]
         public bool PrevVersionSetFile = false;
@@ -136,7 +126,6 @@ namespace Reskilling_Panel
                 AgTeam29FileName = "agteam29.xlsx";
                 PrevVersionSetFile = false;
             }
-            ColorOfHour = DateTime.Now.Hour;
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
                 "15", "25", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"

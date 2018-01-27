@@ -29,6 +29,14 @@ namespace Reskilling_Panel
             if (sets.PrevVersionSetFile) FileOperation.SaveSetFile(sets);
             else if (!FileOperation.LoadingSetFile(ref sets)) lefttxtblock.Text = FileOperation.SaveSetFile(sets);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
+
+            LLastUpdateFileName1.Content = "Файл " + sets.AgTeam29FileName + ":";
+            LLastUpdateFileName2.Content = "Файл " + sets.AgentSkillFileName + ":";
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(sets.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(sets.AgentSkillFileName);
+            LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
+            LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
+
             DispatcherTimer dtimer = new DispatcherTimer();
             dtimer.Tick += new EventHandler(dispatcherTimer_Tick);
             dtimer.Interval = new TimeSpan(0, 1, 0);
@@ -53,11 +61,13 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "На сегодня")
             {
+                LSelectedDate.Content = DateTime.Now.ToShortDateString();
                 WorkerForToday(Constants.UpdateAllData);
             }
 
             if (((MenuItem)sender).Header.ToString() == "На завтра")
             {
+                LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
                 WorkerForTomorrow();
             }
 
@@ -219,11 +229,10 @@ namespace Reskilling_Panel
 
         private void dispatcherTimer_Tick(object sender, EventArgs e)
         {
-            sets.ColorOfHour = DateTime.Now.Hour;
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes("agteam29.xlsx");
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes("agentskill.xlsx");
-            righttxtblock.Text = "Файл agteam29.xlsx: " + minutesFile1.ToString() + " минут назад";
-            righttxtblock.Text += "\nФайл agentskill.xlsx: " + minutesFile2.ToString() + " минут назад";
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(sets.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(sets.AgentSkillFileName);
+            LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
+            LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
