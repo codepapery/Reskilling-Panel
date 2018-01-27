@@ -82,12 +82,9 @@ namespace Reskilling_Panel
             }
         }
 
-        [XmlIgnore]
-        public bool PrevVersionSetFile = false;
-        [XmlIgnore]
         public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
-        [XmlIgnore]
         public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
+
         [XmlIgnore]
         public ObservableCollection<string> CurrentNumberOfWorker { get; set; }
 
@@ -95,37 +92,32 @@ namespace Reskilling_Panel
 
         public MainViewModel()
         {
-            List<string> ParametrList = new List<string>();
-            try
+            ScheduleFileName = "График 09.xlsx";
+            ScheduleNameContentList = "График$";
+            StatisticaFileName = "Статистика дня_.xlsx";
+            ST_NameContentList = "Списки$";
+            ST_LeaningList = "Обучение$";
+            AgentSkillFileName = "AgentSkill.xlsx";
+            AgTeam29FileName = "SkillGroup.xlsx";
+
+            RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
+            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
+            CurrentNumberOfWorker = new ObservableCollection<string>
             {
-                StreamReader rdSettings = new StreamReader(@"Reskilling.INI", System.Text.Encoding.Default);
-                while (!rdSettings.EndOfStream)
-                {
-                    ParametrList.Add(rdSettings.ReadLine());
-                }
-                rdSettings.Close();
-                ScheduleFileName = ParametrList[0];
-                ScheduleNameContentList = ParametrList[1];
-                StatisticaFileName = ParametrList[2];
-                ST_NameContentList = ParametrList[3];
-                ST_LeaningList = ParametrList[4];
-                AgentSkillFileName = ParametrList[5];
-                AgTeam29FileName = ParametrList[6];
-                File.Delete("Reskilling.INI");
-                ParametrList = null;
-                PrevVersionSetFile = true;
-            }
-            catch (FileNotFoundException)
-            {
-                ScheduleFileName = "График 09 Август Рабочий.xlsx";
-                ScheduleNameContentList = "График$";
-                StatisticaFileName = "Статистика дня_Август.xlsx";
-                ST_NameContentList = "Списки$";
-                ST_LeaningList = "Обучение$";
-                AgentSkillFileName = "agentskill.xlsx";
-                AgTeam29FileName = "agteam29.xlsx";
-                PrevVersionSetFile = false;
-            }
+                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
+            };
+        }
+
+        public MainViewModel(string firstRun)
+        {
+            ScheduleFileName = "График 09.xlsx";
+            ScheduleNameContentList = "График$";
+            StatisticaFileName = "Статистика дня_.xlsx";
+            ST_NameContentList = "Списки$";
+            ST_LeaningList = "Обучение$";
+            AgentSkillFileName = "AgentSkill.xlsx";
+            AgTeam29FileName = "SkillGroup.xlsx";
+
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
                 "15", "25", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"

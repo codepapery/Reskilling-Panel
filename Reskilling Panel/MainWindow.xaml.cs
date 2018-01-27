@@ -14,6 +14,8 @@ namespace Reskilling_Panel
     public partial class MainWindow : Window
     {
         private DateTime SelectedDate;
+        private int idxRowChanged = -1;
+        private int idxColumnChanged = -1;
         private List<Worker> ListWorker;
         private List<Worker> FilteredListWorker;
         private MainViewModel mainViewModel;
@@ -26,10 +28,12 @@ namespace Reskilling_Panel
             InitializeComponent();
             MIUpdate.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
-            mainViewModel = new MainViewModel();
+            if (!FileOperation.LoadingSetFile(ref mainViewModel))
+            {
+                mainViewModel = new MainViewModel("firstRun");
+                lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
+            }
             this.DataContext = mainViewModel;
-            if (mainViewModel.PrevVersionSetFile) FileOperation.SaveSetFile(mainViewModel);
-            else if (!FileOperation.LoadingSetFile(ref mainViewModel)) lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
 
             LLastUpdateFileName1.Content = "Файл " + mainViewModel.AgTeam29FileName + ":";
@@ -710,6 +714,8 @@ namespace Reskilling_Panel
                     object RowPos = label.GetValue(Grid.RowProperty);
                     object ColPos = label.GetValue(Grid.ColumnProperty);
                     SaveLabel = label;
+                    idxRowChanged = (int)RowPos - 1;
+                    idxColumnChanged = (int)ColPos;
                     TBDirectionsCount = new TextBox();
                     TBDirectionsCount.Margin = new Thickness(0, 5, 0, 10);
                     TBDirectionsCount.VerticalContentAlignment = VerticalAlignment.Center;
@@ -735,8 +741,16 @@ namespace Reskilling_Panel
                 {
                     if (txtBox.Name == "TBLabel")
                     {
-                        if (txtBox.Text == "") SaveLabel.Content = "0";
-                        else SaveLabel.Content = txtBox.Text;
+                        if (txtBox.Text == "")
+                        {
+                            if (idxColumnChanged == 2) mainViewModel.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
+                            if (idxColumnChanged == 3) mainViewModel.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
+                        }
+                        else
+                        {
+                            if (idxColumnChanged == 2) mainViewModel.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
+                            if (idxColumnChanged == 3) mainViewModel.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
+                        }
                         Grid4Label.UnregisterName(TBDirectionsCount.Name);
                         Grid4Label.Children.Remove(TBDirectionsCount);
                         TBDirectionsCount = null;
@@ -751,6 +765,7 @@ namespace Reskilling_Panel
                             LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
+                        lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
                     }
                 }
             }
