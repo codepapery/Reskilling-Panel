@@ -238,6 +238,7 @@ namespace Reskilling_Panel
             }
             Directions.AddRange(Training);
             for (int i = 0; i < InDirections.Length; i++)
+            {
                 if (InDirections[i] == true)
                 {
                     Directions[i] = "1";
@@ -245,6 +246,9 @@ namespace Reskilling_Panel
                     if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
                     if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
                 }
+                else
+                    Directions[i] = Training[i];
+            }
             if (flag_addfilter)
             {
                 if (IsOnline)
