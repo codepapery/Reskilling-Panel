@@ -57,6 +57,8 @@ namespace Reskilling_Panel
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
                 {
+                    LLastUpdateFileName1.Content = "Файл " + mainViewModel.AgTeam29FileName + ":";
+                    LLastUpdateFileName2.Content = "Файл " + mainViewModel.AgentSkillFileName + ":";
                     lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
                     lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                     lefttxtblock.Background = new SolidColorBrush(Colors.White);
