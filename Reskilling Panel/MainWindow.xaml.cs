@@ -56,7 +56,11 @@ namespace Reskilling_Panel
                 SettingsWindow wSettings = new SettingsWindow(mainViewModel);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
+                {
                     lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
+                    lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                    lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                }
             }
 
             if (((MenuItem)sender).Header.ToString() == "Выход")
@@ -758,14 +762,17 @@ namespace Reskilling_Panel
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
                             d = Convert.ToInt32(dcount);
-                            LUral09.Content = d.ToString();
-                            LVolga09.Content = d.ToString();
+                            mainViewModel.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
+                            mainViewModel.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
+                            mainViewModel.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
                             d = Convert.ToInt32(dcount);
-                            LSouth09.Content = d.ToString();
+                            mainViewModel.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
                         lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
+                        lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                        lefttxtblock.Background = new SolidColorBrush(Colors.White);
                     }
                 }
             }

@@ -120,11 +120,11 @@ namespace Reskilling_Panel
 
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
-                "15", "25", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
+                "10", "-1", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
             };
             RecommendedNumberOfWorkerEvening = new ObservableCollection<string>
             {
-                "12", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
+                "9", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
             };
             CurrentNumberOfWorker = new ObservableCollection<string>
             {

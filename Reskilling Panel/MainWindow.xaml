@@ -71,7 +71,7 @@
                     </Grid.RowDefinitions>
                     <Label Content="Направл." Grid.Column="0" Grid.Row="0"/>
                     <Label Content="Центр 009" Grid.Column="0" Grid.Row="1"/>
-                    <Label Content="Центр 09" Grid.Column="0" Grid.Row="2"/>
+                    <Label Content="Центр 09*" Grid.Column="0" Grid.Row="2"/>
                     <Label Content="СЗ 009" Grid.Column="0" Grid.Row="3"/>
                     <Label Content="СЗ 09" Grid.Column="0" Grid.Row="4"/>
                     <Label Content="Сибирь 009" Grid.Column="0" Grid.Row="5"/>
@@ -258,7 +258,7 @@
                         <RadioButton x:Name="RBDay" HorizontalAlignment="Center" IsChecked="True" Checked="RadioButton_Checked"/>
                     </StackPanel>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
-                    <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Label x:Name="LCentr09" Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[2], Mode=TwoWay}" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[3], Mode=TwoWay}" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[4], Mode=TwoWay}" Grid.Column="2" Grid.Row="5" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
