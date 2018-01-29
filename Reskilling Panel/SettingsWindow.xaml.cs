@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace Reskilling_Panel
 {
@@ -19,10 +7,13 @@ namespace Reskilling_Panel
     /// </summary>
     public partial class SettingsWindow : Window
     {
-        public SettingsWindow(MainViewModel sets)
+        public MainViewModel CachedViewModel { get; protected set; }
+
+        public SettingsWindow(MainViewModel mainViewModel)
         {
             InitializeComponent();
-            this.DataContext = sets;
+            CachedViewModel = (MainViewModel)mainViewModel.Clone();
+            this.DataContext = CachedViewModel;
         }
 
         private void Accept_Click(object sender, RoutedEventArgs e)

@@ -315,11 +315,11 @@
                         <Label x:Name="LSelectedDate" Content="01.01.1970"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label x:Name="LLastUpdateFileName1" Content=""/>
+                        <Label ContentStringFormat="Файл {0}:" Content="{Binding AgTeam29FileName}"/>
                         <Label x:Name="LLastUpdateMinute1" Content=""/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label x:Name="LLastUpdateFileName2" Content=""/>
+                        <Label ContentStringFormat="Файл {0}:" Content="{Binding AgentSkillFileName}"/>
                         <Label x:Name="LLastUpdateMinute2" Content=""/>
                     </StackPanel>
                 </StackPanel>

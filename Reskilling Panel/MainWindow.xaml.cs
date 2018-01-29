@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Data;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -35,9 +34,7 @@ namespace Reskilling_Panel
             }
             this.DataContext = mainViewModel;
             righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
-
-            LLastUpdateFileName1.Content = "Файл " + mainViewModel.AgTeam29FileName + ":";
-            LLastUpdateFileName2.Content = "Файл " + mainViewModel.AgentSkillFileName + ":";
+            
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
@@ -57,8 +54,8 @@ namespace Reskilling_Panel
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
                 {
-                    LLastUpdateFileName1.Content = "Файл " + mainViewModel.AgTeam29FileName + ":";
-                    LLastUpdateFileName2.Content = "Файл " + mainViewModel.AgentSkillFileName + ":";
+                    mainViewModel = wSettings.CachedViewModel;
+                    this.DataContext = mainViewModel;
                     lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
                     lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                     lefttxtblock.Background = new SolidColorBrush(Colors.White);

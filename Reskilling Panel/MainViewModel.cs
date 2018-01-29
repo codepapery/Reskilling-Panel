@@ -9,7 +9,7 @@ using System.Xml.Serialization;
 namespace Reskilling_Panel
 {
     [Serializable]
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel : INotifyPropertyChanged, ICloneable
     {
         private string _ScheduleFileName;
         public string ScheduleFileName
@@ -162,6 +162,11 @@ namespace Reskilling_Panel
                 }
             };
             return dictionary;
+        }
+
+        public object Clone()
+        {
+            return this.MemberwiseClone();
         }
     }
 }
