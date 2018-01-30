@@ -9,6 +9,7 @@
 
     <Window.Resources>
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
+        <local:ForegroundConverter x:Key="ForegroundConverter"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -329,6 +330,16 @@
             <DataGrid.Resources>
                 <Style TargetType="DataGridCell" x:Key="grayCell">
                     <Setter Property="Background" Value="LightGray" />
+                    <Setter Property="Foreground" 
+                       Value="{Binding RelativeSource={RelativeSource Self}, 
+                       Path=Content.Text, 
+                       Converter={StaticResource ForegroundConverter}}" />
+                </Style>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="Foreground" 
+                       Value="{Binding RelativeSource={RelativeSource Self}, 
+                       Path=Content.Text, 
+                       Converter={StaticResource ForegroundConverter}}" />
                 </Style>
             </DataGrid.Resources>
             <DataGrid.Columns>
