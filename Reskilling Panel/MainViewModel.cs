@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.IO;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
 
@@ -115,8 +114,8 @@ namespace Reskilling_Panel
             StatisticaFileName = "Статистика дня_.xlsx";
             ST_NameContentList = "Списки$";
             ST_LeaningList = "Обучение$";
-            AgentSkillFileName = "AgentSkill.xlsx";
-            AgTeam29FileName = "SkillGroup.xlsx";
+            AgentSkillFileName = "AGentSkillRT.xlsx";
+            AgTeam29FileName = "agTeam29.xlsx";
 
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {

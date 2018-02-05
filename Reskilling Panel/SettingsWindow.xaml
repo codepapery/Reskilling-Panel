@@ -52,9 +52,9 @@
                     <ColumnDefinition></ColumnDefinition>
                     <ColumnDefinition></ColumnDefinition>
                 </Grid.ColumnDefinitions>
-                <Label Grid.Column="0" Grid.Row="0" Content="Имя файла с Agent Skill Group:" Margin="0,5" HorizontalAlignment="Left" Width="177"/>
+                <Label Grid.Column="0" Grid.Row="0" Content="Имя файла AGentSkillRT:" Margin="0,5" HorizontalAlignment="Left" Width="177"/>
                 <TextBox x:Name="tbAgSkillGroup" Text="{Binding Path=AgentSkillFileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" Grid.Column="1" Grid.Row="0" Margin="22,5,8,7"/>
-                <Label Grid.Column="0" Grid.Row="1" Content="Имя файла с Agteam 29:" Margin="0,5" Grid.ColumnSpan="2" HorizontalAlignment="Left" Width="170"/>
+                <Label Grid.Column="0" Grid.Row="1" Content="Имя файла agTeam29:" Margin="0,5" Grid.ColumnSpan="2" HorizontalAlignment="Left" Width="170"/>
                 <TextBox x:Name="tbAgTeam29" Text="{Binding Path=AgTeam29FileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" Grid.Column="1" Grid.Row="1" Margin="22,5,8,7"/>
             </Grid>
         </GroupBox>

@@ -18,7 +18,7 @@
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem x:Name="MIUpdate" Header="Обновить файлы отчетов" Height="25" Click="MenuItem_Click">
+            <MenuItem x:Name="MIUpdate" Header="Обновить данные" Height="25" Click="MenuItem_Click">
             </MenuItem>
             <MenuItem Header="Настройки фильтра" Height="25">
                 <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>
