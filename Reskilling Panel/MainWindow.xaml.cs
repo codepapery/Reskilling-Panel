@@ -88,12 +88,12 @@ namespace Reskilling_Panel
                 WorkerForTomorrow();
             }
 
-            if (((MenuItem)sender).Header.ToString() == "Обновить файлы отчетов")
+            if (((MenuItem)sender).Header.ToString() == "Обновить данные")
             {
                 lefttxtblock.Text = "";
                 lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                 lefttxtblock.Background = new SolidColorBrush(Colors.White);
-                if (SelectedDate == DateTime.Now) WorkerForToday();
+                if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString()) WorkerForToday();
                 else WorkerForTomorrow();
             }
 
@@ -420,10 +420,11 @@ namespace Reskilling_Panel
         private void WorkerForTomorrow()
         {
             Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
+            ExcelDataImport excelDataImport = new ExcelDataImport();
 
-            if (!ExcelDataImport.ImportDataTables(dic))
+            if (!excelDataImport.ImportDataTables(dic))
             {
-                lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                lefttxtblock.Text = excelDataImport.ErrorMessage;
                 lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                 lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
@@ -437,7 +438,7 @@ namespace Reskilling_Panel
 
             List<Worker> AllWorkers = new List<Worker>();
             //Формируем список: Логин - Направления
-            foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
@@ -452,7 +453,7 @@ namespace Reskilling_Panel
             //Отмечаем тех кто онлайн и актуализируем подключенные направления
             //foreach (Worker w in AllWorkers)
             //    w.IsOnline = false;
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
                 if (idx != -1)
@@ -461,13 +462,13 @@ namespace Reskilling_Panel
                     AllWorkers[idx].ClearInDirections();
                 }
             }
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows)
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
                 if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
             }
             //Заполняем данные по обучению
-            foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
             {
                 string s = row[2].ToString();
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
@@ -479,9 +480,9 @@ namespace Reskilling_Panel
                 }
             }
             //Заолняем ФИО известных сотрудников
-            DataColumnCollection dcc1 = ExcelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
+            DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
             int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
-            foreach (DataRow row in ExcelDataImport.dicDataTable[1][0].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[1][0].Rows)
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[idxLogins].ToString());
                 if (idx != -1)
@@ -498,7 +499,7 @@ namespace Reskilling_Panel
                 }
             }
             //Заполняем время смены согласно графику
-            foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
             {
                 int offsetday = 5 + DateTime.Now.AddDays(1).Day;
                 string _fullName = row[4].ToString();
@@ -566,10 +567,11 @@ namespace Reskilling_Panel
         private void WorkerForToday()
         {
             Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
+            ExcelDataImport excelDataImport = new ExcelDataImport();
 
-            if (!ExcelDataImport.ImportDataTables(dic))
+            if (!excelDataImport.ImportDataTables(dic))
             {
-                lefttxtblock.Text = ExcelDataImport.ErrorMessage;
+                lefttxtblock.Text = excelDataImport.ErrorMessage;
                 lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                 lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
@@ -580,7 +582,7 @@ namespace Reskilling_Panel
 
             List<Worker> AllWorkers = new List<Worker>();
             //Формируем список: Логин - Направления
-            foreach (DataRow row in ExcelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
@@ -595,7 +597,7 @@ namespace Reskilling_Panel
             //Отмечаем тех кто онлайн и актуализируем подключенные направления
             //foreach (Worker w in AllWorkers)
             //    w.IsOnline = false;
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
                 if (idx != -1)
@@ -605,13 +607,13 @@ namespace Reskilling_Panel
                     AllWorkers[idx].ClearInDirections();
                 }
             }
-            foreach (DataRow row in ExcelDataImport.dicDataTable[2][0].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows)
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
                 if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
             }
             //Заполняем данные по обучению
-            foreach (DataRow row in ExcelDataImport.dicDataTable[1][1].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
             {
                 string s = row[2].ToString();
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
@@ -623,9 +625,9 @@ namespace Reskilling_Panel
                 }
             }
             //Заолняем ФИО известных сотрудников
-            DataColumnCollection dcc1 = ExcelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
+            DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
             int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
-            foreach (DataRow row in ExcelDataImport.dicDataTable[1][0].Rows)
+            foreach (DataRow row in excelDataImport.dicDataTable[1][0].Rows)
             {
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[idxLogins].ToString());
                 if (idx != -1)
@@ -642,7 +644,7 @@ namespace Reskilling_Panel
                 }
             }
             //Заполняем время смены согласно графику
-            foreach (DataRow row in ExcelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
             {
                 int offsetday = 5 + DateTime.Now.Day;
                 string _fullName = row[4].ToString();

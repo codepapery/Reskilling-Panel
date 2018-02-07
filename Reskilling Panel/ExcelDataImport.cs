@@ -6,15 +6,15 @@ using System.Runtime.ExceptionServices;
 
 namespace Reskilling_Panel
 {
-    public static class ExcelDataImport
+    public class ExcelDataImport
     {
-        private static OleDbConnection cn;
-        private static DataTable tb;
-        public static string ErrorMessage;
-        public static Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
+        private OleDbConnection cn;
+        private DataTable tb;
+        public string ErrorMessage;
+        public Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
 
         [HandleProcessCorruptedStateExceptions]
-        public static bool ImportDataTables(Dictionary<string, List<string>> dictionary)
+        public bool ImportDataTables(Dictionary<string, List<string>> dictionary)
         {
             ICollection<string> keys_fn = dictionary.Keys;
             int count = 0;
@@ -90,7 +90,7 @@ namespace Reskilling_Panel
             return true;
         }
 
-        private static DataTable GetSchemaTable(string connectionString)
+        private DataTable GetSchemaTable(string connectionString)
         {
             DataTable schemaTable = cn.GetOleDbSchemaTable(
                 OleDbSchemaGuid.Tables,
