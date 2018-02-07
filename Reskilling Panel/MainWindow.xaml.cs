@@ -42,7 +42,7 @@ namespace Reskilling_Panel
 
             DispatcherTimer dtimer = new DispatcherTimer();
             dtimer.Tick += new EventHandler(DispatcherTimer_Tick);
-            dtimer.Interval = new TimeSpan(0, 1, 0);
+            dtimer.Interval = new TimeSpan(0, 0, 10);
             dtimer.Start();
         }
 

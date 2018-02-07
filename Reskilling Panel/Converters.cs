@@ -26,6 +26,23 @@ namespace Reskilling_Panel
         }
     }
 
+    class MultiBindingErrorConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            string direction = values[0].ToString();
+            string training = values[1].ToString();
+            if(direction == "1" && training != "обучен" && training != "работал")
+                return new SolidColorBrush(Colors.Red);
+            else return new SolidColorBrush(Colors.Transparent);
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
     public class ForegroundConverter : IValueConverter
     {
         public object Convert(object value, Type targetType,
@@ -36,6 +53,8 @@ namespace Reskilling_Panel
                 value.ToString().ToLower() == "не заполнено" ||
                 value.ToString().ToLower() == "не обучен")
                 return new SolidColorBrush(Colors.Red);
+            else if(value.ToString().ToLower() == "обучен" || value.ToString().ToLower() == "работал")
+                return new SolidColorBrush(Colors.Green);
             return new SolidColorBrush(Colors.Black);
         }
 

@@ -9,6 +9,7 @@
 
     <Window.Resources>
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
+        <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
@@ -327,26 +328,10 @@
             </GroupBox>
         </StackPanel>
         <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
-            <DataGrid.Resources>
-                <Style TargetType="DataGridCell" x:Key="grayCell">
-                    <Setter Property="Background" Value="LightGray" />
-                    <Setter Property="Foreground" 
-                       Value="{Binding RelativeSource={RelativeSource Self}, 
-                       Path=Content.Text, 
-                       Converter={StaticResource ForegroundConverter}}" />
-                </Style>
-                <Style TargetType="DataGridCell">
-                    <Setter Property="Foreground" 
-                       Value="{Binding RelativeSource={RelativeSource Self}, 
-                       Path=Content.Text, 
-                       Converter={StaticResource ForegroundConverter}}" />
-                </Style>
-            </DataGrid.Resources>
             <DataGrid.Columns>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=AgentName}">
+                <DataGridTextColumn IsReadOnly="True" Width="110" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Agent Name"/>
                             <ComboBox Name="cbOnline" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -354,6 +339,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="Agent Name"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
@@ -371,10 +357,9 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <!--DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" /-->
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Центр 009"/>
                             <ComboBox Name="cbCentr009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -382,13 +367,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009Центр"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[6]"/>
+                                        <Binding Path="Training[6]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Центр 09"/>
                             <ComboBox Name="cbCentr09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -396,13 +398,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09Центр"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[7]"/>
+                                        <Binding Path="Training[7]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="75" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="СЗ 009"/>
                             <ComboBox Name="cbSZ009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -410,13 +429,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009СЗ"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[8]"/>
+                                        <Binding Path="Training[8]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="СЗ 09"/>
                             <ComboBox Name="cbSZ09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -424,13 +459,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09СЗ"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[9]"/>
+                                        <Binding Path="Training[9]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Сибирь 009"/>
                             <ComboBox Name="cbSiberia009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -438,13 +489,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009Сибирь"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[0]"/>
+                                        <Binding Path="Training[0]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Сибирь 09"/>
                             <ComboBox Name="cbSiberia09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -452,13 +520,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09Сибирь"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[1]"/>
+                                        <Binding Path="Training[1]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="80" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Урал 009"/>
                             <ComboBox Name="cbUral009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -466,13 +551,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009Урал"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[2]"/>
+                                        <Binding Path="Training[2]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Урал 09"/>
                             <ComboBox Name="cbUral09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -480,13 +581,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09Урал"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[3]"/>
+                                        <Binding Path="Training[3]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Волга 009"/>
                             <ComboBox Name="cbVolga009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -494,13 +611,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009Волга"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[4]"/>
+                                        <Binding Path="Training[4]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Волга 09"/>
                             <ComboBox Name="cbVolga09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -508,13 +642,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09Волга"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[5]"/>
+                                        <Binding Path="Training[5]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="80" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Юг 009"/>
                             <ComboBox Name="cbSouth009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -522,13 +673,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009Юг"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[13]"/>
+                                        <Binding Path="Training[13]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Юг 09"/>
                             <ComboBox Name="cbSouth09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -536,13 +703,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09Юг"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[14]"/>
+                                        <Binding Path="Training[14]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="ДВ 009"/>
                             <ComboBox Name="cbDV009" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -550,13 +733,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="009ДВ"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[10]"/>
+                                        <Binding Path="Training[10]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn CellStyle="{StaticResource grayCell}" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="ДВ 09"/>
                             <ComboBox Name="cbDV09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -564,13 +764,30 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09ДВ"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[11]"/>
+                                        <Binding Path="Training[11]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Background" Value="LightGray" />
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="TOPAZ"/>
                             <ComboBox Name="cbTopaz" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -578,39 +795,29 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                        </StackPanel>
-                    </DataGridTextColumn.Header>
-                </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
-                    <DataGridTextColumn.Header>
-                        <StackPanel Orientation="Horizontal">
-                            <Label Content="All 009"/>
-                            <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                            <Label Content="TOPAZ"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="3">
-                                    <Setter Property="Background" Value="#E6B8B7"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="2">
-                                    <Setter Property="Background" Value="#FABF8F"/>
-                                </DataTrigger>
-                            </Style.Triggers>
+                            <Setter Property="BorderBrush">
+                                <Setter.Value>
+                                    <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
+                                        <Binding Path="Directions[12]"/>
+                                        <Binding Path="Training[12]"/>
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Foreground" 
+                                    Value="{Binding RelativeSource={RelativeSource Self}, 
+                                    Path=Content.Text, 
+                                    Converter={StaticResource ForegroundConverter}}" />
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
+                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="All 09"/>
                             <ComboBox Name="cbAll09" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -618,6 +825,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="09"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
@@ -633,11 +841,36 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <!--DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" /-->
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Начало смены"/>
+                            <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Label Content="009"/>
+                        </StackPanel>
+                    </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="3">
+                                    <Setter Property="Background" Value="#E6B8B7"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="2">
+                                    <Setter Property="Background" Value="#FABF8F"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
+                </DataGridTextColumn>
+                <!--DataGridTextColumn Header="Смена" Binding="{Binding Path=Schedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" /-->
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridTextColumn.Header>
+                        <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbStartSchedule" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -645,13 +878,18 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="Нач. смены"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <Label Content="Конец смены"/>
                             <ComboBox Name="cbEndSchedule" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -659,8 +897,14 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
+                            <Label Content="Кон. смены"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>

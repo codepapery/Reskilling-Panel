@@ -73,7 +73,7 @@ namespace Reskilling_Panel
         private string _EndSchedule;
         public ObservableRangeCollection<string> Directions { get; set; }
         public ObservableCollection<int> CountAllDirections { get; set; }
-        public List<string> Training { get; protected set; }
+        public ObservableCollection<string> Training { get; protected set; }
         private bool _IsOnline;
         public bool IsWorksToday;
         public bool[] InDirections;
@@ -170,7 +170,7 @@ namespace Reskilling_Panel
             AgentName = "NULL";
             IsOnline = false;
             Directions = new ObservableRangeCollection<string>();
-            Training = new List<string>();
+            Training = new ObservableCollection<string>();
             InDirections = new bool[15];
             CountAllDirections = new ObservableCollection<int>()
             {
@@ -185,7 +185,7 @@ namespace Reskilling_Panel
             Schedule = "-1";
             IsOnline = false;
             Directions = new ObservableRangeCollection<string>();
-            Training = new List<string>();
+            Training = new ObservableCollection<string>();
             InDirections = new bool[15];
             CountAllDirections = new ObservableCollection<int>()
             {
@@ -200,7 +200,7 @@ namespace Reskilling_Panel
             IsOnline = false;
             IsWorksToday = false;
             Directions = new ObservableRangeCollection<string>();
-            Training = new List<string>();
+            Training = new ObservableCollection<string>();
             InDirections = new bool[15];
             for (int i = 0; i < InDirections.Length; i++)
                 Training.Add("не заполнено");
