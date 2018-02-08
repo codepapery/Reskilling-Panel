@@ -881,11 +881,6 @@
                             <Label Content="Нач. смены"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
-                    <DataGridTextColumn.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background" Value="Transparent"/>
-                        </Style>
-                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
@@ -900,11 +895,6 @@
                             <Label Content="Кон. смены"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
-                    <DataGridTextColumn.CellStyle>
-                        <Style TargetType="DataGridCell">
-                            <Setter Property="Background" Value="Transparent"/>
-                        </Style>
-                    </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.WindowsAPICodePack.Shell;
+using Microsoft.WindowsAPICodePack.Shell.PropertySystem;
+using System;
 using System.IO;
 using System.Xml.Serialization;
 
@@ -36,10 +38,24 @@ namespace Reskilling_Panel
 
         public static int GetLastUpdateFileInMinutes(string filename)
         {
-            DateTime creation = File.GetLastWriteTime(filename);
+            /*DateTime creation = File.GetLastWriteTime(filename);
             DateTime current = DateTime.Now;
             TimeSpan lastupdate = current - creation;
-            return (int)lastupdate.TotalMinutes;
+            return (int)lastupdate.TotalMinutes;*/
+            string fullPath = Path.GetFullPath(filename);
+            string dateSavedValue = "";
+            using (ShellObject shellObject = ShellObject.FromParsingName(@fullPath))
+            {
+                IShellProperty p = shellObject.Properties.GetProperty("System.Document.DateSaved");
+                if (p != null && p.ValueAsObject != null)
+                {
+                    dateSavedValue = p.ValueAsObject.ToString();
+                }
+            }
+            DateTime lastSave = DateTime.Parse(dateSavedValue);
+            DateTime current = DateTime.Now;
+            TimeSpan lastUpdate = current - lastSave;
+            return (int)lastUpdate.TotalMinutes;
         }
     }
 }
