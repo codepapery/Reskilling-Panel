@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace Reskilling_Panel
 {
     [Serializable]
-    public class MainViewModel : INotifyPropertyChanged, ICloneable
+    public class SettingsAppView : INotifyPropertyChanged
     {
         private string _ScheduleFileName;
         public string ScheduleFileName
@@ -83,38 +83,10 @@ namespace Reskilling_Panel
 
         public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
         public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
-
         [XmlIgnore]
         public ObservableCollection<string> CurrentNumberOfWorker { get; set; }
-        [XmlIgnore]
-        public ObservableRangeCollection<Worker> WorkerSource { get; set; }
-        [XmlIgnore]
-        public string TodayShortDate
-        {
-            get { return DateTime.Now.ToShortDateString(); }
-        }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        public MainViewModel()
-        {
-            ScheduleFileName = "График 09.xlsx";
-            ScheduleNameContentList = "График$";
-            StatisticaFileName = "Статистика дня_.xlsx";
-            ST_NameContentList = "Списки$";
-            ST_LeaningList = "Обучение$";
-            AgentSkillFileName = "AgentSkill.xlsx";
-            AgTeam29FileName = "SkillGroup.xlsx";
-
-            RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
-            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
-            CurrentNumberOfWorker = new ObservableCollection<string>
-            {
-                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
-            };
-        }
-
-        public MainViewModel(string firstRun)
+        public SettingsAppView()
         {
             ScheduleFileName = "График 09.xlsx";
             ScheduleNameContentList = "График$";
@@ -124,6 +96,28 @@ namespace Reskilling_Panel
             AgentSkillFileName = "AGentSkillRT.xlsx";
             AgTeam29FileName = "agTeam29.xlsx";
 
+            CurrentNumberOfWorker = new ObservableCollection<string>
+            {
+                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
+            };
+            RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
+            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
+        }
+
+        public SettingsAppView(bool firstrun = false)
+        {
+            ScheduleFileName = "График 09.xlsx";
+            ScheduleNameContentList = "График$";
+            StatisticaFileName = "Статистика дня_.xlsx";
+            ST_NameContentList = "Списки$";
+            ST_LeaningList = "Обучение$";
+            AgentSkillFileName = "AGentSkillRT.xlsx";
+            AgTeam29FileName = "agTeam29.xlsx";
+
+            CurrentNumberOfWorker = new ObservableCollection<string>
+            {
+                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
+            };
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
                 "10", "-1", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
@@ -132,17 +126,12 @@ namespace Reskilling_Panel
             {
                 "9", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
             };
-            CurrentNumberOfWorker = new ObservableCollection<string>
-            {
-                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
-            };
         }
 
+        public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void NotifyPropertyChanged([CallerMemberName] string propertyName = "")
         {
-            var handler = PropertyChanged;
-            if (handler != null)
-                handler(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public Dictionary<string, List<string>> ConvertStringToDic()
@@ -168,6 +157,31 @@ namespace Reskilling_Panel
                 }
             };
             return dictionary;
+        }
+    }
+
+    public class MainViewModel : INotifyPropertyChanged, ICloneable
+    {
+        public SettingsAppView settingsAppView { get; set; }
+        public ObservableRangeCollection<Worker> WorkerSource { get; set; }
+
+        public string TodayShortDate
+        {
+            get { return DateTime.Now.ToShortDateString(); }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        public MainViewModel()
+        {
+            settingsAppView = FileOperation.LoadingSetFile();
+        }
+
+        protected virtual void NotifyPropertyChanged([CallerMemberName] string propertyName = "")
+        {
+            var handler = PropertyChanged;
+            if (handler != null)
+                handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public object Clone()

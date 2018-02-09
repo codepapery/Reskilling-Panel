@@ -8,27 +8,30 @@ namespace Reskilling_Panel
 {
     public static class FileOperation
     {
-        public static bool LoadingSetFile(ref MainViewModel set)
+        public static SettingsAppView LoadingSetFile()
         {
-            XmlSerializer formatter = new XmlSerializer(typeof(MainViewModel));
+            XmlSerializer formatter = new XmlSerializer(typeof(SettingsAppView));
+            SettingsAppView set;
             try
             {
                 using (FileStream fs = new FileStream("Reskilling.xml", FileMode.OpenOrCreate))
                 {
-                    set = (MainViewModel)formatter.Deserialize(fs);
+                    set = (SettingsAppView)formatter.Deserialize(fs);
                 }
-                return true;
+                return set;
             }
             catch (InvalidOperationException)
             {
-                return false;
+                set = new SettingsAppView(true);
+                SaveSetFile(set);
+                return set;
             }
 
         }
 
-        public static string SaveSetFile(MainViewModel set)
+        public static string SaveSetFile(SettingsAppView set)
         {
-            XmlSerializer formatter = new XmlSerializer(typeof(MainViewModel));
+            XmlSerializer formatter = new XmlSerializer(typeof(SettingsAppView));
             using (FileStream fs = new FileStream("Reskilling.xml", FileMode.Create))
             {
                 formatter.Serialize(fs, set);

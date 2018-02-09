@@ -24,18 +24,14 @@ namespace Reskilling_Panel
 
         public MainWindow()
         {
+            mainViewModel = new MainViewModel();
             InitializeComponent();
             menuItemUpdateData.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
-            if (!FileOperation.LoadingSetFile(ref mainViewModel))
-            {
-                mainViewModel = new MainViewModel("firstRun");
-                lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
-            }
             this.DataContext = mainViewModel;
             
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
 
@@ -55,7 +51,7 @@ namespace Reskilling_Panel
                 {
                     mainViewModel = wSettings.CachedViewModel;
                     this.DataContext = mainViewModel;
-                    lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
+                    lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.settingsAppView);
                     lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                     lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 }
@@ -231,8 +227,8 @@ namespace Reskilling_Panel
 
         private void DispatcherTimer_Tick(object sender, EventArgs e)
         {
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
@@ -418,7 +414,7 @@ namespace Reskilling_Panel
 
         private void WorkerForTomorrow()
         {
-            Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.settingsAppView.ConvertStringToDic();
             ExcelDataImport excelDataImport = new ExcelDataImport();
 
             if (!excelDataImport.ImportDataTables(dic))
@@ -565,7 +561,7 @@ namespace Reskilling_Panel
 
         private void WorkerForToday()
         {
-            Dictionary<string, List<string>> dic = mainViewModel.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.settingsAppView.ConvertStringToDic();
             ExcelDataImport excelDataImport = new ExcelDataImport();
 
             if (!excelDataImport.ImportDataTables(dic))
@@ -747,13 +743,13 @@ namespace Reskilling_Panel
                     {
                         if (txtBox.Text == "")
                         {
-                            if (idxColumnChanged == 2) mainViewModel.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
-                            if (idxColumnChanged == 3) mainViewModel.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
+                            if (idxColumnChanged == 2) mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
+                            if (idxColumnChanged == 3) mainViewModel.settingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
                         }
                         else
                         {
-                            if (idxColumnChanged == 2) mainViewModel.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
-                            if (idxColumnChanged == 3) mainViewModel.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
+                            if (idxColumnChanged == 2) mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
+                            if (idxColumnChanged == 3) mainViewModel.settingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
                         }
                         Grid4Label.UnregisterName(TBDirectionsCount.Name);
                         Grid4Label.Children.Remove(TBDirectionsCount);
@@ -762,15 +758,15 @@ namespace Reskilling_Panel
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
-                            mainViewModel.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
-                            mainViewModel.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
+                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
+                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
+                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
+                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
-                        lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
+                        lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.settingsAppView);
                         lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                         lefttxtblock.Background = new SolidColorBrush(Colors.White);
                     }
