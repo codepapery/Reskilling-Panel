@@ -339,11 +339,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="Agent Name"/>
+                            <Label Content="Agent Name" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="ToolTip" Value="{Binding FullName}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsOnline}" Value="true">
@@ -367,11 +368,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009Центр"/>
+                            <Label Content="009Центр" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -398,11 +400,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09Центр"/>
+                            <Label Content="09Центр" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -429,11 +432,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009СЗ"/>
+                            <Label Content="009СЗ" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -459,11 +463,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09СЗ"/>
+                            <Label Content="09СЗ" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -489,7 +494,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009Сибирь"/>
+                            <Label Content="009Сибирь" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
@@ -520,7 +525,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09Сибирь"/>
+                            <Label Content="09Сибирь" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
@@ -551,11 +556,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009Урал"/>
+                            <Label Content="009Урал" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -581,11 +587,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09Урал"/>
+                            <Label Content="09Урал" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -611,11 +618,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009Волга"/>
+                            <Label Content="009Волга" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -642,11 +650,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09Волга"/>
+                            <Label Content="09Волга" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -673,11 +682,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009Юг"/>
+                            <Label Content="009Юг" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -703,11 +713,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09Юг"/>
+                            <Label Content="09Юг" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -733,11 +744,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009ДВ"/>
+                            <Label Content="009ДВ" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -764,11 +776,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09ДВ"/>
+                            <Label Content="09ДВ" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -795,11 +808,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="TOPAZ"/>
+                            <Label Content="TOPAZ" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Setter Property="BorderBrush">
                                 <Setter.Value>
                                     <MultiBinding Converter="{StaticResource MultiBindingErrorConverter}">
@@ -825,11 +839,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="09"/>
+                            <Label Content="09" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CountAllDirections[1]}" Value="3">
                                     <Setter Property="Background" Value="#E6B8B7"/>
@@ -851,11 +866,12 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="009"/>
+                            <Label Content="009" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
+                            <Setter Property="FontSize" Value="11"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="3">
                                     <Setter Property="Background" Value="#E6B8B7"/>
@@ -878,7 +894,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="Нач. смены"/>
+                            <Label Content="Нач. смены" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
@@ -892,7 +908,7 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Label Content="Кон. смены"/>
+                            <Label Content="Кон. смены" FontSize="10"/>
                         </StackPanel>
                     </DataGridTextColumn.Header>
                 </DataGridTextColumn>
