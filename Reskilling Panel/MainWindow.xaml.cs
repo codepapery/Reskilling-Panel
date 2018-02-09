@@ -25,7 +25,7 @@ namespace Reskilling_Panel
         public MainWindow()
         {
             InitializeComponent();
-            MIUpdate.IsEnabled = false;
+            menuItemUpdateData.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
             if (!FileOperation.LoadingSetFile(ref mainViewModel))
             {
@@ -33,7 +33,6 @@ namespace Reskilling_Panel
                 lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel);
             }
             this.DataContext = mainViewModel;
-            righttxtblock.Text = "Сегодня: " + DateTime.Today.ToShortDateString();
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgTeam29FileName);
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.AgentSkillFileName);
@@ -561,7 +560,7 @@ namespace Reskilling_Panel
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
-            MIUpdate.IsEnabled = true;
+            menuItemUpdateData.IsEnabled = true;
         }
 
         private void WorkerForToday()
@@ -707,7 +706,7 @@ namespace Reskilling_Panel
             FilteredListWorker = ListWorker;
             DGWorker.ItemsSource = FilteredListWorker;
             CreateFilters();
-            MIUpdate.IsEnabled = true;
+            menuItemUpdateData.IsEnabled = true;
         }
 
         private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)

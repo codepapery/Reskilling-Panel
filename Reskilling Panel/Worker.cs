@@ -66,7 +66,7 @@ namespace Reskilling_Panel
             : base(collection) { }
     }
 
-    class Worker : INotifyPropertyChanged
+    public class Worker : INotifyPropertyChanged
     {
         private string _Schedule;
         private string _StartSchedule;

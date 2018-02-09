@@ -86,6 +86,13 @@ namespace Reskilling_Panel
 
         [XmlIgnore]
         public ObservableCollection<string> CurrentNumberOfWorker { get; set; }
+        [XmlIgnore]
+        public ObservableRangeCollection<Worker> WorkerSource { get; set; }
+        [XmlIgnore]
+        public string TodayShortDate
+        {
+            get { return DateTime.Now.ToShortDateString(); }
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
 

@@ -19,7 +19,7 @@
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem x:Name="MIUpdate" Header="Обновить данные" Height="25" Click="MenuItem_Click">
+            <MenuItem x:Name="menuItemUpdateData" Header="Обновить данные" Height="25" Click="MenuItem_Click">
             </MenuItem>
             <MenuItem Header="Настройки фильтра" Height="25">
                 <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>
@@ -41,7 +41,7 @@
             </StatusBar.ItemsPanel>
             <TextBlock x:Name="lefttxtblock"/>
             <StatusBarItem Grid.Column="1">
-                <TextBlock x:Name="righttxtblock"/>
+                <TextBlock Text="{Binding TodayShortDate, StringFormat=Сегодня: {0}}" />
             </StatusBarItem>
         </StatusBar>
         <StackPanel DockPanel.Dock="Left">
