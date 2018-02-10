@@ -7,13 +7,13 @@ namespace Reskilling_Panel
     /// </summary>
     public partial class SettingsWindow : Window
     {
-        public MainViewModel CachedViewModel { get; protected set; }
+        public SettingsAppView CachedSettings { get; protected set; }
 
-        public SettingsWindow(MainViewModel mainViewModel)
+        public SettingsWindow(SettingsAppView settingsAppView)
         {
             InitializeComponent();
-            CachedViewModel = (MainViewModel)mainViewModel.Clone();
-            this.DataContext = CachedViewModel;
+            CachedSettings = (SettingsAppView)settingsAppView.Clone();
+            this.DataContext = CachedSettings;
         }
 
         private void Accept_Click(object sender, RoutedEventArgs e)

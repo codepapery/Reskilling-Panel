@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace Reskilling_Panel
 {
     [Serializable]
-    public class SettingsAppView : INotifyPropertyChanged
+    public class SettingsAppView : INotifyPropertyChanged, ICloneable
     {
         private string _ScheduleFileName;
         public string ScheduleFileName
@@ -134,6 +134,11 @@ namespace Reskilling_Panel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        public object Clone()
+        {
+            return this.MemberwiseClone();
+        }
+
         public Dictionary<string, List<string>> ConvertStringToDic()
         {
             Dictionary<string, List<string>> dictionary = new Dictionary<string, List<string>>
@@ -160,9 +165,19 @@ namespace Reskilling_Panel
         }
     }
 
-    public class MainViewModel : INotifyPropertyChanged, ICloneable
+    public class MainViewModel : INotifyPropertyChanged
     {
-        public SettingsAppView settingsAppView { get; set; }
+        private SettingsAppView _settingsAppView;
+
+        public SettingsAppView settingsAppView
+        {
+            get { return _settingsAppView; }
+            set
+            {
+                _settingsAppView = value;
+                NotifyPropertyChanged();
+            }
+        }
         public ObservableRangeCollection<Worker> WorkerSource { get; set; }
 
         public string TodayShortDate
@@ -182,11 +197,6 @@ namespace Reskilling_Panel
             var handler = PropertyChanged;
             if (handler != null)
                 handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public object Clone()
-        {
-            return this.MemberwiseClone();
         }
     }
 }

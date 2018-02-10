@@ -45,12 +45,11 @@ namespace Reskilling_Panel
         {
             if (((MenuItem)sender).Header.ToString() == "Настройки")
             {
-                SettingsWindow wSettings = new SettingsWindow(mainViewModel);
+                SettingsWindow wSettings = new SettingsWindow(mainViewModel.settingsAppView);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
                 {
-                    mainViewModel = wSettings.CachedViewModel;
-                    this.DataContext = mainViewModel;
+                    mainViewModel.settingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
                     lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.settingsAppView);
                     lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
                     lefttxtblock.Background = new SolidColorBrush(Colors.White);

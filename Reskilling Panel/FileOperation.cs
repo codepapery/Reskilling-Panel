@@ -47,13 +47,20 @@ namespace Reskilling_Panel
             return (int)lastupdate.TotalMinutes;*/
             string fullPath = Path.GetFullPath(filename);
             string dateSavedValue = "";
-            using (ShellObject shellObject = ShellObject.FromParsingName(@fullPath))
+            try
             {
-                IShellProperty p = shellObject.Properties.GetProperty("System.Document.DateSaved");
-                if (p != null && p.ValueAsObject != null)
+                using (ShellObject shellObject = ShellObject.FromParsingName(@fullPath))
                 {
-                    dateSavedValue = p.ValueAsObject.ToString();
+                    IShellProperty p = shellObject.Properties.GetProperty("System.Document.DateSaved");
+                    if (p != null && p.ValueAsObject != null)
+                    {
+                        dateSavedValue = p.ValueAsObject.ToString();
+                    }
                 }
+            }
+            catch (ShellException)
+            {
+                return -1;
             }
             DateTime lastSave = DateTime.Parse(dateSavedValue);
             DateTime current = DateTime.Now;
