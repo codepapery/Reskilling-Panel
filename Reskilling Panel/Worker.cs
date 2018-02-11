@@ -162,22 +162,6 @@ namespace Reskilling_Panel
             }
         }
 
-        public Worker(string FullName, string Schedule)
-        {
-            this.FullName = FullName;
-            this.Schedule = Schedule;
-            SetStartAndEndSchedule();
-            AgentName = "NULL";
-            IsOnline = false;
-            Directions = new ObservableRangeCollection<string>();
-            Training = new ObservableCollection<string>();
-            InDirections = new bool[15];
-            CountAllDirections = new ObservableCollection<int>()
-            {
-                0, 0
-            };
-        }
-
         public Worker(string FullName, string AgentName, bool isWorksToday)
         {
             this.FullName = FullName;
