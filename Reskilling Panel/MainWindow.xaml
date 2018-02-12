@@ -11,6 +11,7 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
+        <local:Worker x:Key="WorkerQ"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -98,7 +99,7 @@
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Centr" Content="{Binding Path=CurrentNumberOfWorker[0], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
+                    <Label Content="{Binding Source={StaticResource WorkerQ}, Path=CountInDirections[6]}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="2">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
@@ -327,7 +328,7 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" ItemsSource="{Binding WorkerSource}" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Columns>
                 <DataGridTextColumn IsReadOnly="True" Width="110" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>
