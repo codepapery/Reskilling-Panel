@@ -168,7 +168,6 @@ namespace Reskilling_Panel
     public class MainViewModel : INotifyPropertyChanged
     {
         private SettingsAppView _settingsAppView;
-        private ObservableRangeCollection<Worker> _workerSource;
 
         public SettingsAppView settingsAppView
         {
@@ -190,7 +189,6 @@ namespace Reskilling_Panel
 
         public MainViewModel()
         {
-            WorkerSource = new ObservableRangeCollection<Worker>();
             settingsAppView = FileOperation.LoadingSetFile();
         }
 

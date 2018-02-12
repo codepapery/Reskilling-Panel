@@ -20,14 +20,6 @@ namespace Reskilling_Panel
             OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
         }
 
-        public void AddNewRange(IEnumerable<T> collection)
-        {
-            if (collection == null) throw new ArgumentNullException("collection");
-            Items.Clear();
-            foreach (var i in collection) Items.Add(i);
-            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
-        }
-
         /// <summary> 
         /// Removes the first occurence of each item in the specified collection from ObservableCollection(Of T). 
         /// </summary> 
@@ -125,7 +117,6 @@ namespace Reskilling_Panel
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        public static event EventHandler StaticContentChanged;
 
         public static ObservableCollection<Item> FilterMask_Online = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
@@ -148,7 +139,7 @@ namespace Reskilling_Panel
         public static ObservableCollection<Item> FilterMask_StartSchedule = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_EndSchedule = new ObservableCollection<Item>();
 
-        public static ObservableCollection<int> CountInDirections { get; set; }
+        public static int[] CountInDirections = new int[15];
 
         protected void OnPropertyChanged(string propertyName)
         {
@@ -169,30 +160,6 @@ namespace Reskilling_Panel
                     propertyChanged(this, new PropertyChangedEventArgs(propertyName));
                 }
             }
-        }
-
-        protected static void OnStaticContentChanged(EventArgs e)
-        {
-            EventHandler handler = StaticContentChanged;
-
-            if (handler != null)
-            {
-                handler(null, e);
-            }
-        }
-
-        public Worker()
-        {
-
-        }
-
-        static Worker()
-        {
-            CountInDirections = new ObservableCollection<int>
-            {
-                0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-            };
-            StaticContentChanged += (sender, e) => { return; };
         }
 
         public Worker(string FullName, string AgentName, bool isWorksToday)
@@ -386,10 +353,7 @@ namespace Reskilling_Panel
             FilterMask_All09.Clear();
             FilterMask_StartSchedule.Clear();
             FilterMask_EndSchedule.Clear();
-            CountInDirections = new ObservableCollection<int>
-            {
-                0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-            };
+            Array.Clear(CountInDirections, 0, CountInDirections.Length);
         }
         
         public static void SortFilterMask()
