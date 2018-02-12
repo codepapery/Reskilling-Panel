@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,7 +17,6 @@ namespace Reskilling_Panel
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
         private List<Worker> ListWorker;
-        private List<Worker> FilteredListWorker;
         private MainViewModel mainViewModel;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
@@ -24,10 +24,10 @@ namespace Reskilling_Panel
 
         public MainWindow()
         {
-            mainViewModel = new MainViewModel();
             InitializeComponent();
             menuItemUpdateData.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
+            mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
@@ -110,9 +110,7 @@ namespace Reskilling_Panel
                 Worker.SortFilterMask();
                 FillLabelCountDirections();
                 CreateFilters();
-                FilteredListWorker = ListWorker;
-                DGWorker.ItemsSource = null;
-                DGWorker.ItemsSource = FilteredListWorker;
+                mainViewModel.WorkerSource.AddNewRange(ListWorker);
             }
         }
 
@@ -321,7 +319,7 @@ namespace Reskilling_Panel
         private void ApplyNewFilter(ComboBox cbb)
         {
             List<string> selectedItemsCaption = new List<string>();
-            List<Worker> wrkTemp = new List<Worker>();
+            List<Worker> wkrTemp = new List<Worker>();
             foreach (Item item in cbb.Items)
                 if (item.IsSelected)
                     selectedItemsCaption.Add(item.Text);
@@ -332,77 +330,76 @@ namespace Reskilling_Panel
                     case "cbOnline":
                         bool online = false;
                         if (s == "Online") online = true;
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.IsOnline == online));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.IsOnline == online));
                         break;
                     case "cbSiberia009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[0] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[0] == s));
                         break;
                     case "cbSiberia09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[1] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[1] == s));
                         break;
                     case "cbUral009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[2] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[2] == s));
                         break;
                     case "cbUral09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[3] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[3] == s));
                         break;
                     case "cbVolga009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[4] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[4] == s));
                         break;
                     case "cbVolga09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[5] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[5] == s));
                         break;
                     case "cbCentr009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[6] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[6] == s));
                         break;
                     case "cbCentr09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[7] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[7] == s));
                         break;
                     case "cbSZ009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[8] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[8] == s));
                         break;
                     case "cbSZ09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[9] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[9] == s));
                         break;
                     case "cbDV009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[10] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[10] == s));
                         break;
                     case "cbDV09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[11] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[11] == s));
                         break;
                     case "cbTopaz":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[12] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[12] == s));
                         break;
                     case "cbSouth009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[13] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[13] == s));
                         break;
                     case "cbSouth09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.Directions[14] == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[14] == s));
                         break;
                     case "cbAll009":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
                         break;
                     case "cbAll09":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
                         break;
                     case "cbStartSchedule":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.StartSchedule == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.StartSchedule == s));
                         break;
                     case "cbEndSchedule":
-                        wrkTemp.AddRange(FilteredListWorker.FindAll(x => x.EndSchedule == s));
+                        wkrTemp.AddRange(ListWorker.FindAll(x => x.EndSchedule == s));
                         break;
                 }
             }
             Worker.ClearFilterMask();
-            foreach (Worker w in wrkTemp)
+            ListWorker = wkrTemp;
+            mainViewModel.WorkerSource.AddNewRange(wkrTemp);
+            foreach (Worker w in mainViewModel.WorkerSource)
                 w.ToDirections(true);
             Worker.SortFilterMask();
             FillLabelCountDirections();
             CreateFilters();
-            FilteredListWorker = wrkTemp;
-            LSelectedWorkers.Content = FilteredListWorker.Count;
-            DGWorker.ItemsSource = null;
-            DGWorker.ItemsSource = FilteredListWorker;
+            LSelectedWorkers.Content = mainViewModel.WorkerSource.Count;
         }
 
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -552,8 +549,7 @@ namespace Reskilling_Panel
             Worker.SortFilterMask();
             FillLabelCountDirections();
             listApplyFilter.Clear();
-            FilteredListWorker = ListWorker;
-            DGWorker.ItemsSource = FilteredListWorker;
+            mainViewModel.WorkerSource.AddNewRange(ListWorker);
             CreateFilters();
             menuItemUpdateData.IsEnabled = true;
         }
@@ -698,8 +694,7 @@ namespace Reskilling_Panel
             Worker.SortFilterMask();
             FillLabelCountDirections();
             listApplyFilter.Clear();
-            FilteredListWorker = ListWorker;
-            DGWorker.ItemsSource = FilteredListWorker;
+            mainViewModel.WorkerSource.AddNewRange(ListWorker);
             CreateFilters();
             menuItemUpdateData.IsEnabled = true;
         }
@@ -780,7 +775,7 @@ namespace Reskilling_Panel
 
         private void FillLabelCountDirections()
         {
-            LC009Centr.Content = Worker.CountInDirections[6].ToString();
+            //LC009Centr.Content = Worker.CountInDirections[6].ToString();
             LC09Centr.Content = Worker.CountInDirections[7].ToString();
             LC009SZ.Content = Worker.CountInDirections[8].ToString();
             LC09SZ.Content = Worker.CountInDirections[9].ToString();
