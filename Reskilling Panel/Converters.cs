@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -56,6 +57,40 @@ namespace Reskilling_Panel
             else if(value.ToString().ToLower() == "обучен" || value.ToString().ToLower() == "работал")
                 return new SolidColorBrush(Colors.Green);
             return new SolidColorBrush(Colors.Black);
+        }
+
+        public object ConvertBack(object value, Type targetType,
+            object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class CounterDirectionsConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType,
+            object parameter, CultureInfo culture)
+        {
+            int count = 0;
+            IList<string> list = (IList<string>)value;
+            string type = parameter.ToString();
+            if (list != null)
+            {
+                switch (type)
+                {
+                    case "0":
+                        for (int i = 0; i < 11; i = i + 2)
+                            if (list[i] == "1") count++;
+                        if (list[13] == "1") count++;
+                        break;
+                    case "1":
+                        for (int i = 1; i < 12; i = i + 2)
+                            if (list[i] == "1") count++;
+                        if (list[14] == "1") count++;
+                        break;
+                }
+            }
+            return count;
         }
 
         public object ConvertBack(object value, Type targetType,

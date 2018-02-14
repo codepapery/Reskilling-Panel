@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -21,10 +23,14 @@ namespace Reskilling_Panel
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
         private List<ComboBox> listApplyFilter;
+        private Workers _workers;
+        private ICollectionView cvWorkers;
 
         public MainWindow()
         {
             InitializeComponent();
+            _workers = (Workers)this.Resources["workers"];
+            cvWorkers = CollectionViewSource.GetDefaultView(DGWorker.ItemsSource);
             menuItemUpdateData.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
             mainViewModel = new MainViewModel();
@@ -685,16 +691,15 @@ namespace Reskilling_Panel
                 }
             }
 
-
-            ListWorker = AllWorkers.FindAll(x => x.IsWorksToday == true);
-            LSelectedWorkers.Content = ListWorker.Count;
+            cvWorkers.Filter = new Predicate<object>(ShowOnlyWhoWorksToday);
+            _workers.AddNewRange(AllWorkers);
             Worker.ClearFilterMask();
-            foreach (Worker w in ListWorker)
+            foreach (Worker w in _workers)
                 w.ToDirections(true);
             Worker.SortFilterMask();
             FillLabelCountDirections();
             listApplyFilter.Clear();
-            mainViewModel.WorkerSource.AddNewRange(ListWorker);
+            mainViewModel.WorkerSource.AddNewRange(_workers);
             CreateFilters();
             menuItemUpdateData.IsEnabled = true;
         }
@@ -800,6 +805,19 @@ namespace Reskilling_Panel
             }
             else
                 RBDay.IsChecked = false;
+        }
+
+        private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
+        {
+            int x = 5;
+        }
+
+        private bool ShowOnlyWhoWorksToday(object sender)
+        {
+            Worker worker = sender as Worker;
+            if (worker.IsWorksToday)
+                return true;
+            else return false;
         }
     }
 }

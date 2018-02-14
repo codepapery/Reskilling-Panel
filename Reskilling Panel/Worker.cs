@@ -74,6 +74,11 @@ namespace Reskilling_Panel
             : base(collection) { }
     }
 
+    public class Workers : ObservableRangeCollection<Worker>
+    {
+
+    }
+
     public class Worker : INotifyPropertyChanged
     {
         private string _Schedule;
@@ -125,7 +130,6 @@ namespace Reskilling_Panel
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        public static event EventHandler StaticContentChanged;
 
         public static ObservableCollection<Item> FilterMask_Online = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
@@ -171,28 +175,12 @@ namespace Reskilling_Panel
             }
         }
 
-        protected static void OnStaticContentChanged(EventArgs e)
-        {
-            EventHandler handler = StaticContentChanged;
-
-            if (handler != null)
-            {
-                handler(null, e);
-            }
-        }
-
-        public Worker()
-        {
-
-        }
-
         static Worker()
         {
             CountInDirections = new ObservableCollection<int>
             {
                 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
             };
-            StaticContentChanged += (sender, e) => { return; };
         }
 
         public Worker(string FullName, string AgentName, bool isWorksToday)

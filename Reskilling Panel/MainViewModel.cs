@@ -84,7 +84,10 @@ namespace Reskilling_Panel
         public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
         public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
         [XmlIgnore]
-        public ObservableCollection<string> CurrentNumberOfWorker { get; set; }
+        public ObservableCollection<int> CurrentNumberOfWorker
+        {
+            get { return Worker.CountInDirections; }
+        }
 
         public SettingsAppView()
         {
@@ -96,10 +99,6 @@ namespace Reskilling_Panel
             AgentSkillFileName = "AGentSkillRT.xlsx";
             AgTeam29FileName = "agTeam29.xlsx";
 
-            CurrentNumberOfWorker = new ObservableCollection<string>
-            {
-                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
-            };
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
             RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
         }
@@ -114,10 +113,6 @@ namespace Reskilling_Panel
             AgentSkillFileName = "AGentSkillRT.xlsx";
             AgTeam29FileName = "agTeam29.xlsx";
 
-            CurrentNumberOfWorker = new ObservableCollection<string>
-            {
-                "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"
-            };
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
                 "10", "-1", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
@@ -168,7 +163,6 @@ namespace Reskilling_Panel
     public class MainViewModel : INotifyPropertyChanged
     {
         private SettingsAppView _settingsAppView;
-        private ObservableRangeCollection<Worker> _workerSource;
 
         public SettingsAppView settingsAppView
         {

@@ -11,7 +11,10 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
-        <local:Worker x:Key="WorkerQ"/>
+        <local:CounterDirectionsConverter x:Key="CounterDirectionsConverter"/>
+        <local:Workers x:Key="workers"/>
+        <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"
+                              />
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -99,11 +102,11 @@
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label Content="{Binding Source={StaticResource WorkerQ}, Path=CountInDirections[6]}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
+                    <Label Content="{Binding Path=(local:Worker.CountInDirections)[6]}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="2">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[1]"/>
+                                <Binding Path="CurrentNumberOfWorker[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[1]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
@@ -310,8 +313,8 @@
             <GroupBox Header="Инфо панель" Height="136" Width="256" DataContext="{Binding settingsAppView}">
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal">
-                        <Label Content="Количество сотрудников:"/>
-                        <Label x:Name="LSelectedWorkers" Content="0"/>
+                        <Label x:Name="LSelectedWorkers" Content="{Binding Source={StaticResource cvsWorkers}, Path=Count}"
+                               ContentStringFormat="Количество сотрудников: {0}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <Label Content="Дата:"/>
@@ -328,7 +331,7 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" ItemsSource="{Binding WorkerSource}" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" ItemsSource="{Binding Source={StaticResource cvsWorkers}}" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
             <DataGrid.Columns>
                 <DataGridTextColumn IsReadOnly="True" Width="110" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>
@@ -830,7 +833,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding Path=CountAllDirections[1], Mode=OneWay}">
+                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding Directions, Converter={StaticResource CounterDirectionsConverter}, ConverterParameter=1}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbAll09" SelectionChanged="CB_SelectionChanged">
@@ -847,17 +850,19 @@
                         <Style TargetType="DataGridCell">
                             <Setter Property="FontSize" Value="11"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding CountAllDirections[1]}" Value="3">
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text}" 
+                                             Value="3">
                                     <Setter Property="Background" Value="#E6B8B7"/>
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding CountAllDirections[1]}" Value="2">
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text}"
+                                             Value="2">
                                     <Setter Property="Background" Value="#FABF8F"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding Path=CountAllDirections[0], Mode=OneWay}">
+                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding Directions, Converter={StaticResource CounterDirectionsConverter}, ConverterParameter=0}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">
@@ -874,10 +879,12 @@
                         <Style TargetType="DataGridCell">
                             <Setter Property="FontSize" Value="11"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="3">
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text}"
+                                             Value="3">
                                     <Setter Property="Background" Value="#E6B8B7"/>
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding CountAllDirections[0]}" Value="2">
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content.Text}"
+                                             Value="2">
                                     <Setter Property="Background" Value="#FABF8F"/>
                                 </DataTrigger>
                             </Style.Triggers>
