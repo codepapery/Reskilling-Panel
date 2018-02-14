@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,11 +24,13 @@ namespace Reskilling_Panel
         private List<ComboBox> listApplyFilter;
         private Workers _workers;
         private ICollectionView cvWorkers;
+        private CollectionViewSource cvsWrk;
 
         public MainWindow()
         {
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
+            cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             cvWorkers = CollectionViewSource.GetDefaultView(DGWorker.ItemsSource);
             menuItemUpdateData.IsEnabled = false;
             listApplyFilter = new List<ComboBox>();
@@ -690,9 +691,9 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
                 }
             }
-
+            
             _workers.AddNewRange(AllWorkers);
-            cvWorkers.Filter = new Predicate<object>(ShowOnlyWhoWorksToday);
+            cvsWrk.Filter += CollectionViewSource_Filter;
             Worker.ClearFilterMask();
             foreach (Worker w in _workers)
                 w.ToDirections(true);
@@ -807,9 +808,9 @@ namespace Reskilling_Panel
                 RBDay.IsChecked = false;
         }
 
-        private bool ShowOnlyWhoWorksToday(object sender)
+        private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
         {
-            Worker wkr = sender as Worker;
+            Worker wkr = e.Item as Worker;
             if (wkr.IsWorksToday)
             {
                 for (int i = 0; i < wkr.InDirections.Length; i++)
@@ -819,9 +820,9 @@ namespace Reskilling_Panel
                         mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
                     }
                 }
-                return true;
+                e.Accepted = true;
             }
-            else return false;
+            else e.Accepted = false;
         }
     }
 }
