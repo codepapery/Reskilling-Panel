@@ -152,8 +152,6 @@ namespace Reskilling_Panel
         public static ObservableCollection<Item> FilterMask_StartSchedule = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_EndSchedule = new ObservableCollection<Item>();
 
-        public static ObservableCollection<int> CountInDirections { get; set; }
-
         protected void OnPropertyChanged(string propertyName)
         {
             var propertyChanged = PropertyChanged;
@@ -175,14 +173,6 @@ namespace Reskilling_Panel
             }
         }
 
-        static Worker()
-        {
-            CountInDirections = new ObservableCollection<int>
-            {
-                0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-            };
-        }
-
         public Worker(string FullName, string AgentName, bool isWorksToday)
         {
             this.FullName = FullName;
@@ -192,6 +182,8 @@ namespace Reskilling_Panel
             Directions = new ObservableRangeCollection<string>();
             Training = new ObservableCollection<string>();
             InDirections = new bool[15];
+            for (int i = 0; i < InDirections.Length; i++)
+                Training.Add("не заполнено");
             CountAllDirections = new ObservableCollection<int>()
             {
                 0, 0
@@ -234,39 +226,35 @@ namespace Reskilling_Panel
 
         public void ToInDirections(string directname)
         {
-            string[] direct = { "CCM.009_MRF_Siberia", "CCM.09_MRF_Siberia", "CCM.009_MRF_Ural", "CCM.09_MRF_Ural",
-                                "CCM.009_MRF_Volga", "CCM.09_MRF_Volga", "CCM.009_MRF_Centr", "CCM.09_MRF_Centr",
-                                "CCM.009_MRF_SZ", "CCM.09_MRF_SZ", "CCM.009_MRF_DV", "CCM.09_MRF_DV",
-                                "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"};
-            for (int i = 0; i < direct.Length; i++)
-                if (direct[i] == directname) InDirections[i] = true;
+            if (directname == string.Empty) return;
+            List<string> direct = new List<string>
+            {
+                "CCM.009_MRF_Siberia", "CCM.09_MRF_Siberia", "CCM.009_MRF_Ural", "CCM.09_MRF_Ural",
+                "CCM.009_MRF_Volga", "CCM.09_MRF_Volga", "CCM.009_MRF_Centr", "CCM.09_MRF_Centr",
+                "CCM.009_MRF_SZ", "CCM.09_MRF_SZ", "CCM.009_MRF_DV", "CCM.09_MRF_DV",
+                "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"
+            };
+            int i = direct.IndexOf(directname);
+            if (i != -1) InDirections[i] = true;
+            if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
+            if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
 
         public void ClearInDirections()
         {
+            CountAllDirections[0] = CountAllDirections[1] = 0;
             Array.Clear(InDirections, 0, InDirections.Length);
         }
 
         public void ToDirections(bool flag_addfilter = false)
         {
             Directions.Clear();
-            CountAllDirections[0] = CountAllDirections[1] = 0;
-            if (Training.Count == 0)
-            {
-                for (int i = 0; i < InDirections.Length; i++)
-                    Training.Add("не заполнено");
-                Directions.AddRange(Training);
-                return;
-            }
             Directions.AddRange(Training);
             for (int i = 0; i < InDirections.Length; i++)
             {
                 if (InDirections[i] == true)
                 {
                     Directions[i] = "1";
-                    CountInDirections[i]++;
-                    if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
-                    if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
                 }
                 else
                     Directions[i] = Training[i];
@@ -374,10 +362,6 @@ namespace Reskilling_Panel
             FilterMask_All09.Clear();
             FilterMask_StartSchedule.Clear();
             FilterMask_EndSchedule.Clear();
-            CountInDirections = new ObservableCollection<int>
-            {
-                0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-            };
         }
         
         public static void SortFilterMask()
@@ -405,8 +389,6 @@ namespace Reskilling_Panel
 
         public void ChangeContentInDirections(int index)
         {
-            for (int i = 0; i < InDirections.Length; i++)
-                if (InDirections[i] == true) CountInDirections[i]--;
             if (InDirections[index] == true) InDirections[index] = false;
             else InDirections[index] = true;
             ToDirections();

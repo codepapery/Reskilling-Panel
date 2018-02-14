@@ -84,10 +84,7 @@ namespace Reskilling_Panel
         public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
         public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
         [XmlIgnore]
-        public ObservableCollection<int> CurrentNumberOfWorker
-        {
-            get { return Worker.CountInDirections; }
-        }
+        public ObservableCollection<int> CurrentNumberOfWorker { get; set; }
 
         public SettingsAppView()
         {
@@ -99,6 +96,9 @@ namespace Reskilling_Panel
             AgentSkillFileName = "AGentSkillRT.xlsx";
             AgTeam29FileName = "agTeam29.xlsx";
 
+            CurrentNumberOfWorker = new ObservableCollection<int>();
+            for (int i = 0; i < 15; i++)
+                CurrentNumberOfWorker.Add(0);
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
             RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
         }
@@ -113,6 +113,9 @@ namespace Reskilling_Panel
             AgentSkillFileName = "AGentSkillRT.xlsx";
             AgTeam29FileName = "agTeam29.xlsx";
 
+            CurrentNumberOfWorker = new ObservableCollection<int>();
+            for (int i = 0; i < 15; i++)
+                CurrentNumberOfWorker.Add(0);
             RecommendedNumberOfWorkerDay = new ObservableCollection<string>
             {
                 "10", "-1", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"

@@ -11,10 +11,8 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
-        <local:CounterDirectionsConverter x:Key="CounterDirectionsConverter"/>
         <local:Workers x:Key="workers"/>
-        <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"
-                              />
+        <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"/>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -95,157 +93,157 @@
                     <Rectangle Grid.Row="1" Grid.Column="1">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[0]"/>
+                                <Binding Path="CurrentNumberOfWorker[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[0]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label Content="{Binding Path=(local:Worker.CountInDirections)[6]}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
+                    <Label Content="{Binding CurrentNumberOfWorker[6]}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="2">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[6]"/>
+                                <Binding Path="CurrentNumberOfWorker[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[1]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Centr" Content="{Binding Path=CurrentNumberOfWorker[1], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Centr" Content="{Binding CurrentNumberOfWorker[7]}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="3">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[2]"/>
+                                <Binding Path="CurrentNumberOfWorker[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[2]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009SZ" Content="{Binding Path=CurrentNumberOfWorker[2], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009SZ" Content="{Binding CurrentNumberOfWorker[8]}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="4">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[3]"/>
+                                <Binding Path="CurrentNumberOfWorker[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[3]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09SZ" Content="{Binding Path=CurrentNumberOfWorker[3], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09SZ" Content="{Binding CurrentNumberOfWorker[9]}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="5">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[4]"/>
+                                <Binding Path="CurrentNumberOfWorker[0]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[4]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Siberia" Content="{Binding Path=CurrentNumberOfWorker[4], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Siberia" Content="{Binding CurrentNumberOfWorker[0]}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="6">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[5]"/>
+                                <Binding Path="CurrentNumberOfWorker[1]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[5]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Siberia" Content="{Binding Path=CurrentNumberOfWorker[5], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Siberia" Content="{Binding CurrentNumberOfWorker[1]}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="7">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[6]"/>
+                                <Binding Path="CurrentNumberOfWorker[2]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[6]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[6]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Ural" Content="{Binding Path=CurrentNumberOfWorker[6], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Ural" Content="{Binding CurrentNumberOfWorker[2]}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="8">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[7]"/>
+                                <Binding Path="CurrentNumberOfWorker[3]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[7]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[7]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Ural" Content="{Binding Path=CurrentNumberOfWorker[7], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Ural" Content="{Binding Path=CurrentNumberOfWorker[3]}" Grid.Column="1" Grid.Row="8" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="9">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[8]"/>
+                                <Binding Path="CurrentNumberOfWorker[4]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[8]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[8]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009Volga" Content="{Binding Path=CurrentNumberOfWorker[8], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="9" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009Volga" Content="{Binding CurrentNumberOfWorker[4]}" Grid.Column="1" Grid.Row="9" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="10">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[9]"/>
+                                <Binding Path="CurrentNumberOfWorker[5]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[9]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[9]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09Volga" Content="{Binding Path=CurrentNumberOfWorker[9], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="10" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09Volga" Content="{Binding CurrentNumberOfWorker[5]}" Grid.Column="1" Grid.Row="10" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="11">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[10]"/>
+                                <Binding Path="CurrentNumberOfWorker[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[10]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009South" Content="{Binding Path=CurrentNumberOfWorker[10], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="11" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009South" Content="{Binding CurrentNumberOfWorker[13]}" Grid.Column="1" Grid.Row="11" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="12">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[11]"/>
+                                <Binding Path="CurrentNumberOfWorker[14]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[11]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09South" Content="{Binding Path=CurrentNumberOfWorker[11], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="12" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09South" Content="{Binding CurrentNumberOfWorker[14]}" Grid.Column="1" Grid.Row="12" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="13">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[12]"/>
+                                <Binding Path="CurrentNumberOfWorker[10]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[12]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[12]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC009DV" Content="{Binding Path=CurrentNumberOfWorker[12], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="13" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC009DV" Content="{Binding CurrentNumberOfWorker[10]}" Grid.Column="1" Grid.Row="13" HorizontalAlignment="Center"/>
                     <Rectangle Grid.Column="1" Grid.Row="14">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">
-                                <Binding Path="CurrentNumberOfWorker[13]"/>
+                                <Binding Path="CurrentNumberOfWorker[11]"/>
                                 <Binding Path="RecommendedNumberOfWorkerDay[13]"/>
                                 <Binding Path="RecommendedNumberOfWorkerEvening[13]"/>
                                 <Binding Path="IsChecked" ElementName="RBDay"/>
                             </MultiBinding>
                         </Rectangle.Fill>
                     </Rectangle>
-                    <Label x:Name="LC09DV" Content="{Binding Path=CurrentNumberOfWorker[13], Mode=OneWayToSource}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
+                    <Label x:Name="LC09DV" Content="{Binding CurrentNumberOfWorker[11]}" Grid.Column="1" Grid.Row="14" HorizontalAlignment="Center"/>
 
                     <Rectangle Grid.Row="0" Grid.Column="2">
                         <Rectangle.Style>
@@ -833,7 +831,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding Directions, Converter={StaticResource CounterDirectionsConverter}, ConverterParameter=1}">
+                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding CountAllDirections[1]}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbAll09" SelectionChanged="CB_SelectionChanged">
@@ -862,7 +860,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding Directions, Converter={StaticResource CounterDirectionsConverter}, ConverterParameter=0}">
+                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding CountAllDirections[0]}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">

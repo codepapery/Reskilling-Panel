@@ -691,8 +691,8 @@ namespace Reskilling_Panel
                 }
             }
 
-            cvWorkers.Filter = new Predicate<object>(ShowOnlyWhoWorksToday);
             _workers.AddNewRange(AllWorkers);
+            cvWorkers.Filter = new Predicate<object>(ShowOnlyWhoWorksToday);
             Worker.ClearFilterMask();
             foreach (Worker w in _workers)
                 w.ToDirections(true);
@@ -780,7 +780,7 @@ namespace Reskilling_Panel
 
         private void FillLabelCountDirections()
         {
-            //LC009Centr.Content = Worker.CountInDirections[6].ToString();
+            /*LC009Centr.Content = Worker.CountInDirections[6].ToString();
             LC09Centr.Content = Worker.CountInDirections[7].ToString();
             LC009SZ.Content = Worker.CountInDirections[8].ToString();
             LC09SZ.Content = Worker.CountInDirections[9].ToString();
@@ -793,7 +793,7 @@ namespace Reskilling_Panel
             LC009South.Content = Worker.CountInDirections[13].ToString();
             LC09South.Content = Worker.CountInDirections[14].ToString();
             LC009DV.Content = Worker.CountInDirections[10].ToString();
-            LC09DV.Content = Worker.CountInDirections[11].ToString();
+            LC09DV.Content = Worker.CountInDirections[11].ToString();*/
         }
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
@@ -807,16 +807,20 @@ namespace Reskilling_Panel
                 RBDay.IsChecked = false;
         }
 
-        private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
-        {
-            int x = 5;
-        }
-
         private bool ShowOnlyWhoWorksToday(object sender)
         {
-            Worker worker = sender as Worker;
-            if (worker.IsWorksToday)
+            Worker wkr = sender as Worker;
+            if (wkr.IsWorksToday)
+            {
+                for (int i = 0; i < wkr.InDirections.Length; i++)
+                {
+                    if (wkr.InDirections[i] == true)
+                    {
+                        mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
+                    }
+                }
                 return true;
+            }
             else return false;
         }
     }
