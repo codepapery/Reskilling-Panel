@@ -115,7 +115,6 @@ namespace Reskilling_Panel
                 foreach (Worker w in ListWorker)
                     w.ToDirections(true);
                 Worker.SortFilterMask();
-                FillLabelCountDirections();
                 CreateFilters();
                 mainViewModel.WorkerSource.AddNewRange(ListWorker);
             }
@@ -144,63 +143,48 @@ namespace Reskilling_Panel
             {
                 case 1:
                     SelectedWorker.ChangeContentInDirections(6);
-                    FillLabelCountDirections();
                     break;
                 case 2:
                     SelectedWorker.ChangeContentInDirections(7);
-                    FillLabelCountDirections();
                     break;
                 case 3:
                     SelectedWorker.ChangeContentInDirections(8);
-                    FillLabelCountDirections();
                     break;
                 case 4:
                     SelectedWorker.ChangeContentInDirections(9);
-                    FillLabelCountDirections();
                     break;
                 case 5:
                     SelectedWorker.ChangeContentInDirections(0);
-                    FillLabelCountDirections();
                     break;
                 case 6:
                     SelectedWorker.ChangeContentInDirections(1);
-                    FillLabelCountDirections();
                     break;
                 case 7:
                     SelectedWorker.ChangeContentInDirections(2);
-                    FillLabelCountDirections();
                     break;
                 case 8:
                     SelectedWorker.ChangeContentInDirections(3);
-                    FillLabelCountDirections();
                     break;
                 case 9:
                     SelectedWorker.ChangeContentInDirections(4);
-                    FillLabelCountDirections();
                     break;
                 case 10:
                     SelectedWorker.ChangeContentInDirections(5);
-                    FillLabelCountDirections();
                     break;
                 case 11:
                     SelectedWorker.ChangeContentInDirections(13);
-                    FillLabelCountDirections();
                     break;
                 case 12:
                     SelectedWorker.ChangeContentInDirections(14);
-                    FillLabelCountDirections();
                     break;
                 case 13:
                     SelectedWorker.ChangeContentInDirections(10);
-                    FillLabelCountDirections();
                     break;
                 case 14:
                     SelectedWorker.ChangeContentInDirections(11);
-                    FillLabelCountDirections();
                     break;
                 case 15:
                     SelectedWorker.ChangeContentInDirections(12);
-                    FillLabelCountDirections();
                     break;
             }
         }
@@ -404,7 +388,6 @@ namespace Reskilling_Panel
             foreach (Worker w in mainViewModel.WorkerSource)
                 w.ToDirections(true);
             Worker.SortFilterMask();
-            FillLabelCountDirections();
             CreateFilters();
             LSelectedWorkers.Content = mainViewModel.WorkerSource.Count;
         }
@@ -554,7 +537,6 @@ namespace Reskilling_Panel
             foreach (Worker w in ListWorker)
                 w.ToDirections(true);
             Worker.SortFilterMask();
-            FillLabelCountDirections();
             listApplyFilter.Clear();
             mainViewModel.WorkerSource.AddNewRange(ListWorker);
             CreateFilters();
@@ -578,36 +560,37 @@ namespace Reskilling_Panel
 
 
             List<Worker> AllWorkers = new List<Worker>();
+            //Отмечаем тех кто онлайн и отмечаем подключенные направления
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            {
+                if (row[1].ToString() == "EnterpriseName" || row[1].ToString() == "") continue;
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
+                else
+                {
+                    AllWorkers.Add(new Worker(row[1].ToString()));
+                    idx = AllWorkers.Count - 1;
+                    AllWorkers[idx].ToInDirections(row[0].ToString());
+                    AllWorkers[idx].IsOnline = true;
+                    AllWorkers[idx].IsWorksToday = true;
+                }
+            }
             //Формируем список: Логин - Направления
             foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[3].ToString());
+                if (idx != -1)
+                {
+                    if (AllWorkers[idx].IsOnline) continue;
+                    AllWorkers[idx].ToInDirections(row[3].ToString());
+                }
                 else
                 {
                     AllWorkers.Add(new Worker(row[2].ToString()));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[3].ToString());
                 }
-            }
-            //Отмечаем тех кто онлайн и актуализируем подключенные направления
-            //foreach (Worker w in AllWorkers)
-            //    w.IsOnline = false;
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1)
-                {
-                    AllWorkers[idx].IsOnline = true;
-                    AllWorkers[idx].IsWorksToday = true;
-                    AllWorkers[idx].ClearInDirections();
-                }
-            }
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows)
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
             }
             //Заполняем данные по обучению
             foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
@@ -693,12 +676,11 @@ namespace Reskilling_Panel
             }
             
             _workers.AddNewRange(AllWorkers);
-            cvsWrk.Filter += CollectionViewSource_Filter;
+            cvsWrk.Filter += FilterWhoWorksToday;
             Worker.ClearFilterMask();
             foreach (Worker w in _workers)
                 w.ToDirections(true);
             Worker.SortFilterMask();
-            FillLabelCountDirections();
             listApplyFilter.Clear();
             mainViewModel.WorkerSource.AddNewRange(_workers);
             CreateFilters();
@@ -779,24 +761,6 @@ namespace Reskilling_Panel
             e.Handled = !new Regex("^[0-9]").IsMatch(e.Text);
         }
 
-        private void FillLabelCountDirections()
-        {
-            /*LC009Centr.Content = Worker.CountInDirections[6].ToString();
-            LC09Centr.Content = Worker.CountInDirections[7].ToString();
-            LC009SZ.Content = Worker.CountInDirections[8].ToString();
-            LC09SZ.Content = Worker.CountInDirections[9].ToString();
-            LC009Siberia.Content = Worker.CountInDirections[0].ToString();
-            LC09Siberia.Content = Worker.CountInDirections[1].ToString();
-            LC009Ural.Content = Worker.CountInDirections[2].ToString();
-            LC09Ural.Content = Worker.CountInDirections[3].ToString();
-            LC009Volga.Content = Worker.CountInDirections[4].ToString();
-            LC09Volga.Content = Worker.CountInDirections[5].ToString();
-            LC009South.Content = Worker.CountInDirections[13].ToString();
-            LC09South.Content = Worker.CountInDirections[14].ToString();
-            LC009DV.Content = Worker.CountInDirections[10].ToString();
-            LC09DV.Content = Worker.CountInDirections[11].ToString();*/
-        }
-
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
         {
             RadioButton radioButton = e.Source as RadioButton;
@@ -808,14 +772,14 @@ namespace Reskilling_Panel
                 RBDay.IsChecked = false;
         }
 
-        private void CollectionViewSource_Filter(object sender, FilterEventArgs e)
+        private void FilterWhoWorksToday(object sender, FilterEventArgs e)
         {
             Worker wkr = e.Item as Worker;
             if (wkr.IsWorksToday)
             {
-                for (int i = 0; i < wkr.InDirections.Length; i++)
+                for (int i = 0; i < wkr.Directions.Count; i++)
                 {
-                    if (wkr.InDirections[i] == true)
+                    if (wkr.Directions[i] == "1")
                     {
                         mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
                     }

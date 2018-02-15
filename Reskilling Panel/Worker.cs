@@ -183,7 +183,10 @@ namespace Reskilling_Panel
             Training = new ObservableCollection<string>();
             InDirections = new bool[15];
             for (int i = 0; i < InDirections.Length; i++)
+            {
+                Directions.Add("0");
                 Training.Add("не заполнено");
+            }
             CountAllDirections = new ObservableCollection<int>()
             {
                 0, 0
@@ -200,7 +203,10 @@ namespace Reskilling_Panel
             Training = new ObservableCollection<string>();
             InDirections = new bool[15];
             for (int i = 0; i < InDirections.Length; i++)
+            {
+                Directions.Add("0");
                 Training.Add("не заполнено");
+            }
             CountAllDirections = new ObservableCollection<int>()
             {
                 0, 0
@@ -235,30 +241,23 @@ namespace Reskilling_Panel
                 "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"
             };
             int i = direct.IndexOf(directname);
-            if (i != -1) InDirections[i] = true;
+            if (i != -1) Directions[i] = "1";
             if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
             if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
 
         public void ClearInDirections()
         {
+            for (int i = 0; i < Directions.Count; i++)
+            {
+                Directions[i] = "0";
+            }
             CountAllDirections[0] = CountAllDirections[1] = 0;
             Array.Clear(InDirections, 0, InDirections.Length);
         }
 
         public void ToDirections(bool flag_addfilter = false)
         {
-            Directions.Clear();
-            Directions.AddRange(Training);
-            for (int i = 0; i < InDirections.Length; i++)
-            {
-                if (InDirections[i] == true)
-                {
-                    Directions[i] = "1";
-                }
-                else
-                    Directions[i] = Training[i];
-            }
             if (flag_addfilter)
             {
                 if (IsOnline)
