@@ -334,7 +334,7 @@
                 <DataGridTextColumn IsReadOnly="True" Width="110" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbOnline" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbOnline" ItemsSource="{Binding Path=(local:Worker.FilterMask_Online)}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

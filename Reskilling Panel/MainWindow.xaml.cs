@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -17,13 +16,12 @@ namespace Reskilling_Panel
         private DateTime SelectedDate;
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
-        private List<Worker> ListWorker;
+        private List<Worker> WorkersWhoWorkInSelectedDay;
         private MainViewModel mainViewModel;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
         private List<ComboBox> listApplyFilter;
         private Workers _workers;
-        private ICollectionView cvWorkers;
         private CollectionViewSource cvsWrk;
 
         public MainWindow()
@@ -31,8 +29,8 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
-            cvWorkers = CollectionViewSource.GetDefaultView(DGWorker.ItemsSource);
             menuItemUpdateData.IsEnabled = false;
+            WorkersWhoWorkInSelectedDay = new List<Worker>();
             listApplyFilter = new List<ComboBox>();
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
@@ -109,14 +107,13 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
-                if (ListWorker == null) return;
+                if (WorkersWhoWorkInSelectedDay == null) return;
                 listApplyFilter.Clear();
                 Worker.ClearFilterMask();
-                foreach (Worker w in ListWorker)
+                foreach (Worker w in WorkersWhoWorkInSelectedDay)
                     w.ToDirections(true);
                 Worker.SortFilterMask();
-                CreateFilters();
-                mainViewModel.WorkerSource.AddNewRange(ListWorker);
+                mainViewModel.WorkerSource.AddNewRange(WorkersWhoWorkInSelectedDay);
             }
         }
 
@@ -187,30 +184,6 @@ namespace Reskilling_Panel
                     SelectedWorker.ChangeContentInDirections(12);
                     break;
             }
-        }
-
-        private void CreateFilters()
-        {
-            cbOnline.ItemsSource = Worker.FilterMask_Online;
-            cbSiberia009.ItemsSource = Worker.FilterMask_009_MRF_Siberia;
-            cbSiberia09.ItemsSource = Worker.FilterMask_09_MRF_Siberia;
-            cbUral009.ItemsSource = Worker.FilterMask_009_MRF_Ural;
-            cbUral09.ItemsSource = Worker.FilterMask_09_MRF_Ural;
-            cbVolga009.ItemsSource = Worker.FilterMask_009_MRF_Volga;
-            cbVolga09.ItemsSource = Worker.FilterMask_09_MRF_Volga;
-            cbCentr009.ItemsSource = Worker.FilterMask_009_MRF_Centr;
-            cbCentr09.ItemsSource = Worker.FilterMask_09_MRF_Centr;
-            cbSZ009.ItemsSource = Worker.FilterMask_009_MRF_SZ;
-            cbSZ09.ItemsSource = Worker.FilterMask_09_MRF_SZ;
-            cbDV009.ItemsSource = Worker.FilterMask_009_MRF_DV;
-            cbDV09.ItemsSource = Worker.FilterMask_09_MRF_DV;
-            cbSouth009.ItemsSource = Worker.FilterMask_009_MRF_South;
-            cbSouth09.ItemsSource = Worker.FilterMask_09_MRF_South;
-            cbTopaz.ItemsSource = Worker.FilterMask_TOPAZ;
-            cbAll009.ItemsSource = Worker.FilterMask_All009;
-            cbAll09.ItemsSource = Worker.FilterMask_All09;
-            cbStartSchedule.ItemsSource = Worker.FilterMask_StartSchedule;
-            cbEndSchedule.ItemsSource = Worker.FilterMask_EndSchedule;
         }
 
         private void DispatcherTimer_Tick(object sender, EventArgs e)
@@ -321,74 +294,73 @@ namespace Reskilling_Panel
                     case "cbOnline":
                         bool online = false;
                         if (s == "Online") online = true;
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.IsOnline == online));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.IsOnline == online));
                         break;
                     case "cbSiberia009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[0] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[0] == s));
                         break;
                     case "cbSiberia09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[1] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[1] == s));
                         break;
                     case "cbUral009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[2] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[2] == s));
                         break;
                     case "cbUral09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[3] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[3] == s));
                         break;
                     case "cbVolga009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[4] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[4] == s));
                         break;
                     case "cbVolga09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[5] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[5] == s));
                         break;
                     case "cbCentr009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[6] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[6] == s));
                         break;
                     case "cbCentr09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[7] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[7] == s));
                         break;
                     case "cbSZ009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[8] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[8] == s));
                         break;
                     case "cbSZ09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[9] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[9] == s));
                         break;
                     case "cbDV009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[10] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[10] == s));
                         break;
                     case "cbDV09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[11] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[11] == s));
                         break;
                     case "cbTopaz":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[12] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[12] == s));
                         break;
                     case "cbSouth009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[13] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[13] == s));
                         break;
                     case "cbSouth09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.Directions[14] == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[14] == s));
                         break;
                     case "cbAll009":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
                         break;
                     case "cbAll09":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
                         break;
                     case "cbStartSchedule":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.StartSchedule == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.StartSchedule == s));
                         break;
                     case "cbEndSchedule":
-                        wkrTemp.AddRange(ListWorker.FindAll(x => x.EndSchedule == s));
+                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.EndSchedule == s));
                         break;
                 }
             }
             Worker.ClearFilterMask();
-            ListWorker = wkrTemp;
+            WorkersWhoWorkInSelectedDay = wkrTemp;
             mainViewModel.WorkerSource.AddNewRange(wkrTemp);
             foreach (Worker w in mainViewModel.WorkerSource)
                 w.ToDirections(true);
             Worker.SortFilterMask();
-            CreateFilters();
             LSelectedWorkers.Content = mainViewModel.WorkerSource.Count;
         }
 
@@ -411,42 +383,36 @@ namespace Reskilling_Panel
                 return;
             }
 
-
-
-
-
-
-
             List<Worker> AllWorkers = new List<Worker>();
+            //Отмечаем тех кто онлайн и отмечаем подключенные направления
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            {
+                if (row[1].ToString() == "EnterpriseName" || row[1].ToString() == "") continue;
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
+                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
+                else
+                {
+                    AllWorkers.Add(new Worker(row[1].ToString(), true));
+                    idx = AllWorkers.Count - 1;
+                    AllWorkers[idx].ToInDirections(row[0].ToString());
+                }
+            }
             //Формируем список: Логин - Направления
             foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[3].ToString());
+                if (idx != -1)
+                {
+                    if (AllWorkers[idx].IsOnline) continue;
+                    AllWorkers[idx].ToInDirections(row[3].ToString());
+                }
                 else
                 {
                     AllWorkers.Add(new Worker(row[2].ToString()));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[3].ToString());
                 }
-            }
-            //Отмечаем тех кто онлайн и актуализируем подключенные направления
-            //foreach (Worker w in AllWorkers)
-            //    w.IsOnline = false;
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1)
-                {
-                    AllWorkers[idx].IsOnline = true;
-                    AllWorkers[idx].ClearInDirections();
-                }
-            }
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows)
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
             }
             //Заполняем данные по обучению
             foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
@@ -522,7 +488,7 @@ namespace Reskilling_Panel
                         int offset = schema.IndexOf('-');
                         AllWorkers[idxWorker].StartSchedule = schema.Substring(0, offset);
                         AllWorkers[idxWorker].EndSchedule = schema.Substring(offset + 1).TrimEnd(',');
-                        AllWorkers[idxWorker].IsWorksToday = true;
+                        AllWorkers[idxWorker].IsWorkInSelectedDay = true;
                     }
                 }
                 catch (IndexOutOfRangeException)
@@ -531,15 +497,29 @@ namespace Reskilling_Panel
                 }
             }
 
-            ListWorker = AllWorkers.FindAll(x => x.IsWorksToday == true);
-            LSelectedWorkers.Content = ListWorker.Count;
+            WorkersWhoWorkInSelectedDay.Clear();
+            for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
+                mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
+            foreach (Worker w in AllWorkers)
+            {
+                if (w.IsWorkInSelectedDay)
+                {
+                    WorkersWhoWorkInSelectedDay.Add(w);
+                    for (int i = 0; i < w.Directions.Count; i++)
+                    {
+                        if (w.Directions[i] == "1")
+                        {
+                            mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
+                        }
+                    }
+                }
+            }
+            _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
             Worker.ClearFilterMask();
-            foreach (Worker w in ListWorker)
+            foreach (Worker w in WorkersWhoWorkInSelectedDay)
                 w.ToDirections(true);
             Worker.SortFilterMask();
             listApplyFilter.Clear();
-            mainViewModel.WorkerSource.AddNewRange(ListWorker);
-            CreateFilters();
             menuItemUpdateData.IsEnabled = true;
         }
 
@@ -556,9 +536,6 @@ namespace Reskilling_Panel
                 return;
             }
 
-
-
-
             List<Worker> AllWorkers = new List<Worker>();
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
             foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
@@ -568,11 +545,9 @@ namespace Reskilling_Panel
                 if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
                 else
                 {
-                    AllWorkers.Add(new Worker(row[1].ToString()));
+                    AllWorkers.Add(new Worker(row[1].ToString(), true, true));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[0].ToString());
-                    AllWorkers[idx].IsOnline = true;
-                    AllWorkers[idx].IsWorksToday = true;
                 }
             }
             //Формируем список: Логин - Направления
@@ -632,7 +607,7 @@ namespace Reskilling_Panel
                 {
                     _fullName = _fullName.TrimEnd('.');
                     int idx = AllWorkers.FindIndex(x => x.FullName == _fullName.TrimEnd('.'));
-                    if(idx != -1)
+                    if (idx != -1)
                     {
                         string schema = row[offsetday].ToString();
                         if (schema.IndexOf(':') != -1)
@@ -666,24 +641,37 @@ namespace Reskilling_Panel
                         int offset = schema.IndexOf('-');
                         AllWorkers[idxWorker].StartSchedule = schema.Substring(0, offset);
                         AllWorkers[idxWorker].EndSchedule = schema.Substring(offset + 1).TrimEnd(',');
-                        AllWorkers[idxWorker].IsWorksToday = true;
-                    }                    
+                        AllWorkers[idxWorker].IsWorkInSelectedDay = true;
+                    }
                 }
                 catch (IndexOutOfRangeException)
                 {
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
                 }
             }
-            
-            _workers.AddNewRange(AllWorkers);
-            cvsWrk.Filter += FilterWhoWorksToday;
-            Worker.ClearFilterMask();
-            foreach (Worker w in _workers)
-                w.ToDirections(true);
+
+            WorkersWhoWorkInSelectedDay.Clear();
+            for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
+                mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
+            foreach(Worker w in AllWorkers)
+            {
+                if (w.IsWorkInSelectedDay)
+                {
+                    WorkersWhoWorkInSelectedDay.Add(w);
+                    for (int i = 0; i < w.Directions.Count; i++)
+                    {
+                        if (w.Directions[i] == "1")
+                        {
+                            mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
+                        }
+                    }
+                }
+            }
+            _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
+            //cvsWrk.Filter += FilterWhoWorksToday;
+            //Worker.ClearFilterMask();
             Worker.SortFilterMask();
             listApplyFilter.Clear();
-            mainViewModel.WorkerSource.AddNewRange(_workers);
-            CreateFilters();
             menuItemUpdateData.IsEnabled = true;
         }
 
@@ -772,18 +760,11 @@ namespace Reskilling_Panel
                 RBDay.IsChecked = false;
         }
 
-        private void FilterWhoWorksToday(object sender, FilterEventArgs e)
+        private void FilterStatusAndDirection(object sender, FilterEventArgs e)
         {
             Worker wkr = e.Item as Worker;
-            if (wkr.IsWorksToday)
+            if (wkr.IsWorkInSelectedDay)
             {
-                for (int i = 0; i < wkr.Directions.Count; i++)
-                {
-                    if (wkr.Directions[i] == "1")
-                    {
-                        mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
-                    }
-                }
                 e.Accepted = true;
             }
             else e.Accepted = false;
