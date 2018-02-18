@@ -11,6 +11,7 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
+        <local:MultiBindingDataCellConverter x:Key="MultiBindingDataCellConverter"/>
         <local:Workers x:Key="workers"/>
         <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"/>
     </Window.Resources>
@@ -360,7 +361,13 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <!--DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" /-->
-                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[6], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[6]" />
+                            <Binding Path="Training[6]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbCentr009" SelectionChanged="CB_SelectionChanged">
@@ -392,7 +399,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[7], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[7]" />
+                            <Binding Path="Training[7]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbCentr09" SelectionChanged="CB_SelectionChanged">
@@ -424,7 +437,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="75" Binding="{Binding Path=Directions[8], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="75">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[8]" />
+                            <Binding Path="Training[8]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSZ009" SelectionChanged="CB_SelectionChanged">
@@ -455,7 +474,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[9], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[9]" />
+                            <Binding Path="Training[9]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSZ09" SelectionChanged="CB_SelectionChanged">
@@ -486,7 +511,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[0], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[0]" />
+                            <Binding Path="Training[0]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSiberia009" SelectionChanged="CB_SelectionChanged">
@@ -517,7 +548,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[1], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[1]" />
+                            <Binding Path="Training[1]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSiberia09" SelectionChanged="CB_SelectionChanged">
@@ -548,7 +585,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="80" Binding="{Binding Path=Directions[2], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="80">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[2]" />
+                            <Binding Path="Training[2]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbUral009" SelectionChanged="CB_SelectionChanged">
@@ -579,7 +622,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[3], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[3]" />
+                            <Binding Path="Training[3]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbUral09" SelectionChanged="CB_SelectionChanged">
@@ -610,7 +659,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[4], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[4]" />
+                            <Binding Path="Training[4]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbVolga009" SelectionChanged="CB_SelectionChanged">
@@ -642,7 +697,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[5], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[5]" />
+                            <Binding Path="Training[5]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbVolga09" SelectionChanged="CB_SelectionChanged">
@@ -674,7 +735,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="80" Binding="{Binding Path=Directions[13], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="80">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[13]" />
+                            <Binding Path="Training[13]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSouth009" SelectionChanged="CB_SelectionChanged">
@@ -705,7 +772,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[14], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[14]" />
+                            <Binding Path="Training[14]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSouth09" SelectionChanged="CB_SelectionChanged">
@@ -736,7 +809,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True" Binding="{Binding Path=Directions[10], Mode=OneWay}">
+                <DataGridTextColumn Width="80" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[10]" />
+                            <Binding Path="Training[10]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbDV009" SelectionChanged="CB_SelectionChanged">
@@ -768,7 +847,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True" Binding="{Binding Path=Directions[11], Mode=OneWay}">
+                <DataGridTextColumn Width="70" IsReadOnly="True">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[11]" />
+                            <Binding Path="Training[11]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbDV09" SelectionChanged="CB_SelectionChanged">
@@ -800,7 +885,13 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=Directions[12], Mode=OneWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGridTextColumn IsReadOnly="True" Width="70">
+                    <DataGridTextColumn.Binding>
+                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
+                            <Binding Path="Directions[12]" />
+                            <Binding Path="Training[12]" />
+                        </MultiBinding>
+                    </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbTopaz" SelectionChanged="CB_SelectionChanged">
@@ -834,7 +925,7 @@
                 <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding CountAllDirections[1]}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbAll09" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbAll09" ItemsSource="{Binding Path=(local:Worker.FilterMask_All09)}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -863,7 +954,7 @@
                 <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding CountAllDirections[0]}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbAll009" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbAll009" ItemsSource="{Binding Path=(local:Worker.FilterMask_All009)}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

@@ -567,18 +567,6 @@ namespace Reskilling_Panel
                     AllWorkers[idx].ToInDirections(row[3].ToString());
                 }
             }
-            //Заполняем данные по обучению
-            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
-            {
-                string s = row[2].ToString();
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1)
-                {
-                    for (int i = 3; i < 18; i++)
-                        AllWorkers[idx].Training[i - 3] = row[i].ToString();
-                    AllWorkers[idx].ToDirections();
-                }
-            }
             //Заолняем ФИО известных сотрудников
             DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
             int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
@@ -649,7 +637,18 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
                 }
             }
-
+            //Заполняем данные по обучению
+            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
+            {
+                string s = row[2].ToString();
+                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
+                if (idx != -1)
+                {
+                    for (int i = 3; i < 18; i++)
+                        AllWorkers[idx].Training[i - 3] = row[i].ToString();
+                }
+            }
+ 
             WorkersWhoWorkInSelectedDay.Clear();
             for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
                 mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;

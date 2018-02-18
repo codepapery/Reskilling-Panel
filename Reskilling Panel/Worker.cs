@@ -106,6 +106,24 @@ namespace Reskilling_Panel
                     if (FilterMask_Online.IndexOf(new Item() { Text = "Offline", IsSelected = true }) == -1)
                         FilterMask_Online.Add(new Item() { Text = "Offline", IsSelected = true });
                 }
+                if (CountAllDirections != null && value == true)
+                {
+                    Item ForFilter;
+                    for (int i = 0; i < CountDirectionByMRF; i++)
+                        switch (i)
+                        {
+                            case 0:
+                                ForFilter = new Item() { Text = CountAllDirections[0].ToString(), IsSelected = true };
+                                if (FilterMask_All009.IndexOf(ForFilter) == -1)
+                                    FilterMask_All009.Add(ForFilter);
+                                break;
+                            case 1:
+                                ForFilter = new Item() { Text = CountAllDirections[1].ToString(), IsSelected = true };
+                                if (FilterMask_All09.IndexOf(ForFilter) == -1)
+                                    FilterMask_All09.Add(ForFilter);
+                                break;
+                        }
+                }
             }
         }
         public string FullName { get; set; }
@@ -165,14 +183,35 @@ namespace Reskilling_Panel
         public static ObservableCollection<Item> FilterMask_TOPAZ = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_South = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_09_MRF_South = new ObservableCollection<Item>();
-        public static ObservableCollection<Item> FilterMask_All009 = new ObservableCollection<Item>();
-        public static ObservableCollection<Item> FilterMask_All09 = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_All009 { get; set; }
+        public static ObservableCollection<Item> FilterMask_All09 { get; set; }
         public static ObservableCollection<Item> FilterMask_StartSchedule = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_EndSchedule = new ObservableCollection<Item>();
 
         static Worker()
         {
             FilterMask_Online = new ObservableCollection<Item>();
+            FilterMask_All009 = new ObservableCollection<Item>();
+            FilterMask_All09 = new ObservableCollection<Item>();
+        }
+
+        public Worker(string AgentName, bool IsOn = false, bool IsWork = false)
+        {
+            this.AgentName = AgentName;
+            FullName = Schedule = StartSchedule = EndSchedule = "NULL";
+            IsOnline = IsOn;
+            IsWorkInSelectedDay = IsWork;
+            Directions = new ObservableRangeCollection<string>();
+            Training = new ObservableCollection<string>();
+            for (int i = 0; i < CountDirectionByMRF; i++)
+            {
+                Directions.Add("0");
+                Training.Add("не заполнено");
+            }
+            CountAllDirections = new ObservableCollection<int>()
+            {
+                0, 0
+            };
         }
 
         protected void OnPropertyChanged(string propertyName)
@@ -194,25 +233,6 @@ namespace Reskilling_Panel
                     propertyChanged(this, new PropertyChangedEventArgs(propertyName));
                 }
             }
-        }
-
-        public Worker(string AgentName, bool IsOn = false, bool IsWork = false)
-        {
-            this.AgentName = AgentName;
-            FullName = Schedule = StartSchedule = EndSchedule = "NULL";
-            IsOnline = IsOn;
-            IsWorkInSelectedDay = IsWork;
-            Directions = new ObservableRangeCollection<string>();
-            Training = new ObservableCollection<string>();
-            for (int i = 0; i < CountDirectionByMRF; i++)
-            {
-                Directions.Add("0");
-                Training.Add("не заполнено");
-            }
-            CountAllDirections = new ObservableCollection<int>()
-            {
-                0, 0
-            };
         }
 
         private void SetStartAndEndSchedule()
@@ -246,6 +266,18 @@ namespace Reskilling_Panel
             if (i != -1) Directions[i] = "1";
             if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
             if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
+            if (i == 13 && IsWorkInSelectedDay)
+            {
+                Item ForFilter = new Item() { Text = CountAllDirections[0].ToString(), IsSelected = true };
+                if (FilterMask_All009.IndexOf(ForFilter) == -1)
+                    FilterMask_All009.Add(ForFilter);
+            }
+            if (i == 14 && IsWorkInSelectedDay)
+            {
+                Item ForFilter = new Item() { Text = CountAllDirections[1].ToString(), IsSelected = true };
+                if (FilterMask_All09.IndexOf(ForFilter) == -1)
+                    FilterMask_All09.Add(ForFilter);
+            }
         }
 
         public void ToDirections(bool flag_addfilter = false)

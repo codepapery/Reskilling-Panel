@@ -44,6 +44,22 @@ namespace Reskilling_Panel
         }
     }
 
+    class MultiBindingDataCellConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            string direction = values[0].ToString();
+            string training = values[1].ToString();
+            if (direction == "1") return direction;
+            else return training;
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
     public class ForegroundConverter : IValueConverter
     {
         public object Convert(object value, Type targetType,
