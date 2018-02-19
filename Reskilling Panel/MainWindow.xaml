@@ -25,6 +25,16 @@
                 <scm:SortDescription PropertyName="Text"/>
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_StartSchedule)}" x:Key="cvsFilterMaskSS">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_EndSchedule)}" x:Key="cvsFilterMaskES">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -995,7 +1005,7 @@
                 <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=StartSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbStartSchedule" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbStartSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskSS}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -1009,7 +1019,7 @@
                 <DataGridTextColumn IsReadOnly="True" Width="70" Binding="{Binding Path=EndSchedule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbEndSchedule" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbEndSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskES}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

@@ -30,8 +30,6 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
-            Worker.cvs_FMAll009 = (CollectionViewSource)this.Resources["cvsFilterMaskAll009"];
-            Worker.cvs_FMAll09 = (CollectionViewSource)this.Resources["cvsFilterMaskAll09"];
             menuItemUpdateData.IsEnabled = false;
             WorkersWhoWorkInSelectedDay = new List<Worker>();
             listApplyFilter = new List<ComboBox>();
@@ -562,7 +560,10 @@ namespace Reskilling_Panel
                 }
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            DataView dataView = excelDataImport.dicDataTable[2][0].DefaultView;
+            dataView.Sort = "F1 asc";
+            DataTable sortedDT = dataView.ToTable();
+            foreach (DataRow row in sortedDT.Rows) // 2 - AgentSkillFileName
             {
                 string _login = row[1].ToString();
                 if ( _login == "EnterpriseName" || _login == "") continue;
@@ -636,8 +637,11 @@ namespace Reskilling_Panel
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
                 }
             }
-            //Добавляем подключенные направления для тех кто работает сегодня
-            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
+            dataView = excelDataImport.dicDataTable[3][0].DefaultView;
+            dataView.Sort = "F4 asc";
+            sortedDT = dataView.ToTable();
+            foreach (DataRow row in sortedDT.Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
