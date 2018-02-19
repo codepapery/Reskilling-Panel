@@ -35,6 +35,11 @@
                 <scm:SortDescription PropertyName="Text"/>
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_009_MRF_Siberia)}" x:Key="cvsFilterMask009Sib">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -541,7 +546,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbSiberia009" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbSiberia009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

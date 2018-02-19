@@ -148,7 +148,7 @@ namespace Reskilling_Panel
         public event PropertyChangedEventHandler PropertyChanged;
 
         public static ObservableCollection<Item> FilterMask_Online { get; set; }
-        public static ObservableCollection<Item> FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
+        public static ObservableCollection<Item> FilterMask_009_MRF_Siberia { get; set; }
         public static ObservableCollection<Item> FilterMask_09_MRF_Siberia = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_009_MRF_Ural = new ObservableCollection<Item>();
         public static ObservableCollection<Item> FilterMask_09_MRF_Ural = new ObservableCollection<Item>();
@@ -175,6 +175,7 @@ namespace Reskilling_Panel
             FilterMask_All09 = new ObservableCollection<Item>();
             FilterMask_StartSchedule = new ObservableCollection<Item>();
             FilterMask_EndSchedule = new ObservableCollection<Item>();
+            FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
         }
 
         public Worker(string AgentName, string FullName = "NULL", bool IsOn = false)
@@ -248,7 +249,28 @@ namespace Reskilling_Panel
             int i = direct.IndexOf(directname);
             if (directname == "CCM.FL_SUP_TOP8_MCNTT" || directname == string.Empty || i == -1)
             {
-                Item ForFilter = new Item() { Text = CountAllDirections[0].ToString(), IsSelected = true };
+                Item ForFilter;
+                for(int k = 0; k < CountDirectionByMRF; k++)
+                {
+                    switch (k)
+                    {
+                        case 0:
+                            if(Directions[0] == "1")
+                            {
+                                ForFilter = new Item() { Text = Directions[0], IsSelected = true };
+                                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_Siberia.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new Item() { Text = Training[0], IsSelected = true };
+                                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_Siberia.Add(ForFilter);
+                            }
+                            break;
+                    }
+                }
+                ForFilter = new Item() { Text = CountAllDirections[0].ToString(), IsSelected = true };
                 if (FilterMask_All009.IndexOf(ForFilter) == -1)
                     FilterMask_All009.Add(ForFilter);
                 ForFilter = new Item() { Text = CountAllDirections[1].ToString(), IsSelected = true };
@@ -264,23 +286,9 @@ namespace Reskilling_Panel
         {
             if (flag_addfilter)
             {
-                if (IsOnline)
-                {
-                    if (FilterMask_Online.IndexOf(new Item() { Text = "Online", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new Item() { Text = "Online", IsSelected = true });
-                }
-                else
-                {
-                    if (FilterMask_Online.IndexOf(new Item() { Text = "Offline", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new Item() { Text = "Offline", IsSelected = true });
-                }
-                Item ForFilter = new Item() { Text = Directions[0], IsSelected = true };
-                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_Siberia.Add(ForFilter);
-                ForFilter = new Item() { Text = Directions[1], IsSelected = true };
-                if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_Siberia.Add(ForFilter);
 
+
+                Item ForFilter;
                 ForFilter = new Item() { Text = Directions[2], IsSelected = true };
                 if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
                     FilterMask_009_MRF_Ural.Add(ForFilter);
@@ -351,27 +359,6 @@ namespace Reskilling_Panel
             FilterMask_All09.Clear();
             FilterMask_StartSchedule.Clear();
             FilterMask_EndSchedule.Clear();
-        }
-        
-        public static void SortFilterMask()
-        {
-            FilterMask_StartSchedule = new ObservableCollection<Item>(FilterMask_StartSchedule.OrderBy(x=> x.Text));
-            FilterMask_EndSchedule = new ObservableCollection<Item>(FilterMask_EndSchedule.OrderBy(x => x.Text));
-            FilterMask_009_MRF_Siberia = new ObservableCollection<Item>(FilterMask_009_MRF_Siberia.OrderBy(x => x.Text));
-            FilterMask_09_MRF_Siberia = new ObservableCollection<Item>(FilterMask_09_MRF_Siberia.OrderBy(x => x.Text));
-            FilterMask_009_MRF_Ural = new ObservableCollection<Item>(FilterMask_009_MRF_Ural.OrderBy(x => x.Text));
-            FilterMask_09_MRF_Ural = new ObservableCollection<Item>(FilterMask_09_MRF_Ural.OrderBy(x => x.Text));
-            FilterMask_009_MRF_Volga = new ObservableCollection<Item>(FilterMask_009_MRF_Volga.OrderBy(x => x.Text));
-            FilterMask_09_MRF_Volga = new ObservableCollection<Item>(FilterMask_09_MRF_Volga.OrderBy(x => x.Text));
-            FilterMask_009_MRF_Centr = new ObservableCollection<Item>(FilterMask_009_MRF_Centr.OrderBy(x => x.Text));
-            FilterMask_09_MRF_Centr = new ObservableCollection<Item>(FilterMask_09_MRF_Centr.OrderBy(x => x.Text));
-            FilterMask_009_MRF_SZ = new ObservableCollection<Item>(FilterMask_009_MRF_SZ.OrderBy(x => x.Text));
-            FilterMask_09_MRF_SZ = new ObservableCollection<Item>(FilterMask_09_MRF_SZ.OrderBy(x => x.Text));
-            FilterMask_009_MRF_DV = new ObservableCollection<Item>(FilterMask_009_MRF_DV.OrderBy(x => x.Text));
-            FilterMask_09_MRF_DV = new ObservableCollection<Item>(FilterMask_09_MRF_DV.OrderBy(x => x.Text));
-            FilterMask_TOPAZ = new ObservableCollection<Item>(FilterMask_TOPAZ.OrderBy(x => x.Text));
-            FilterMask_009_MRF_South = new ObservableCollection<Item>(FilterMask_009_MRF_South.OrderBy(x => x.Text));
-            FilterMask_09_MRF_South = new ObservableCollection<Item>(FilterMask_09_MRF_South.OrderBy(x => x.Text));
         }
 
         public void ChangeContentInDirections(int index)

@@ -116,7 +116,6 @@ namespace Reskilling_Panel
                 Worker.ClearFilterMask();
                 foreach (Worker w in WorkersWhoWorkInSelectedDay)
                     w.ToDirections(true);
-                Worker.SortFilterMask();
                 mainViewModel.WorkerSource.AddNewRange(WorkersWhoWorkInSelectedDay);
             }
         }
@@ -364,7 +363,6 @@ namespace Reskilling_Panel
             mainViewModel.WorkerSource.AddNewRange(wkrTemp);
             foreach (Worker w in mainViewModel.WorkerSource)
                 w.ToDirections(true);
-            Worker.SortFilterMask();
             LSelectedWorkers.Content = mainViewModel.WorkerSource.Count;
         }
 
@@ -518,7 +516,6 @@ namespace Reskilling_Panel
             Worker.ClearFilterMask();
             foreach (Worker w in WorkersWhoWorkInSelectedDay)
                 w.ToDirections(true);
-            Worker.SortFilterMask();
             listApplyFilter.Clear();
             menuItemUpdateData.IsEnabled = true;
         }
@@ -628,8 +625,15 @@ namespace Reskilling_Panel
                     if (schema.IndexOf(':') != -1)
                     {
                         int offset = schema.IndexOf('-');
-                        AllWorkers[idxWorker].StartSchedule = schema.Substring(0, offset);
-                        AllWorkers[idxWorker].EndSchedule = schema.Substring(offset + 1).TrimEnd(',');
+                        TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
+                        AllWorkers[idxWorker].StartSchedule = timeSpan.ToString(@"hh\:mm");
+                        string end = schema.Substring(offset + 1).TrimEnd(',');
+                        if (end == "24:00") AllWorkers[idxWorker].EndSchedule = end;
+                        else
+                        {
+                            timeSpan = TimeSpan.Parse(end);
+                            AllWorkers[idxWorker].EndSchedule = timeSpan.ToString(@"hh\:mm");
+                        }
                     }
                 }
                 catch (IndexOutOfRangeException)
