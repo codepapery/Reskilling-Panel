@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Reskilling_Panel"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         mc:Ignorable="d"
         Title="Панель для рескиллинга" WindowState="Maximized" MinHeight="540" Height="719.826" MinWidth="830" Width="831.579">
 
@@ -12,8 +13,19 @@
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
         <local:MultiBindingDataCellConverter x:Key="MultiBindingDataCellConverter"/>
+        <local:CountDirectionsByTypeConverter x:Key="CountDirectionsByType"/>
         <local:Workers x:Key="workers"/>
         <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"/>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_All009)}" x:Key="cvsFilterMaskAll009">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_All09)}" x:Key="cvsFilterMaskAll09">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -922,10 +934,10 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding CountAllDirections[1]}">
+                <DataGridTextColumn IsReadOnly="True" Width="55" Binding="{Binding Directions, Converter={StaticResource CountDirectionsByType}, ConverterParameter=1}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbAll09" ItemsSource="{Binding Path=(local:Worker.FilterMask_All09)}" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbAll09" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll09}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -951,10 +963,10 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding CountAllDirections[0]}">
+                <DataGridTextColumn IsReadOnly="True" Width="65" Binding="{Binding Directions, Converter={StaticResource CountDirectionsByType}, ConverterParameter=0}">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbAll009" ItemsSource="{Binding Path=(local:Worker.FilterMask_All009)}" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbAll009" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll009}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

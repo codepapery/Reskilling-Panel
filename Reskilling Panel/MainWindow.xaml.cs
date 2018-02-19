@@ -29,6 +29,8 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
+            Worker.cvs_FMAll009 = (CollectionViewSource)this.Resources["cvsFilterMaskAll009"];
+            Worker.cvs_FMAll09 = (CollectionViewSource)this.Resources["cvsFilterMaskAll09"];
             menuItemUpdateData.IsEnabled = false;
             WorkersWhoWorkInSelectedDay = new List<Worker>();
             listApplyFilter = new List<ComboBox>();
@@ -74,6 +76,9 @@ namespace Reskilling_Panel
                 lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
+                WorkersWhoWorkInSelectedDay.Clear();
+                for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
+                    mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
                 WorkerForToday();
             }
 
@@ -342,10 +347,10 @@ namespace Reskilling_Panel
                         wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[14] == s));
                         break;
                     case "cbAll009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
+                        //wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
                         break;
                     case "cbAll09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
+                        //wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
                         break;
                     case "cbStartSchedule":
                         wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.StartSchedule == s));
@@ -649,9 +654,6 @@ namespace Reskilling_Panel
                 }
             }
  
-            WorkersWhoWorkInSelectedDay.Clear();
-            for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
-                mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
             foreach(Worker w in AllWorkers)
             {
                 if (w.IsWorkInSelectedDay)
@@ -667,9 +669,6 @@ namespace Reskilling_Panel
                 }
             }
             _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
-            //cvsWrk.Filter += FilterWhoWorksToday;
-            //Worker.ClearFilterMask();
-            Worker.SortFilterMask();
             listApplyFilter.Clear();
             menuItemUpdateData.IsEnabled = true;
         }
@@ -764,6 +763,13 @@ namespace Reskilling_Panel
             Worker wkr = e.Item as Worker;
             if (wkr.IsWorkInSelectedDay)
             {
+                for (int i = 0; i < wkr.Directions.Count; i++)
+                {
+                    if (wkr.Directions[i] == "1")
+                    {
+                        mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
+                    }
+                }
                 e.Accepted = true;
             }
             else e.Accepted = false;
