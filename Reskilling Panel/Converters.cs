@@ -80,49 +80,4 @@ namespace Reskilling_Panel
             throw new NotImplementedException();
         }
     }
-
-    public class CountDirectionsByTypeConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType,
-            object parameter, CultureInfo culture)
-        {
-            int count = 0;
-            IList<string> list = (IList<string>)value;
-            string type = parameter.ToString();
-            if (list != null)
-            {
-                switch (type)
-                {
-                    case "0":
-                        for (int i = 0; i < 11; i = i + 2)
-                            if (list[i] == "1") count++;
-                        if (list[13] == "1") count++;
-                        break;
-                    case "1":
-                        for (int i = 1; i < 12; i = i + 2)
-                            if (list[i] == "1") count++;
-                        if (list[14] == "1") count++;
-                        break;
-                }
-            }
-            Item ForFilter = new Item() { Text = count.ToString(), IsSelected = true };
-            if (type == "0")
-            {
-                if (Worker.FilterMask_All009.IndexOf(ForFilter) == -1)
-                    Worker.FilterMask_All009.Add(ForFilter);
-            }
-            else
-            {
-                if (Worker.FilterMask_All09.IndexOf(ForFilter) == -1)
-                    Worker.FilterMask_All09.Add(ForFilter);
-            }
-            return count;
-        }
-
-        public object ConvertBack(object value, Type targetType,
-            object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
 }

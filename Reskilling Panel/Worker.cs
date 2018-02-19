@@ -86,28 +86,10 @@ namespace Reskilling_Panel
         private string _Schedule;
         private string _StartSchedule;
         private string _EndSchedule;
-        private bool _isWorkInSelectedDay;
         public ObservableRangeCollection<string> Directions { get; set; }
+        public ObservableRangeCollection<int> CountAllDirections { get; set; }
         public ObservableCollection<string> Training { get; protected set; }
         private bool _IsOnline;
-        public bool IsWorkInSelectedDay
-        {
-            get { return _isWorkInSelectedDay; }
-            set
-            {
-                _isWorkInSelectedDay = value;
-                if (IsOnline)
-                {
-                    if (FilterMask_Online.IndexOf(new Item() { Text = "Online", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new Item() { Text = "Online", IsSelected = true });
-                }
-                else
-                {
-                    if (FilterMask_Online.IndexOf(new Item() { Text = "Offline", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new Item() { Text = "Offline", IsSelected = true });
-                }
-            }
-        }
         public string FullName { get; set; }
         public string AgentName { get; set; }
         public string Schedule
@@ -143,6 +125,16 @@ namespace Reskilling_Panel
             set
             {
                 _IsOnline = value;
+                if (value)
+                {
+                    if (FilterMask_Online.IndexOf(new Item() { Text = "Online", IsSelected = true }) == -1)
+                        FilterMask_Online.Add(new Item() { Text = "Online", IsSelected = true });
+                }
+                else
+                {
+                    if (FilterMask_Online.IndexOf(new Item() { Text = "Offline", IsSelected = true }) == -1)
+                        FilterMask_Online.Add(new Item() { Text = "Offline", IsSelected = true });
+                }
                 OnPropertyChanged("isOnline");
             }
         }
@@ -179,12 +171,12 @@ namespace Reskilling_Panel
             FilterMask_All09 = new ObservableCollection<Item>();
         }
 
-        public Worker(string AgentName, bool IsOn = false, bool IsWork = false)
+        public Worker(string AgentName, string FullName = "NULL", bool IsOn = false)
         {
             this.AgentName = AgentName;
-            FullName = Schedule = StartSchedule = EndSchedule = "NULL";
+            this.FullName = FullName;
+            Schedule = StartSchedule = EndSchedule = "NULL";
             IsOnline = IsOn;
-            IsWorkInSelectedDay = IsWork;
             Directions = new ObservableRangeCollection<string>();
             Training = new ObservableCollection<string>();
             for (int i = 0; i < CountDirectionByMRF; i++)
@@ -192,6 +184,10 @@ namespace Reskilling_Panel
                 Directions.Add("0");
                 Training.Add("не заполнено");
             }
+            CountAllDirections = new ObservableRangeCollection<int>
+            {
+                0, 0
+            };
         }
 
         protected void OnPropertyChanged(string propertyName)
@@ -199,7 +195,7 @@ namespace Reskilling_Panel
             var propertyChanged = PropertyChanged;
             if (propertyChanged != null)
             {
-                if (propertyName == "isSelected")
+                if (propertyName == "isOnline")
                 {
                     propertyChanged(this, new PropertyChangedEventArgs(propertyName));
                 }
@@ -244,6 +240,8 @@ namespace Reskilling_Panel
             };
             int i = direct.IndexOf(directname);
             if (i != -1) Directions[i] = "1";
+            if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
+            if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
 
         public void ToDirections(bool flag_addfilter = false)
