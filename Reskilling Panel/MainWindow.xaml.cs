@@ -535,7 +535,7 @@ namespace Reskilling_Panel
 
             List<Worker> AllWorkers = new List<Worker>();
             //Формируем список Логин - ФИО и проверяем его на дубликаты
-            Dictionary<string, string> dLoginFullName = new Dictionary<string, string>();
+            Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
             DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
             int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
             foreach (DataRow row in excelDataImport.dicDataTable[1][0].Rows)
@@ -544,16 +544,36 @@ namespace Reskilling_Panel
                 if (!_login.StartsWith("09")) continue;
                 if (dLoginFullName.ContainsKey(_login))
                 {
-                    if (dLoginFullName[_login] == row[idxFullName].ToString().TrimEnd('.')) continue;
+                    if (dLoginFullName[_login][0] == row[idxFullName].ToString().TrimEnd('.')) continue;
                     Clipboard.SetText(_login);
-                    lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login}. Скопирован в буфер обмена.";
+                    lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} в {mainViewModel.settingsAppView.ST_NameContentList}. Скопирован в буфер обмена.";
                     lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                     lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                     return;
                 }
                 else
                 {
-                    dLoginFullName[_login] = row[idxFullName].ToString();
+                    dLoginFullName[_login] = new List<string>();
+                    dLoginFullName[_login].Add(row[idxFullName].ToString());
+                }
+            }
+            //Заполняем данные по обучению
+            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
+            {
+                string s = row[2].ToString();
+                if (dLoginFullName.ContainsKey(s))
+                {
+                    if(dLoginFullName[s].IndexOf("Training") != -1)
+                    {
+                        Clipboard.SetText(s);
+                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {s} в {mainViewModel.settingsAppView.ST_LeaningList}. Скопирован в буфер обмена.";
+                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                        return;
+                    }
+                    dLoginFullName[s].Add("Training");
+                    for (int i = 3; i < 18; i++)
+                        dLoginFullName[s].Add(row[i].ToString());
                 }
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
@@ -569,7 +589,7 @@ namespace Reskilling_Panel
                 else
                 {
                     string _fullName = "NULL";
-                    if (dLoginFullName.ContainsKey(_login)) _fullName = dLoginFullName[_login];
+                    if (dLoginFullName.ContainsKey(_login)) _fullName = dLoginFullName[_login][0];
                     AllWorkers.Add(new Worker(_login, _fullName, true));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[0].ToString());
@@ -585,7 +605,7 @@ namespace Reskilling_Panel
                 int idx = AllWorkers.FindIndex(x => x.FullName == _fullName);
                 if(idx == -1)
                 {
-                    string _login = dLoginFullName.FirstOrDefault(x => x.Value == _fullName).Key;
+                    string _login = dLoginFullName.FirstOrDefault(x => x.Value[0] == _fullName).Key;
                     AllWorkers.Add(new Worker(_login, _fullName));
                 }
                 _fullName = row[4].ToString();
@@ -653,17 +673,6 @@ namespace Reskilling_Panel
                 {
                     if (AllWorkers[idx].IsOnline) continue;
                     AllWorkers[idx].ToInDirections(row[3].ToString());
-                }
-            }
-            //Заполняем данные по обучению
-            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
-            {
-                string s = row[2].ToString();
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1)
-                {
-                    for (int i = 3; i < 18; i++)
-                        AllWorkers[idx].Training[i - 3] = row[i].ToString();
                 }
             }
  
