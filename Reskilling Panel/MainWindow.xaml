@@ -40,6 +40,41 @@
                 <scm:SortDescription PropertyName="Text"/>
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_09_MRF_Siberia)}" x:Key="cvsFilterMask09Sib">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_009_MRF_Ural)}" x:Key="cvsFilterMask009Url">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_09_MRF_Ural)}" x:Key="cvsFilterMask09Url">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_009_MRF_Volga)}" x:Key="cvsFilterMask009Vlg">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_09_MRF_Volga)}" x:Key="cvsFilterMask09Vlg">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_009_MRF_Centr)}" x:Key="cvsFilterMask009Cnr">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_09_MRF_Centr)}" x:Key="cvsFilterMask09Cnr">
+            <CollectionViewSource.SortDescriptions>
+                <scm:SortDescription PropertyName="Text"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -396,7 +431,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbCentr009" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbCentr009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -434,7 +469,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbCentr09" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbCentr09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -583,7 +618,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbSiberia09" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbSiberia09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -620,7 +655,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbUral009" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbUral009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -657,7 +692,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbUral09" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbUral09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -694,7 +729,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbVolga009" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbVolga009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
@@ -732,7 +767,7 @@
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox Name="cbVolga09" SelectionChanged="CB_SelectionChanged">
+                            <ComboBox Name="cbVolga09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>

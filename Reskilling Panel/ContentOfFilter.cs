@@ -6,7 +6,7 @@ namespace Reskilling_Panel
     /// Логика взаимодействия для MainWindow.xaml
     /// </summary>
 
-    public class Item : INotifyPropertyChanged
+    public class ContentOfFilter : INotifyPropertyChanged
     {
         string _Text;
         public string Text
@@ -35,8 +35,8 @@ namespace Reskilling_Panel
         public override bool Equals(object obj)
         {
             if (obj == null) return false;
-            Item item = obj as Item;
-            if (item as Item == null) return false;
+            ContentOfFilter item = obj as ContentOfFilter;
+            if (item as ContentOfFilter == null) return false;
             return item.IsSelected == this.IsSelected && item.Text == this.Text;
         }
 

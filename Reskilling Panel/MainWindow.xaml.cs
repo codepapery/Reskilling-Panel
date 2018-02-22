@@ -287,7 +287,7 @@ namespace Reskilling_Panel
         {
             List<string> selectedItemsCaption = new List<string>();
             List<Worker> wkrTemp = new List<Worker>();
-            foreach (Item item in cbb.Items)
+            foreach (ContentOfFilter item in cbb.Items)
                 if (item.IsSelected)
                     selectedItemsCaption.Add(item.Text);
             foreach (string s in selectedItemsCaption)
