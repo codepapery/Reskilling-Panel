@@ -178,10 +178,9 @@ namespace Reskilling_Panel
             FilterMask_009_MRF_Siberia = new ObservableCollection<Item>();
         }
 
-        public Worker(string AgentName, string FullName = "NULL", bool IsOn = false)
+        public Worker(string AgentName, List<string> WorkerInfo = null, bool IsOn = false)
         {
             this.AgentName = AgentName;
-            this.FullName = FullName;
             Schedule = StartSchedule = EndSchedule = "NULL";
             IsOnline = IsOn;
             Directions = new ObservableRangeCollection<string>();
@@ -190,6 +189,18 @@ namespace Reskilling_Panel
             {
                 Directions.Add("0");
                 Training.Add("не заполнено");
+            }
+            if (WorkerInfo == null)
+            {
+                FullName = "NULL";
+            }
+            else
+            {
+                FullName = WorkerInfo[0];
+                int idxTraining = WorkerInfo.IndexOf("Training");
+                if (idxTraining != -1)
+                    for (int i = idxTraining + 1, k = 0; i <= (CountDirectionByMRF + idxTraining); i++, k++)
+                        Training[k] = WorkerInfo[i];
             }
             CountAllDirections = new ObservableRangeCollection<int>
             {

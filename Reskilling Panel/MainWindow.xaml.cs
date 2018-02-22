@@ -394,7 +394,7 @@ namespace Reskilling_Panel
                 if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
                 else
                 {
-                    AllWorkers.Add(new Worker(row[1].ToString(), "1", true));
+                    //AllWorkers.Add(new Worker(row[1].ToString(), "1", true));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[0].ToString());
                 }
@@ -534,46 +534,41 @@ namespace Reskilling_Panel
             }
 
             List<Worker> AllWorkers = new List<Worker>();
-            //Формируем список Логин - ФИО и проверяем его на дубликаты
+
+            //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
             Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
-            DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
-            int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
-            foreach (DataRow row in excelDataImport.dicDataTable[1][0].Rows)
-            {
-                string _login = row[idxLogins].ToString();
-                if (!_login.StartsWith("09")) continue;
-                if (dLoginFullName.ContainsKey(_login))
-                {
-                    if (dLoginFullName[_login][0] == row[idxFullName].ToString().TrimEnd('.')) continue;
-                    Clipboard.SetText(_login);
-                    lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} в {mainViewModel.settingsAppView.ST_NameContentList}. Скопирован в буфер обмена.";
-                    lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                    lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                    return;
-                }
-                else
-                {
-                    dLoginFullName[_login] = new List<string>();
-                    dLoginFullName[_login].Add(row[idxFullName].ToString());
-                }
-            }
-            //Заполняем данные по обучению
             foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
             {
-                string s = row[2].ToString();
-                if (dLoginFullName.ContainsKey(s))
+                string _login = row[2].ToString();
+                if (!_login.StartsWith("09")) continue;
+                string _fullName = row[1].ToString();
+                if (dLoginFullName.ContainsKey(_login))
                 {
-                    if(dLoginFullName[s].IndexOf("Training") != -1)
+                    if (dLoginFullName[_login].IndexOf(_fullName) != -1)
                     {
-                        Clipboard.SetText(s);
-                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {s} в {mainViewModel.settingsAppView.ST_LeaningList}. Скопирован в буфер обмена.";
+                        Clipboard.SetText(_fullName);
+                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.settingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
                         lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                         lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                         return;
                     }
-                    dLoginFullName[s].Add("Training");
+                    else
+                    {
+                        dLoginFullName[_login].Add(_fullName);
+                        dLoginFullName[_login].Add("Training");
+                        for (int i = 3; i < 18; i++)
+                            dLoginFullName[_login].Add(row[i].ToString());
+                    }
+                }
+                else
+                {
+                    dLoginFullName[_login] = new List<string>
+                    {
+                        _fullName,
+                        "Training"
+                    };
                     for (int i = 3; i < 18; i++)
-                        dLoginFullName[s].Add(row[i].ToString());
+                        dLoginFullName[_login].Add(row[i].ToString());
                 }
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
@@ -588,9 +583,9 @@ namespace Reskilling_Panel
                 if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
                 else
                 {
-                    string _fullName = "NULL";
-                    if (dLoginFullName.ContainsKey(_login)) _fullName = dLoginFullName[_login][0];
-                    AllWorkers.Add(new Worker(_login, _fullName, true));
+                    List<string> _workerInfo = null;
+                    if (dLoginFullName.ContainsKey(_login)) _workerInfo = dLoginFullName[_login];
+                    AllWorkers.Add(new Worker(_login, _workerInfo, true));
                     idx = AllWorkers.Count - 1;
                     AllWorkers[idx].ToInDirections(row[0].ToString());
                 }
@@ -605,8 +600,11 @@ namespace Reskilling_Panel
                 int idx = AllWorkers.FindIndex(x => x.FullName == _fullName);
                 if(idx == -1)
                 {
-                    string _login = dLoginFullName.FirstOrDefault(x => x.Value[0] == _fullName).Key;
-                    AllWorkers.Add(new Worker(_login, _fullName));
+                    string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
+                    List<string> _workerInfo = null;
+                    if (_login == null) _login = "NULL";
+                    else _workerInfo = dLoginFullName[_login];
+                    AllWorkers.Add(new Worker(_login, _workerInfo));
                 }
                 _fullName = row[4].ToString();
                 if (_fullName.EndsWith("."))
@@ -647,7 +645,7 @@ namespace Reskilling_Panel
                         int offset = schema.IndexOf('-');
                         TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
                         AllWorkers[idxWorker].StartSchedule = timeSpan.ToString(@"hh\:mm");
-                        string end = schema.Substring(offset + 1).TrimEnd(',');
+                        string end = schema.Substring(offset + 1).TrimEnd(',', '.');
                         if (end == "24:00") AllWorkers[idxWorker].EndSchedule = end;
                         else
                         {
