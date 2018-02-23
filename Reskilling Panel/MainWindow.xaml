@@ -12,7 +12,6 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
-        <local:MultiBindingDataCellConverter x:Key="MultiBindingDataCellConverter"/>
         <local:Workers x:Key="workers"/>
         <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"/>
         <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_All009)}" x:Key="cvsFilterMaskAll009">
@@ -434,7 +433,7 @@
                             <ComboBox Name="cbOnline" ItemsSource="{Binding Path=(local:Worker.FilterMask_Online)}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>

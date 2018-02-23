@@ -17,14 +17,14 @@ namespace Reskilling_Panel
         private DateTime SelectedDate;
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
-        private List<Worker> WorkersWhoWorkInSelectedDay;
         private MainViewModel mainViewModel;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
         private List<ComboBox> listApplyFilter;
         private Workers _workers;
         private CollectionViewSource cvsWrk;
-        private CheckBox clickedCheckBox = null;
+        List<string> WhiteListFilter = new List<string>();
+        List<string> BlackListFilter = new List<string>();
 
         public MainWindow()
         {
@@ -32,10 +32,15 @@ namespace Reskilling_Panel
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             menuItemUpdateData.IsEnabled = false;
-            WorkersWhoWorkInSelectedDay = new List<Worker>();
             listApplyFilter = new List<ComboBox>();
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
+
+            for(int i = 0; i < 20; i++)
+            {
+                BlackListFilter.Add("");
+                WhiteListFilter.Add("");
+            }
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
@@ -76,7 +81,6 @@ namespace Reskilling_Panel
                 lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                WorkersWhoWorkInSelectedDay.Clear();
                 WorkerForToday();
             }
 
@@ -106,12 +110,8 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
-                if (WorkersWhoWorkInSelectedDay == null) return;
                 listApplyFilter.Clear();
                 Worker.ClearFilterMask();
-                foreach (Worker w in WorkersWhoWorkInSelectedDay)
-                    w.ToDirections(true);
-                mainViewModel.WorkerSource.AddNewRange(WorkersWhoWorkInSelectedDay);
             }
         }
 
@@ -193,13 +193,13 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
-            clickedCheckBox = e.Source as CheckBox;
-            if (clickedCheckBox != null)
-                ApplyNewFilter();
+            ApplyNewFilter();
         }
 
         private void ApplyNewFilter()
         {
+            WhiteListFilter.Clear();
+            BlackListFilter.Clear();
             cvsWrk.View.Refresh();
         }
 
@@ -335,12 +335,7 @@ namespace Reskilling_Panel
                 }
             }
 
-            WorkersWhoWorkInSelectedDay.Clear();
-            _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
-            Worker.ClearFilterMask();
-            foreach (Worker w in WorkersWhoWorkInSelectedDay)
-                w.ToDirections(true);
-            listApplyFilter.Clear();
+         
             menuItemUpdateData.IsEnabled = true;
         }
 
@@ -508,10 +503,11 @@ namespace Reskilling_Panel
 
         private void CvsWrk_Filter(object sender, FilterEventArgs e)
         {
-            if (clickedCheckBox == null) return;
             Worker _wkr = (Worker)e.Item;
-            int count = 0;
-            if(clickedCheckBox.Name == "ckCentr009")
+            int count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
+            if (count == 0) BlackListFilter[0] = "Offline";
+            else WhiteListFilter[0] = "Online";
+            if (count > 0)
                 count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
             if (count == 0)
             {
