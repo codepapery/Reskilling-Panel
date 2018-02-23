@@ -463,7 +463,7 @@
                             <ComboBox Name="cbCentr009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>

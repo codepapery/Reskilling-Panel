@@ -24,6 +24,7 @@ namespace Reskilling_Panel
         private List<ComboBox> listApplyFilter;
         private Workers _workers;
         private CollectionViewSource cvsWrk;
+        private CheckBox clickedCheckBox = null;
 
         public MainWindow()
         {
@@ -192,7 +193,9 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
-            ApplyNewFilter();
+            clickedCheckBox = e.Source as CheckBox;
+            if (clickedCheckBox != null)
+                ApplyNewFilter();
         }
 
         private void ApplyNewFilter()
@@ -505,8 +508,17 @@ namespace Reskilling_Panel
 
         private void CvsWrk_Filter(object sender, FilterEventArgs e)
         {
+            if (clickedCheckBox == null) return;
             Worker _wkr = (Worker)e.Item;
-            int count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+            int count = 0;
+            if(clickedCheckBox.Name == "ckCentr009")
+                count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+            if (count == 0)
+            {
+                e.Accepted = false;
+                return;
+            }
+            e.Accepted = true;
         }
 
         private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
