@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Linq;
-using System.Windows.Data;
 
 namespace Reskilling_Panel
 {
@@ -156,17 +154,18 @@ namespace Reskilling_Panel
         public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Volga { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_Centr { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Centr { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_SZ = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_SZ = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_DV = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_DV = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_TOPAZ = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_South = new ObservableCollection<ContentOfFilter>();
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_South = new ObservableCollection<ContentOfFilter>();
+        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_SZ { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_SZ { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_DV { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_DV { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_TOPAZ { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_South { get; set; }
+        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_South { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_All009 { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_All09 { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_StartSchedule { get; set; }
         public static ObservableCollection<ContentOfFilter> FilterMask_EndSchedule { get; set; }
+        public static ObservableCollection<int> NumberWorkerPerDirection { get; set; }
 
         static Worker()
         {
@@ -183,6 +182,16 @@ namespace Reskilling_Panel
             FilterMask_09_MRF_Volga = new ObservableCollection<ContentOfFilter>();
             FilterMask_009_MRF_Centr = new ObservableCollection<ContentOfFilter>();
             FilterMask_09_MRF_Centr = new ObservableCollection<ContentOfFilter>();
+            FilterMask_009_MRF_SZ = new ObservableCollection<ContentOfFilter>();
+            FilterMask_09_MRF_SZ = new ObservableCollection<ContentOfFilter>();
+            FilterMask_009_MRF_DV = new ObservableCollection<ContentOfFilter>();
+            FilterMask_09_MRF_DV = new ObservableCollection<ContentOfFilter>();
+            FilterMask_TOPAZ = new ObservableCollection<ContentOfFilter>();
+            FilterMask_009_MRF_South = new ObservableCollection<ContentOfFilter>();
+            FilterMask_09_MRF_South = new ObservableCollection<ContentOfFilter>();
+            NumberWorkerPerDirection = new ObservableCollection<int>();
+            for (int i = 0; i < 15; i++)
+                NumberWorkerPerDirection.Add(0);
         }
 
         public Worker(string AgentName, List<string> WorkerInfo = null, bool IsOn = false)
@@ -250,11 +259,6 @@ namespace Reskilling_Panel
             }
         }
 
-        public void AddTraining(string training)
-        {
-            Training.Add(training);
-        }
-
         public void ToInDirections(string directname)
         {
             List<string> direct = new List<string>
@@ -265,11 +269,13 @@ namespace Reskilling_Panel
                 "CCM.TOPAZ", "CCM.009_MRF_South", "CCM.09_MRF_South"
             };
             int i = direct.IndexOf(directname);
-            if (directname == "CCM.FL_SUP_TOP8_MCNTT" || directname == string.Empty || i == -1)
+            if (i != -1) Directions[i] = "1";
+            if (directname == "CCM.FL_SUP_TOP8_MCNTT" || directname == string.Empty || i == -1 || directname == "CCM.TOPAZ")
             {
                 ContentOfFilter ForFilter;
                 for(int k = 0; k < CountDirectionByMRF; k++)
                 {
+                    if(Directions[k] == "1") NumberWorkerPerDirection[k]++;
                     switch (k)
                     {
                         case 0:
@@ -384,6 +390,104 @@ namespace Reskilling_Panel
                                     FilterMask_09_MRF_Centr.Add(ForFilter);
                             }
                             break;
+                        case 8:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_SZ.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_SZ.Add(ForFilter);
+                            }
+                            break;
+                        case 9:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_SZ.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_SZ.Add(ForFilter);
+                            }
+                            break;
+                        case 10:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_DV.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_DV.Add(ForFilter);
+                            }
+                            break;
+                        case 11:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_DV.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_DV.Add(ForFilter);
+                            }
+                            break;
+                        case 12:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_TOPAZ.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
+                                    FilterMask_TOPAZ.Add(ForFilter);
+                            }
+                            break;
+                        case 13:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_South.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
+                                    FilterMask_009_MRF_South.Add(ForFilter);
+                            }
+                            break;
+                        case 14:
+                            if (Directions[k] == "1")
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                                if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_South.Add(ForFilter);
+                            }
+                            else
+                            {
+                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
+                                if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
+                                    FilterMask_09_MRF_South.Add(ForFilter);
+                            }
+                            break;
                     }
                 }
                 ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString(), IsSelected = true };
@@ -393,64 +497,13 @@ namespace Reskilling_Panel
                 if (FilterMask_All09.IndexOf(ForFilter) == -1)
                     FilterMask_All09.Add(ForFilter);
             }
-            if (i != -1) Directions[i] = "1";
             if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
             if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
 
         public void ToDirections(bool flag_addfilter = false)
         {
-            if (flag_addfilter)
-            {
 
-
-                ContentOfFilter ForFilter;
-                ForFilter = new ContentOfFilter() { Text = Directions[2], IsSelected = true };
-                if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_Ural.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[3], IsSelected = true };
-                if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_Ural.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[4], IsSelected = true };
-                if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_Volga.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[5], IsSelected = true };
-                if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_Volga.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[6], IsSelected = true };
-                if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_Centr.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[7], IsSelected = true };
-                if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_Centr.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[8], IsSelected = true };
-                if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_SZ.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[9], IsSelected = true };
-                if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_SZ.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[10], IsSelected = true };
-                if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_DV.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[11], IsSelected = true };
-                if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_DV.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[12], IsSelected = true };
-                if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
-                    FilterMask_TOPAZ.Add(ForFilter);
-
-                ForFilter = new ContentOfFilter() { Text = Directions[13], IsSelected = true };
-                if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
-                    FilterMask_009_MRF_South.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = Directions[14], IsSelected = true };
-                if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
-                    FilterMask_09_MRF_South.Add(ForFilter);
-            }
         }
 
         public static void ClearFilterMask()
@@ -477,11 +530,22 @@ namespace Reskilling_Panel
             FilterMask_EndSchedule.Clear();
         }
 
-        public void ChangeContentInDirections(int index)
+        public void ChangeContentInDirections(int i)
         {
-            //if (InDirections[index] == true) InDirections[index] = false;
-            //else InDirections[index] = true;
-            ToDirections();
+            if (Directions[i] == "1")
+            {
+                Directions[i] = "0";
+                NumberWorkerPerDirection[i]--;
+                if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]--;
+                if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]--;
+            }
+            else
+            {
+                if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
+                if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
+                Directions[i] = "1";
+                NumberWorkerPerDirection[i]++;
+            }
         }
     }
 }

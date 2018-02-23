@@ -76,8 +76,6 @@ namespace Reskilling_Panel
                 SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
                 WorkersWhoWorkInSelectedDay.Clear();
-                for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
-                    mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
                 WorkerForToday();
             }
 
@@ -132,7 +130,6 @@ namespace Reskilling_Panel
             {
                 return;
             }
-
             Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
             if (SelectedWorker.AgentName != "NULL")
             {
@@ -499,19 +496,6 @@ namespace Reskilling_Panel
             }
 
             WorkersWhoWorkInSelectedDay.Clear();
-            for (int i = 0; i < mainViewModel.settingsAppView.CurrentNumberOfWorker.Count; i++)
-                mainViewModel.settingsAppView.CurrentNumberOfWorker[i] = 0;
-            foreach (Worker w in AllWorkers)
-            {
-                WorkersWhoWorkInSelectedDay.Add(w);
-                for (int i = 0; i < w.Directions.Count; i++)
-                {
-                    if (w.Directions[i] == "1")
-                    {
-                        mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
-                    }
-                }
-            }
             _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
             Worker.ClearFilterMask();
             foreach (Worker w in WorkersWhoWorkInSelectedDay)
@@ -601,7 +585,10 @@ namespace Reskilling_Panel
                 if(idx == -1)
                 {
                     string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
-                    List<string> _workerInfo = null;
+                    List<string> _workerInfo = new List<string>
+                    {
+                        _fullName
+                    };
                     if (_login == null) _login = "NULL";
                     else _workerInfo = dLoginFullName[_login];
                     AllWorkers.Add(new Worker(_login, _workerInfo));
@@ -674,19 +661,7 @@ namespace Reskilling_Panel
                 }
             }
  
-            foreach(Worker w in AllWorkers)
-            {
-                WorkersWhoWorkInSelectedDay.Add(w);
-                for (int i = 0; i < w.Directions.Count; i++)
-                {
-                    if (w.Directions[i] == "1")
-                    {
-                        mainViewModel.settingsAppView.CurrentNumberOfWorker[i]++;
-                    }
-                }
-            }
-            _workers.AddNewRange(WorkersWhoWorkInSelectedDay);
-            listApplyFilter.Clear();
+            _workers.AddNewRange(AllWorkers);
             menuItemUpdateData.IsEnabled = true;
         }
 
