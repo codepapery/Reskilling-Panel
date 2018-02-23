@@ -100,11 +100,7 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Применить повторно")
             {
-                if (listApplyFilter.Count != 0)
-                {
-                    foreach (ComboBox cb in listApplyFilter)
-                        ApplyNewFilter(cb);
-                }
+                ApplyNewFilter();
             }
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
@@ -196,171 +192,12 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
-            CheckBox ckb = e.Source as CheckBox;
-            if (ckb != null)
-                switch (ckb.Name)
-                {
-                    case "ckOnline":
-                        ApplyNewFilter(cbOnline);
-                        break;
-                    case "ckTopaz":
-                        listApplyFilter.Add(cbTopaz);
-                        ApplyNewFilter(cbTopaz);
-                        break;
-                    case "ckSiberia009":
-                        listApplyFilter.Add(cbSiberia009);
-                        ApplyNewFilter(cbSiberia009);
-                        break;
-                    case "ckSiberia09":
-                        listApplyFilter.Add(cbSiberia09);
-                        ApplyNewFilter(cbSiberia09);
-                        break;
-                    case "ckUral009":
-                        listApplyFilter.Add(cbUral009);
-                        ApplyNewFilter(cbUral009);
-                        break;
-                    case "ckUral09":
-                        listApplyFilter.Add(cbUral09);
-                        ApplyNewFilter(cbUral09);
-                        break;
-                    case "ckVolga009":
-                        listApplyFilter.Add(cbVolga009);
-                        ApplyNewFilter(cbVolga009);
-                        break;
-                    case "ckVolga09":
-                        listApplyFilter.Add(cbVolga09);
-                        ApplyNewFilter(cbVolga09);
-                        break;
-                    case "ckCentr009":
-                        listApplyFilter.Add(cbCentr009);
-                        ApplyNewFilter(cbCentr009);
-                        break;
-                    case "ckCentr09":
-                        listApplyFilter.Add(cbCentr09);
-                        ApplyNewFilter(cbCentr09);
-                        break;
-                    case "ckSZ009":
-                        listApplyFilter.Add(cbSZ009);
-                        ApplyNewFilter(cbSZ009);
-                        break;
-                    case "ckSZ09":
-                        listApplyFilter.Add(cbSZ09);
-                        ApplyNewFilter(cbSZ09);
-                        break;
-                    case "ckDV009":
-                        listApplyFilter.Add(cbDV009);
-                        ApplyNewFilter(cbDV009);
-                        break;
-                    case "ckDV09":
-                        listApplyFilter.Add(cbDV09);
-                        ApplyNewFilter(cbDV09);
-                        break;
-                    case "ckSouth009":
-                        listApplyFilter.Add(cbSouth009);
-                        ApplyNewFilter(cbSouth009);
-                        break;
-                    case "ckSouth09":
-                        listApplyFilter.Add(cbSouth09);
-                        ApplyNewFilter(cbSouth09);
-                        break;
-                    case "ckAll009":
-                        listApplyFilter.Add(cbAll009);
-                        ApplyNewFilter(cbAll009);
-                        break;
-                    case "ckAll09":
-                        listApplyFilter.Add(cbAll09);
-                        ApplyNewFilter(cbAll09);
-                        break;
-                    case "ckStartSchedule":
-                        ApplyNewFilter(cbStartSchedule);
-                        break;
-                    case "ckEndSchedule":
-                        ApplyNewFilter(cbEndSchedule);
-                        break;
-                }
+            ApplyNewFilter();
         }
 
-        private void ApplyNewFilter(ComboBox cbb)
+        private void ApplyNewFilter()
         {
-            List<string> selectedItemsCaption = new List<string>();
-            List<Worker> wkrTemp = new List<Worker>();
-            foreach (ContentOfFilter item in cbb.Items)
-                if (item.IsSelected)
-                    selectedItemsCaption.Add(item.Text);
-            foreach (string s in selectedItemsCaption)
-            {
-                switch (cbb.Name)
-                {
-                    case "cbOnline":
-                        bool online = false;
-                        if (s == "Online") online = true;
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.IsOnline == online));
-                        break;
-                    case "cbSiberia009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[0] == s));
-                        break;
-                    case "cbSiberia09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[1] == s));
-                        break;
-                    case "cbUral009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[2] == s));
-                        break;
-                    case "cbUral09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[3] == s));
-                        break;
-                    case "cbVolga009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[4] == s));
-                        break;
-                    case "cbVolga09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[5] == s));
-                        break;
-                    case "cbCentr009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[6] == s));
-                        break;
-                    case "cbCentr09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[7] == s));
-                        break;
-                    case "cbSZ009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[8] == s));
-                        break;
-                    case "cbSZ09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[9] == s));
-                        break;
-                    case "cbDV009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[10] == s));
-                        break;
-                    case "cbDV09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[11] == s));
-                        break;
-                    case "cbTopaz":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[12] == s));
-                        break;
-                    case "cbSouth009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[13] == s));
-                        break;
-                    case "cbSouth09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.Directions[14] == s));
-                        break;
-                    case "cbAll009":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[0] == Convert.ToInt32(s)));
-                        break;
-                    case "cbAll09":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.CountAllDirections[1] == Convert.ToInt32(s)));
-                        break;
-                    case "cbStartSchedule":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.StartSchedule == s));
-                        break;
-                    case "cbEndSchedule":
-                        wkrTemp.AddRange(WorkersWhoWorkInSelectedDay.FindAll(x => x.EndSchedule == s));
-                        break;
-                }
-            }
-            Worker.ClearFilterMask();
-            WorkersWhoWorkInSelectedDay = wkrTemp;
-            mainViewModel.WorkerSource.AddNewRange(wkrTemp);
-            foreach (Worker w in mainViewModel.WorkerSource)
-                w.ToDirections(true);
-            LSelectedWorkers.Content = mainViewModel.WorkerSource.Count;
+            cvsWrk.View.Refresh();
         }
 
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -662,7 +499,14 @@ namespace Reskilling_Panel
             }
  
             _workers.AddNewRange(AllWorkers);
+            cvsWrk.Filter += CvsWrk_Filter;
             menuItemUpdateData.IsEnabled = true;
+        }
+
+        private void CvsWrk_Filter(object sender, FilterEventArgs e)
+        {
+            Worker _wkr = (Worker)e.Item;
+            int count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
         }
 
         private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)

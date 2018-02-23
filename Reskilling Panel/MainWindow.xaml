@@ -457,13 +457,7 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <!--DataGridTextColumn Header="ФИО" IsReadOnly="True" Binding="{Binding Path=FullName}" /-->
-                <DataGridTextColumn Width="80" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[6]" />
-                            <Binding Path="Training[6]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="80" Binding="{Binding Directions[6]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbCentr009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Cnr}}" SelectionChanged="CB_SelectionChanged">
@@ -495,13 +489,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[7]" />
-                            <Binding Path="Training[7]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="70" Binding="{Binding Directions[7]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbCentr09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Cnr}}" SelectionChanged="CB_SelectionChanged">
@@ -533,13 +521,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="75">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[8]" />
-                            <Binding Path="Training[8]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[8]}" Width="75">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSZ009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sz}}" SelectionChanged="CB_SelectionChanged">
@@ -570,13 +552,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[9]" />
-                            <Binding Path="Training[9]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[9]}" Width="70">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSZ09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sz}}" SelectionChanged="CB_SelectionChanged">
@@ -607,13 +583,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[0]" />
-                            <Binding Path="Training[0]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="80" Binding="{Binding Directions[0]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSiberia009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sib}}" SelectionChanged="CB_SelectionChanged">
@@ -644,13 +614,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[1]" />
-                            <Binding Path="Training[1]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="70" Binding="{Binding Directions[1]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSiberia09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sib}}" SelectionChanged="CB_SelectionChanged">
@@ -681,13 +645,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="80">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[2]" />
-                            <Binding Path="Training[2]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[2]}" Width="80">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbUral009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Url}}" SelectionChanged="CB_SelectionChanged">
@@ -718,13 +676,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[3]" />
-                            <Binding Path="Training[3]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[3]}" Width="70">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbUral09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Url}}" SelectionChanged="CB_SelectionChanged">
@@ -755,13 +707,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[4]" />
-                            <Binding Path="Training[4]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="80" Binding="{Binding Directions[4]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbVolga009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Vlg}}" SelectionChanged="CB_SelectionChanged">
@@ -793,13 +739,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[5]" />
-                            <Binding Path="Training[5]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="70" Binding="{Binding Directions[5]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbVolga09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Vlg}}" SelectionChanged="CB_SelectionChanged">
@@ -831,13 +771,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="80">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[13]" />
-                            <Binding Path="Training[13]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[13]}" Width="80">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSouth009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Suh}}" SelectionChanged="CB_SelectionChanged">
@@ -868,13 +802,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[14]" />
-                            <Binding Path="Training[14]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[14]}" Width="70">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbSouth09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Suh}}" SelectionChanged="CB_SelectionChanged">
@@ -905,13 +833,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="80" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[10]" />
-                            <Binding Path="Training[10]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="80" Binding="{Binding Directions[10]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbDV009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Dv}}" SelectionChanged="CB_SelectionChanged">
@@ -943,13 +865,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn Width="70" IsReadOnly="True">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[11]" />
-                            <Binding Path="Training[11]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn Width="70" Binding="{Binding Directions[11]}" IsReadOnly="True">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbDV09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Dv}}" SelectionChanged="CB_SelectionChanged">
@@ -981,13 +897,7 @@
                         </Style>
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
-                <DataGridTextColumn IsReadOnly="True" Width="70">
-                    <DataGridTextColumn.Binding>
-                        <MultiBinding Converter="{StaticResource MultiBindingDataCellConverter}">
-                            <Binding Path="Directions[12]" />
-                            <Binding Path="Training[12]" />
-                        </MultiBinding>
-                    </DataGridTextColumn.Binding>
+                <DataGridTextColumn IsReadOnly="True" Binding="{Binding Directions[12]}" Width="70">
                     <DataGridTextColumn.Header>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox Name="cbTopaz" ItemsSource="{Binding Source={StaticResource cvsFilterMaskTpz}}" SelectionChanged="CB_SelectionChanged">

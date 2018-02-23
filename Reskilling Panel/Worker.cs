@@ -202,10 +202,7 @@ namespace Reskilling_Panel
             Directions = new ObservableRangeCollection<string>();
             Training = new ObservableCollection<string>();
             for (int i = 0; i < CountDirectionByMRF; i++)
-            {
-                Directions.Add("0");
                 Training.Add("не заполнено");
-            }
             if (WorkerInfo == null)
             {
                 FullName = "NULL";
@@ -218,6 +215,7 @@ namespace Reskilling_Panel
                     for (int i = idxTraining + 1, k = 0; i <= (CountDirectionByMRF + idxTraining); i++, k++)
                         Training[k] = WorkerInfo[i];
             }
+            Directions.AddRange(Training);
             CountAllDirections = new ObservableRangeCollection<int>
             {
                 0, 0
@@ -279,214 +277,79 @@ namespace Reskilling_Panel
                     switch (k)
                     {
                         case 0:
-                            if(Directions[0] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[0], IsSelected = true };
-                                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Siberia.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[0], IsSelected = true };
-                                if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Siberia.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_Siberia.Add(ForFilter);
                             break;
                         case 1:
-                            if (Directions[1] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[1], IsSelected = true };
-                                if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Siberia.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[1], IsSelected = true };
-                                if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Siberia.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_Siberia.Add(ForFilter);
                             break;
                         case 2:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Ural.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Ural.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_Ural.Add(ForFilter);
                             break;
                         case 3:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Ural.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Ural.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_Ural.Add(ForFilter);
                             break;
                         case 4:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Volga.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Volga.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_Volga.Add(ForFilter);
                             break;
                         case 5:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Volga.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Volga.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_Volga.Add(ForFilter);
                             break;
                         case 6:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Centr.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_Centr.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_Centr.Add(ForFilter);
                             break;
                         case 7:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Centr.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_Centr.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_Centr.Add(ForFilter);
                             break;
                         case 8:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_SZ.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_SZ.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_SZ.Add(ForFilter);
                             break;
                         case 9:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_SZ.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_SZ.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_SZ.Add(ForFilter);
                             break;
                         case 10:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_DV.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_DV.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_DV.Add(ForFilter);
                             break;
                         case 11:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_DV.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_DV.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_DV.Add(ForFilter);
                             break;
                         case 12:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_TOPAZ.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
-                                    FilterMask_TOPAZ.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
+                                FilterMask_TOPAZ.Add(ForFilter);
                             break;
                         case 13:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_South.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
-                                    FilterMask_009_MRF_South.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
+                                FilterMask_009_MRF_South.Add(ForFilter);
                             break;
                         case 14:
-                            if (Directions[k] == "1")
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
-                                if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_South.Add(ForFilter);
-                            }
-                            else
-                            {
-                                ForFilter = new ContentOfFilter() { Text = Training[k], IsSelected = true };
-                                if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
-                                    FilterMask_09_MRF_South.Add(ForFilter);
-                            }
+                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
+                                FilterMask_09_MRF_South.Add(ForFilter);
                             break;
                     }
                 }
@@ -508,33 +371,14 @@ namespace Reskilling_Panel
 
         public static void ClearFilterMask()
         {
-            FilterMask_009_MRF_Centr.Clear();
-            FilterMask_009_MRF_DV.Clear();
-            FilterMask_009_MRF_Siberia.Clear();
-            FilterMask_009_MRF_South.Clear();
-            FilterMask_009_MRF_SZ.Clear();
-            FilterMask_009_MRF_Ural.Clear();
-            FilterMask_009_MRF_Volga.Clear();
-            FilterMask_09_MRF_Centr.Clear();
-            FilterMask_09_MRF_DV.Clear();
-            FilterMask_09_MRF_Siberia.Clear();
-            FilterMask_09_MRF_South.Clear();
-            FilterMask_09_MRF_SZ.Clear();
-            FilterMask_09_MRF_Ural.Clear();
-            FilterMask_09_MRF_Volga.Clear();
-            FilterMask_TOPAZ.Clear();
-            FilterMask_Online.Clear();
-            FilterMask_All009.Clear();
-            FilterMask_All09.Clear();
-            FilterMask_StartSchedule.Clear();
-            FilterMask_EndSchedule.Clear();
+
         }
 
         public void ChangeContentInDirections(int i)
         {
             if (Directions[i] == "1")
             {
-                Directions[i] = "0";
+                Directions[i] = Training[i];
                 NumberWorkerPerDirection[i]--;
                 if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]--;
                 if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]--;
