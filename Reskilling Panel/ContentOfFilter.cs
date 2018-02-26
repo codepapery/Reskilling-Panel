@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace Reskilling_Panel
 {
@@ -15,8 +16,7 @@ namespace Reskilling_Panel
             set
             {
                 _Text = value;
-                if (PropertyChanged != null)
-                    PropertyChanged(this, new PropertyChangedEventArgs("Text"));
+                OnPropertyChanged();
             }
         }
 
@@ -27,9 +27,13 @@ namespace Reskilling_Panel
             set
             {
                 _IsSelected = value;
-                if (PropertyChanged != null)
-                    PropertyChanged(this, new PropertyChangedEventArgs("IsSelected"));
+                OnPropertyChanged();
             }
+        }
+
+        public ContentOfFilter()
+        {
+            IsSelected = true;
         }
 
         public override bool Equals(object obj)
@@ -50,7 +54,10 @@ namespace Reskilling_Panel
         #region INotifyPropertyChanged Members
 
         public event PropertyChangedEventHandler PropertyChanged;
-
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = "")
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
         #endregion
     }
 }

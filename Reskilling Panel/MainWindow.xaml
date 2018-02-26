@@ -67,6 +67,7 @@
         <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_009_MRF_Centr)}" x:Key="cvsFilterMask009Cnr">
             <CollectionViewSource.SortDescriptions>
                 <scm:SortDescription PropertyName="Text"/>
+                <scm:SortDescription />
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
         <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_09_MRF_Centr)}" x:Key="cvsFilterMask09Cnr">

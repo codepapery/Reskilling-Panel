@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -20,11 +21,40 @@ namespace Reskilling_Panel
         private MainViewModel mainViewModel;
         private TextBox TBDirectionsCount = null;
         private Label SaveLabel = null;
-        private List<ComboBox> listApplyFilter;
         private Workers _workers;
         private CollectionViewSource cvsWrk;
-        List<string> WhiteListFilter = new List<string>();
-        List<string> BlackListFilter = new List<string>();
+        private CheckBox checkedContent = null;
+        private int IndexToSkip
+        {
+            get
+            {
+                if (checkedContent == null) return -1;
+                switch (checkedContent.Name)
+                {
+                    case "ckOnline": return 0;
+                    case "ckCentr009": return 1;
+                    case "ckCentr09": return 2;
+                    case "ckSZ009": return 3;
+                    case "ckSZ09": return 4;
+                    case "ckSiberia009": return 5;
+                    case "ckSiberia09": return 6;
+                    case "ckUral009": return 7;
+                    case "ckUral09": return 8;
+                    case "ckVolga009": return 9;
+                    case "ckVolga09": return 10;
+                    case "ckSouth009": return 11;
+                    case "ckSouth09": return 12;
+                    case "ckDV009": return 13;
+                    case "ckDV09": return 14;
+                    case "ckTopaz": return 15;
+                    case "ckAll09": return 16;
+                    case "ckAll009": return 17;
+                    case "ckStartSchedule": return 18;
+                    case "ckEndSchedule": return 19;
+                    default: return -1;
+                }
+            }
+        }
 
         public MainWindow()
         {
@@ -32,15 +62,9 @@ namespace Reskilling_Panel
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             menuItemUpdateData.IsEnabled = false;
-            listApplyFilter = new List<ComboBox>();
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
 
-            for(int i = 0; i < 20; i++)
-            {
-                BlackListFilter.Add("");
-                WhiteListFilter.Add("");
-            }
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
@@ -110,7 +134,7 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
-                listApplyFilter.Clear();
+                //listApplyFilter.Clear();
                 Worker.ClearFilterMask();
             }
         }
@@ -193,14 +217,17 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
+            if (e.Source is CheckBox cb) checkedContent = cb;
             ApplyNewFilter();
         }
 
         private void ApplyNewFilter()
         {
-            WhiteListFilter.Clear();
-            BlackListFilter.Clear();
+            var s1 = Stopwatch.StartNew();
             cvsWrk.View.Refresh();
+            Worker.RefillingContentForFilterComplete(IndexToSkip);
+            s1.Stop();
+            Debug.WriteLine("Time elapsed: {0}", s1.Elapsed);
         }
 
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -262,7 +289,7 @@ namespace Reskilling_Panel
                 {
                     for (int i = 3; i < 18; i++)
                         AllWorkers[idx].Training[i - 3] = row[i].ToString();
-                    AllWorkers[idx].ToDirections();
+                    //AllWorkers[idx].ToDirections();
                 }
             }
             //Заолняем ФИО известных сотрудников
@@ -504,16 +531,22 @@ namespace Reskilling_Panel
         private void CvsWrk_Filter(object sender, FilterEventArgs e)
         {
             Worker _wkr = (Worker)e.Item;
-            int count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
-            if (count == 0) BlackListFilter[0] = "Offline";
-            else WhiteListFilter[0] = "Online";
-            if (count > 0)
-                count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+            int count = -1;
+            switch (IndexToSkip)
+            {
+                case 0:
+                    count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
+                    break;
+                case 1:
+                    count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+                    break;
+            }
             if (count == 0)
             {
                 e.Accepted = false;
                 return;
             }
+            _wkr.RefillingContentForFilter(IndexToSkip);
             e.Accepted = true;
         }
 

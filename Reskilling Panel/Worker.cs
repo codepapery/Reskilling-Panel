@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Windows.Data;
 
 namespace Reskilling_Panel
 {
@@ -81,6 +82,7 @@ namespace Reskilling_Panel
     public class Worker : INotifyPropertyChanged
     {
         private int CountDirectionByMRF = 15;
+        private static bool F_Cleared_TMP = true;
         private string _Schedule;
         private string _StartSchedule;
         private string _EndSchedule;
@@ -117,7 +119,7 @@ namespace Reskilling_Panel
             set
             {
                 _EndSchedule = value;
-                ContentOfFilter ForFilter = new ContentOfFilter() { Text = value, IsSelected = true };
+                ContentOfFilter ForFilter = new ContentOfFilter() { Text = value };
                 if (FilterMask_EndSchedule.IndexOf(ForFilter) == -1)
                     FilterMask_EndSchedule.Add(ForFilter);
                 OnPropertyChanged("EndSchedule");
@@ -129,66 +131,90 @@ namespace Reskilling_Panel
             set
             {
                 _IsOnline = value;
-                if (value)
-                {
-                    if (FilterMask_Online.IndexOf(new ContentOfFilter() { Text = "Online", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new ContentOfFilter() { Text = "Online", IsSelected = true });
-                }
-                else
-                {
-                    if (FilterMask_Online.IndexOf(new ContentOfFilter() { Text = "Offline", IsSelected = true }) == -1)
-                        FilterMask_Online.Add(new ContentOfFilter() { Text = "Offline", IsSelected = true });
-                }
+                string Status = value == true ? "Online" : "Offline";
+                if (FilterMask_Online.IndexOf(new ContentOfFilter() { Text = Status }) == -1)
+                    FilterMask_Online.Add(new ContentOfFilter() { Text = Status });
                 OnPropertyChanged("isOnline");
             }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public static ObservableCollection<ContentOfFilter> FilterMask_Online { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_Siberia { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Siberia { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_Ural { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Ural { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_Volga { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Volga { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_Centr { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_Centr { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_SZ { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_SZ { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_DV { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_DV { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_TOPAZ { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_009_MRF_South { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_09_MRF_South { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_All009 { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_All09 { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_StartSchedule { get; set; }
-        public static ObservableCollection<ContentOfFilter> FilterMask_EndSchedule { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_Online = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_Online { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_Siberia = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_Siberia { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_Siberia = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_Siberia { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_Ural = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_Ural { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_Ural = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_Ural { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_Volga = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_Volga { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_Volga = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_Volga { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_Centr = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_Centr { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_Centr = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_Centr { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_SZ = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_SZ { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_SZ = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_SZ { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_DV = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_DV { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_DV = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_DV { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_TOPAZ = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_TOPAZ { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_009_MRF_South = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_009_MRF_South { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_09_MRF_South = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_09_MRF_South { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_All009 = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_All009 { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_All09 = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_All09 { get; set; }
+
+        private static HashSet<ContentOfFilter> tmpFilterMask_StartSchedule = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_StartSchedule { get; set; }
+        private static HashSet<ContentOfFilter> tmpFilterMask_EndSchedule = new HashSet<ContentOfFilter>();
+        public static ObservableRangeCollection<ContentOfFilter> FilterMask_EndSchedule { get; set; }
+
         public static ObservableCollection<int> NumberWorkerPerDirection { get; set; }
 
         static Worker()
         {
-            FilterMask_Online = new ObservableCollection<ContentOfFilter>();
-            FilterMask_All009 = new ObservableCollection<ContentOfFilter>();
-            FilterMask_All09 = new ObservableCollection<ContentOfFilter>();
-            FilterMask_StartSchedule = new ObservableCollection<ContentOfFilter>();
-            FilterMask_EndSchedule = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_Siberia = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_Siberia = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_Ural = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_Ural = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_Volga = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_Volga = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_Centr = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_Centr = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_SZ = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_SZ = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_DV = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_DV = new ObservableCollection<ContentOfFilter>();
-            FilterMask_TOPAZ = new ObservableCollection<ContentOfFilter>();
-            FilterMask_009_MRF_South = new ObservableCollection<ContentOfFilter>();
-            FilterMask_09_MRF_South = new ObservableCollection<ContentOfFilter>();
+            FilterMask_Online = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_All009 = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_All09 = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_StartSchedule = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_EndSchedule = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_Siberia = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_Siberia = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_Ural = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_Ural = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_Volga = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_Volga = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_Centr = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_Centr = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_SZ = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_SZ = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_DV = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_DV = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_TOPAZ = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_009_MRF_South = new ObservableRangeCollection<ContentOfFilter>();
+            FilterMask_09_MRF_South = new ObservableRangeCollection<ContentOfFilter>();
             NumberWorkerPerDirection = new ObservableCollection<int>();
             for (int i = 0; i < 15; i++)
                 NumberWorkerPerDirection.Add(0);
@@ -277,86 +303,86 @@ namespace Reskilling_Panel
                     switch (k)
                     {
                         case 0:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_Siberia.Add(ForFilter);
                             break;
                         case 1:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_Siberia.Add(ForFilter);
                             break;
                         case 2:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_Ural.Add(ForFilter);
                             break;
                         case 3:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_Ural.Add(ForFilter);
                             break;
                         case 4:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_Volga.Add(ForFilter);
                             break;
                         case 5:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_Volga.Add(ForFilter);
                             break;
                         case 6:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_Centr.Add(ForFilter);
                             break;
                         case 7:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_Centr.Add(ForFilter);
                             break;
                         case 8:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_SZ.Add(ForFilter);
                             break;
                         case 9:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_SZ.Add(ForFilter);
                             break;
                         case 10:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_DV.Add(ForFilter);
                             break;
                         case 11:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_DV.Add(ForFilter);
                             break;
                         case 12:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
                                 FilterMask_TOPAZ.Add(ForFilter);
                             break;
                         case 13:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
                                 FilterMask_009_MRF_South.Add(ForFilter);
                             break;
                         case 14:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k], IsSelected = true };
+                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
                             if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
                                 FilterMask_09_MRF_South.Add(ForFilter);
                             break;
                     }
                 }
-                ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString(), IsSelected = true };
+                ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString()};
                 if (FilterMask_All009.IndexOf(ForFilter) == -1)
                     FilterMask_All009.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = CountAllDirections[1].ToString(), IsSelected = true };
+                ForFilter = new ContentOfFilter() { Text = CountAllDirections[1].ToString()};
                 if (FilterMask_All09.IndexOf(ForFilter) == -1)
                     FilterMask_All09.Add(ForFilter);
             }
@@ -364,9 +390,196 @@ namespace Reskilling_Panel
             if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
 
-        public void ToDirections(bool flag_addfilter = false)
+        public void RefillingContentForFilter(int indexToSkip)
         {
+            if (!F_Cleared_TMP) ClearTempProperties();
+            for(int k = 0; k < 20; k++)
+            {
+                if (k == indexToSkip) continue;
+                ContentOfFilter ForFilter;
+                switch (k)
+                {
+                    case 0:
+                        string Status = IsOnline == true ? "Online" : "Offline";
+                        tmpFilterMask_Online.Add(new ContentOfFilter() { Text = Status });
+                        break;
+                    case 1:
+                        ForFilter = new ContentOfFilter() { Text = Directions[0] };
+                        tmpFilterMask_009_MRF_Siberia.Add(ForFilter);
+                        break;
+                    case 2:
+                        ForFilter = new ContentOfFilter() { Text = Directions[1] };
+                        tmpFilterMask_09_MRF_Siberia.Add(ForFilter);
+                        break;
+                    case 3:
+                        ForFilter = new ContentOfFilter() { Text = Directions[2] };
+                        tmpFilterMask_009_MRF_Ural.Add(ForFilter);
+                        break;
+                    case 4:
+                        ForFilter = new ContentOfFilter() { Text = Directions[3] };
+                        tmpFilterMask_09_MRF_Ural.Add(ForFilter);
+                        break;
+                    case 5:
+                        ForFilter = new ContentOfFilter() { Text = Directions[4] };
+                        tmpFilterMask_009_MRF_Volga.Add(ForFilter);
+                        break;
+                    case 6:
+                        ForFilter = new ContentOfFilter() { Text = Directions[5] };
+                        tmpFilterMask_09_MRF_Volga.Add(ForFilter);
+                        break;
+                    case 7:
+                        ForFilter = new ContentOfFilter() { Text = Directions[6] };
+                        tmpFilterMask_009_MRF_Centr.Add(ForFilter);
+                        break;
+                    case 8:
+                        ForFilter = new ContentOfFilter() { Text = Directions[7] };
+                        tmpFilterMask_09_MRF_Centr.Add(ForFilter);
+                        break;
+                    case 9:
+                        ForFilter = new ContentOfFilter() { Text = Directions[8] };
+                        tmpFilterMask_009_MRF_SZ.Add(ForFilter);
+                        break;
+                    case 10:
+                        ForFilter = new ContentOfFilter() { Text = Directions[9] };
+                        tmpFilterMask_09_MRF_SZ.Add(ForFilter);
+                        break;
+                    case 11:
+                        ForFilter = new ContentOfFilter() { Text = Directions[10] };
+                        tmpFilterMask_009_MRF_DV.Add(ForFilter);
+                        break;
+                    case 12:
+                        ForFilter = new ContentOfFilter() { Text = Directions[11] };
+                        tmpFilterMask_09_MRF_DV.Add(ForFilter);
+                        break;
+                    case 13:
+                        ForFilter = new ContentOfFilter() { Text = Directions[12] };
+                        tmpFilterMask_TOPAZ.Add(ForFilter);
+                        break;
+                    case 14:
+                        ForFilter = new ContentOfFilter() { Text = Directions[13] };
+                        tmpFilterMask_009_MRF_South.Add(ForFilter);
+                        break;
+                    case 15:
+                        ForFilter = new ContentOfFilter() { Text = Directions[14] };
+                        tmpFilterMask_09_MRF_South.Add(ForFilter);
+                        break;
+                    case 16:
+                        ForFilter = new ContentOfFilter() { Text = CountAllDirections[1].ToString() };
+                        tmpFilterMask_All09.Add(ForFilter);
+                        break;
+                    case 17:
+                        ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString() };
+                        tmpFilterMask_All009.Add(ForFilter);
+                        break;
+                    case 18:
+                        ForFilter = new ContentOfFilter() { Text = StartSchedule };
+                        tmpFilterMask_StartSchedule.Add(ForFilter);
+                        break;
+                    case 19:
+                        ForFilter = new ContentOfFilter() { Text = EndSchedule };
+                        tmpFilterMask_EndSchedule.Add(ForFilter);
+                        break;
+                }
+            }
+        }
 
+        public static void RefillingContentForFilterComplete(int indexToSkip)
+        {
+            for (int k = 0; k < 20; k++)
+            {
+                if (k == indexToSkip) continue;
+                switch (k)
+                {
+                    case 0:
+                        FilterMask_Online.AddNewRange(tmpFilterMask_Online);
+                        break;
+                    case 1:
+                        FilterMask_009_MRF_Siberia.AddNewRange(tmpFilterMask_009_MRF_Siberia);
+                        break;
+                    case 2:
+                        FilterMask_09_MRF_Siberia.AddNewRange(tmpFilterMask_09_MRF_Siberia);
+                        break;
+                    case 3:
+                        FilterMask_009_MRF_Ural.AddNewRange(tmpFilterMask_009_MRF_Ural);
+                        break;
+                    case 4:
+                        FilterMask_09_MRF_Ural.AddNewRange(tmpFilterMask_09_MRF_Ural);
+                        break;
+                    case 5:
+                        FilterMask_009_MRF_Volga.AddNewRange(tmpFilterMask_009_MRF_Volga);
+                        break;
+                    case 6:
+                        FilterMask_09_MRF_Volga.AddNewRange(tmpFilterMask_09_MRF_Volga);
+                        break;
+                    case 7:
+                        FilterMask_009_MRF_Centr.AddNewRange(tmpFilterMask_009_MRF_Centr);
+                        break;
+                    case 8:
+                        FilterMask_09_MRF_Centr.AddNewRange(tmpFilterMask_09_MRF_Centr);
+                        break;
+                    case 9:
+                        FilterMask_009_MRF_SZ.AddNewRange(tmpFilterMask_009_MRF_SZ);
+                        break;
+                    case 10:
+                        FilterMask_09_MRF_SZ.AddNewRange(tmpFilterMask_09_MRF_SZ);
+                        break;
+                    case 11:
+                        FilterMask_009_MRF_DV.AddNewRange(tmpFilterMask_009_MRF_DV);
+                        break;
+                    case 12:
+                        FilterMask_09_MRF_DV.AddNewRange(tmpFilterMask_09_MRF_DV);
+                        break;
+                    case 13:
+                        FilterMask_TOPAZ.AddNewRange(tmpFilterMask_TOPAZ);
+                        break;
+                    case 14:
+                        FilterMask_009_MRF_South.AddNewRange(tmpFilterMask_009_MRF_South);
+                        break;
+                    case 15:
+                        FilterMask_09_MRF_South.AddNewRange(tmpFilterMask_09_MRF_South);
+                        break;
+                    case 16:
+                        FilterMask_All09.AddNewRange(tmpFilterMask_All09);
+                        break;
+                    case 17:
+                        FilterMask_All009.AddNewRange(tmpFilterMask_All009);
+                        break;
+                    case 18:
+                        FilterMask_StartSchedule.AddNewRange(tmpFilterMask_StartSchedule);
+                        break;
+                    case 19:
+                        FilterMask_EndSchedule.AddNewRange(tmpFilterMask_EndSchedule);
+                        break;
+                }
+            }
+
+            F_Cleared_TMP = false;
+        }
+
+        private static void ClearTempProperties()
+        {
+            tmpFilterMask_Online.Clear();
+            tmpFilterMask_009_MRF_Centr.Clear();
+            tmpFilterMask_009_MRF_DV.Clear();
+            tmpFilterMask_009_MRF_Siberia.Clear();
+            tmpFilterMask_009_MRF_South.Clear();
+            tmpFilterMask_009_MRF_SZ.Clear();
+            tmpFilterMask_009_MRF_Ural.Clear();
+            tmpFilterMask_009_MRF_Volga.Clear();
+            tmpFilterMask_09_MRF_Centr.Clear();
+            tmpFilterMask_09_MRF_DV.Clear();
+            tmpFilterMask_09_MRF_Siberia.Clear();
+            tmpFilterMask_09_MRF_South.Clear();
+            tmpFilterMask_09_MRF_SZ.Clear();
+            tmpFilterMask_09_MRF_Ural.Clear();
+            tmpFilterMask_09_MRF_Volga.Clear();
+            tmpFilterMask_All009.Clear();
+            tmpFilterMask_All09.Clear();
+            tmpFilterMask_EndSchedule.Clear();
+            tmpFilterMask_StartSchedule.Clear();
+            tmpFilterMask_TOPAZ.Clear();
+
+            F_Cleared_TMP = true;
         }
 
         public static void ClearFilterMask()
