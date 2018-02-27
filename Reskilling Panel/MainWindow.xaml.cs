@@ -24,6 +24,7 @@ namespace Reskilling_Panel
         private Workers _workers;
         private CollectionViewSource cvsWrk;
         private CheckBox checkedContent = null;
+        private Stack<int> stackFilter;
         private int IndexToSkip
         {
             get
@@ -32,21 +33,21 @@ namespace Reskilling_Panel
                 switch (checkedContent.Name)
                 {
                     case "ckOnline": return 0;
-                    case "ckCentr009": return 1;
-                    case "ckCentr09": return 2;
-                    case "ckSZ009": return 3;
-                    case "ckSZ09": return 4;
-                    case "ckSiberia009": return 5;
-                    case "ckSiberia09": return 6;
-                    case "ckUral009": return 7;
-                    case "ckUral09": return 8;
-                    case "ckVolga009": return 9;
-                    case "ckVolga09": return 10;
-                    case "ckSouth009": return 11;
-                    case "ckSouth09": return 12;
-                    case "ckDV009": return 13;
-                    case "ckDV09": return 14;
-                    case "ckTopaz": return 15;
+                    case "ckCentr009": return 7;
+                    case "ckCentr09": return 8;
+                    case "ckSZ009": return 9;
+                    case "ckSZ09": return 10;
+                    case "ckSiberia009": return 1;
+                    case "ckSiberia09": return 2;
+                    case "ckUral009": return 3;
+                    case "ckUral09": return 4;
+                    case "ckVolga009": return 5;
+                    case "ckVolga09": return 6;
+                    case "ckSouth009": return 14;
+                    case "ckSouth09": return 15;
+                    case "ckDV009": return 11;
+                    case "ckDV09": return 12;
+                    case "ckTopaz": return 13;
                     case "ckAll09": return 16;
                     case "ckAll009": return 17;
                     case "ckStartSchedule": return 18;
@@ -61,6 +62,7 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
+            stackFilter = new Stack<int>();
             menuItemUpdateData.IsEnabled = false;
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
@@ -134,8 +136,8 @@ namespace Reskilling_Panel
 
             if (((MenuItem)sender).Header.ToString() == "Сбросить")
             {
-                //listApplyFilter.Clear();
-                Worker.ClearFilterMask();
+                stackFilter.Clear();
+                ApplyNewFilter();
             }
         }
 
@@ -217,7 +219,12 @@ namespace Reskilling_Panel
 
         private void CheckBox_Click(object sender, RoutedEventArgs e)
         {
-            if (e.Source is CheckBox cb) checkedContent = cb;
+            if (e.Source is CheckBox cb)
+            {
+                checkedContent = cb;
+                if (cb.IsChecked == false) stackFilter.Push(IndexToSkip);
+                else stackFilter.Pop();
+            }
             ApplyNewFilter();
         }
 
@@ -522,9 +529,10 @@ namespace Reskilling_Panel
                     AllWorkers[idx].ToInDirections(row[3].ToString());
                 }
             }
- 
+            stackFilter.Clear();
             _workers.AddNewRange(AllWorkers);
             cvsWrk.Filter += CvsWrk_Filter;
+            Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
         }
 
@@ -532,14 +540,73 @@ namespace Reskilling_Panel
         {
             Worker _wkr = (Worker)e.Item;
             int count = -1;
-            switch (IndexToSkip)
+            HashSet<int> filterSet = new HashSet<int>(stackFilter);
+            foreach(int i in filterSet)
             {
-                case 0:
-                    count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
-                    break;
-                case 1:
-                    count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
-                    break;
+                if (count == 0) break;
+                switch (i)
+                {
+                    case 0:
+                        count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
+                        break;
+                    case 1:
+                        count = Worker.FilterMask_009_MRF_Siberia.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[0]);
+                        break;
+                    case 2:
+                        count = Worker.FilterMask_09_MRF_Siberia.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[1]);
+                        break;
+                    case 3:
+                        count = Worker.FilterMask_009_MRF_Ural.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[2]);
+                        break;
+                    case 4:
+                        count = Worker.FilterMask_09_MRF_Ural.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[3]);
+                        break;
+                    case 5:
+                        count = Worker.FilterMask_009_MRF_Volga.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[4]);
+                        break;
+                    case 6:
+                        count = Worker.FilterMask_09_MRF_Volga.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[5]);
+                        break;
+                    case 7:
+                        count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+                        break;
+                    case 8:
+                        count = Worker.FilterMask_09_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[7]);
+                        break;
+                    case 9:
+                        count = Worker.FilterMask_009_MRF_SZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[8]);
+                        break;
+                    case 10:
+                        count = Worker.FilterMask_09_MRF_SZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[9]);
+                        break;
+                    case 11:
+                        count = Worker.FilterMask_009_MRF_DV.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[10]);
+                        break;
+                    case 12:
+                        count = Worker.FilterMask_09_MRF_DV.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[11]);
+                        break;
+                    case 13:
+                        count = Worker.FilterMask_TOPAZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[12]);
+                        break;
+                    case 14:
+                        count = Worker.FilterMask_009_MRF_South.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[13]);
+                        break;
+                    case 15:
+                        count = Worker.FilterMask_09_MRF_South.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[14]);
+                        break;
+                    case 16:
+                        count = Worker.FilterMask_All09.Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[1].ToString());
+                        break;
+                    case 17:
+                        count = Worker.FilterMask_All009.Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[0].ToString());
+                        break;
+                    case 18:
+                        count = Worker.FilterMask_StartSchedule.Where(w => w.IsSelected).Count(w => w.Text == _wkr.StartSchedule);
+                        break;
+                    case 19:
+                        count = Worker.FilterMask_EndSchedule.Where(w => w.IsSelected).Count(w => w.Text == _wkr.EndSchedule);
+                        break;
+                }
             }
             if (count == 0)
             {

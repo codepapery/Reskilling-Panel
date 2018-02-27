@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Windows.Data;
 
 namespace Reskilling_Panel
 {
@@ -107,9 +106,6 @@ namespace Reskilling_Panel
             set
             {
                 _StartSchedule = value;
-                ContentOfFilter ForFilter = new ContentOfFilter() { Text = value, IsSelected = true };
-                if (FilterMask_StartSchedule.IndexOf(ForFilter) == -1)
-                    FilterMask_StartSchedule.Add(ForFilter);
                 OnPropertyChanged("StartSchedule");
             }
         }
@@ -119,9 +115,6 @@ namespace Reskilling_Panel
             set
             {
                 _EndSchedule = value;
-                ContentOfFilter ForFilter = new ContentOfFilter() { Text = value };
-                if (FilterMask_EndSchedule.IndexOf(ForFilter) == -1)
-                    FilterMask_EndSchedule.Add(ForFilter);
                 OnPropertyChanged("EndSchedule");
             }
         }
@@ -131,9 +124,6 @@ namespace Reskilling_Panel
             set
             {
                 _IsOnline = value;
-                string Status = value == true ? "Online" : "Offline";
-                if (FilterMask_Online.IndexOf(new ContentOfFilter() { Text = Status }) == -1)
-                    FilterMask_Online.Add(new ContentOfFilter() { Text = Status });
                 OnPropertyChanged("isOnline");
             }
         }
@@ -294,98 +284,6 @@ namespace Reskilling_Panel
             };
             int i = direct.IndexOf(directname);
             if (i != -1) Directions[i] = "1";
-            if (directname == "CCM.FL_SUP_TOP8_MCNTT" || directname == string.Empty || i == -1 || directname == "CCM.TOPAZ")
-            {
-                ContentOfFilter ForFilter;
-                for(int k = 0; k < CountDirectionByMRF; k++)
-                {
-                    if(Directions[k] == "1") NumberWorkerPerDirection[k]++;
-                    switch (k)
-                    {
-                        case 0:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_Siberia.Add(ForFilter);
-                            break;
-                        case 1:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_Siberia.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_Siberia.Add(ForFilter);
-                            break;
-                        case 2:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_Ural.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_Ural.Add(ForFilter);
-                            break;
-                        case 3:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_Ural.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_Ural.Add(ForFilter);
-                            break;
-                        case 4:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_Volga.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_Volga.Add(ForFilter);
-                            break;
-                        case 5:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_Volga.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_Volga.Add(ForFilter);
-                            break;
-                        case 6:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_Centr.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_Centr.Add(ForFilter);
-                            break;
-                        case 7:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_Centr.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_Centr.Add(ForFilter);
-                            break;
-                        case 8:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_SZ.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_SZ.Add(ForFilter);
-                            break;
-                        case 9:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_SZ.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_SZ.Add(ForFilter);
-                            break;
-                        case 10:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_DV.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_DV.Add(ForFilter);
-                            break;
-                        case 11:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_DV.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_DV.Add(ForFilter);
-                            break;
-                        case 12:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_TOPAZ.IndexOf(ForFilter) == -1)
-                                FilterMask_TOPAZ.Add(ForFilter);
-                            break;
-                        case 13:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_009_MRF_South.IndexOf(ForFilter) == -1)
-                                FilterMask_009_MRF_South.Add(ForFilter);
-                            break;
-                        case 14:
-                            ForFilter = new ContentOfFilter() { Text = Directions[k]};
-                            if (FilterMask_09_MRF_South.IndexOf(ForFilter) == -1)
-                                FilterMask_09_MRF_South.Add(ForFilter);
-                            break;
-                    }
-                }
-                ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString()};
-                if (FilterMask_All009.IndexOf(ForFilter) == -1)
-                    FilterMask_All009.Add(ForFilter);
-                ForFilter = new ContentOfFilter() { Text = CountAllDirections[1].ToString()};
-                if (FilterMask_All09.IndexOf(ForFilter) == -1)
-                    FilterMask_All09.Add(ForFilter);
-            }
             if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
             if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
         }
