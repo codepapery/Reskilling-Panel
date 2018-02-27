@@ -81,7 +81,7 @@ namespace Reskilling_Panel
     public class Worker : INotifyPropertyChanged
     {
         private int CountDirectionByMRF = 15;
-        private static bool F_Cleared_TMP = true;
+        private static bool F_Cleared_TMP = false;
         private string _Schedule;
         private string _StartSchedule;
         private string _EndSchedule;
@@ -293,6 +293,8 @@ namespace Reskilling_Panel
             if (!F_Cleared_TMP) ClearTempProperties();
             for(int k = 0; k < 20; k++)
             {
+                if (k < 15)
+                    if (Directions[k] == "1") NumberWorkerPerDirection[k]++;
                 if (k == indexToSkip) continue;
                 ContentOfFilter ForFilter;
                 switch (k)
@@ -450,7 +452,6 @@ namespace Reskilling_Panel
                         break;
                 }
             }
-
             F_Cleared_TMP = false;
         }
 
@@ -476,13 +477,9 @@ namespace Reskilling_Panel
             tmpFilterMask_EndSchedule.Clear();
             tmpFilterMask_StartSchedule.Clear();
             tmpFilterMask_TOPAZ.Clear();
-
+            for (int i = 0; i < 15; i++)
+                NumberWorkerPerDirection[i] = 0;
             F_Cleared_TMP = true;
-        }
-
-        public static void ClearFilterMask()
-        {
-
         }
 
         public void ChangeContentInDirections(int i)
