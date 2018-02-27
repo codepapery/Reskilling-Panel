@@ -185,8 +185,11 @@
                     <Label Content="Юг 09*" Grid.Column="0" Grid.Row="12"/>
                     <Label Content="ДВ 009" Grid.Column="0" Grid.Row="13"/>
                     <Label Content="ДВ 09" Grid.Column="0" Grid.Row="14"/>
-                    
-                    <Label Content="Текущее" Grid.Column="1" Grid.Row="0"/>
+
+                    <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0">
+                        <Label Content="Текущее" />
+                        <CheckBox Content="Фикс." IsChecked="{Binding Path=(local:Worker.FreezeNumberWorker)}" HorizontalAlignment="Center"/>
+                    </StackPanel>
                     <Rectangle Grid.Row="1" Grid.Column="1">
                         <Rectangle.Fill>
                             <MultiBinding Converter="{StaticResource MultiBindingConverter}">

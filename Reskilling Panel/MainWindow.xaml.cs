@@ -62,6 +62,7 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
+            cvsWrk.Filter += CvsWrk_Filter;
             stackFilter = new Stack<int>();
             menuItemUpdateData.IsEnabled = false;
             mainViewModel = new MainViewModel();
@@ -354,7 +355,6 @@ namespace Reskilling_Panel
 
             stackFilter.Clear();
             _workers.AddNewRange(AllWorkers);
-            cvsWrk.Filter += CvsWrk_Filter;
             Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
         }
@@ -523,7 +523,6 @@ namespace Reskilling_Panel
             }
             stackFilter.Clear();
             _workers.AddNewRange(AllWorkers);
-            cvsWrk.Filter += CvsWrk_Filter;
             Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
         }

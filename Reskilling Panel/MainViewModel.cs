@@ -168,8 +168,7 @@ namespace Reskilling_Panel
                 NotifyPropertyChanged();
             }
         }
-        public ObservableRangeCollection<Worker> WorkerSource { get; set; }
-
+        
         public string TodayShortDate
         {
             get { return DateTime.Now.ToShortDateString(); }
@@ -179,7 +178,7 @@ namespace Reskilling_Panel
 
         public MainViewModel()
         {
-            WorkerSource = new ObservableRangeCollection<Worker>();
+
             settingsAppView = FileOperation.LoadingSetFile();
         }
 

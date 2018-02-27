@@ -181,10 +181,12 @@ namespace Reskilling_Panel
         private static HashSet<ContentOfFilter> tmpFilterMask_EndSchedule = new HashSet<ContentOfFilter>();
         public static ObservableRangeCollection<ContentOfFilter> FilterMask_EndSchedule { get; set; }
 
+        public static bool FreezeNumberWorker { get; set; }
         public static ObservableCollection<int> NumberWorkerPerDirection { get; set; }
 
         static Worker()
         {
+            FreezeNumberWorker = true;
             FilterMask_Online = new ObservableRangeCollection<ContentOfFilter>();
             FilterMask_All009 = new ObservableRangeCollection<ContentOfFilter>();
             FilterMask_All09 = new ObservableRangeCollection<ContentOfFilter>();
