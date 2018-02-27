@@ -225,7 +225,7 @@ namespace Reskilling_Panel
             }
             else
             {
-                FullName = WorkerInfo[0];
+                FullName = WorkerInfo[0].TrimEnd('.');
                 int idxTraining = WorkerInfo.IndexOf("Training");
                 if (idxTraining != -1)
                     for (int i = idxTraining + 1, k = 0; i <= (CountDirectionByMRF + idxTraining); i++, k++)

@@ -257,16 +257,86 @@ namespace Reskilling_Panel
             }
 
             List<Worker> AllWorkers = new List<Worker>();
+            //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
+            Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
+            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
+            {
+                string _login = row[2].ToString();
+                if (!_login.StartsWith("09")) continue;
+                string _fullName = row[1].ToString();
+                if (dLoginFullName.ContainsKey(_login))
+                {
+                    if (dLoginFullName[_login].IndexOf(_fullName) != -1)
+                    {
+                        Clipboard.SetText(_fullName);
+                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.settingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
+                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                        return;
+                    }
+                    else
+                    {
+                        dLoginFullName[_login].Add(_fullName);
+                        dLoginFullName[_login].Add("Training");
+                        for (int i = 3; i < 18; i++)
+                            dLoginFullName[_login].Add(row[i].ToString());
+                    }
+                }
+                else
+                {
+                    dLoginFullName[_login] = new List<string>
+                    {
+                        _fullName,
+                        "Training"
+                    };
+                    for (int i = 3; i < 18; i++)
+                        dLoginFullName[_login].Add(row[i].ToString());
+                }
+            }
+            //Заполняем время смены согласно графику и добавляем тех, кто еще будет работать сегодня
+            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            {
+                int offsetday = 5 + DateTime.Now.AddDays(1).Day;
+                string _fullName = row[4].ToString().TrimEnd('.');
+                string schema = row[offsetday].ToString();
+                if (_fullName.ToLower().StartsWith("вакансия")) continue;
+                if (schema.IndexOf(':') == -1) continue;
+                else
+                {
+                    int idx = AllWorkers.FindIndex(x => x.FullName == _fullName); //Есть такой сотрудник?
+                    //Если нет, то добавляем
+                    if (idx == -1)
+                    {
+                        string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
+                        List<string> _workerInfo = new List<string>
+                        {
+                            _fullName
+                        };
+                        if (_login == null) _login = "NULL";
+                        else _workerInfo = dLoginFullName[_login];
+                        AllWorkers.Add(new Worker(_login, _workerInfo));
+                        idx = AllWorkers.Count - 1;
+                        int offset = schema.IndexOf('-');
+                        TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
+                        AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
+                        string end = schema.Substring(offset + 1).TrimEnd(',', '.');
+                        if (end == "24:00") AllWorkers[idx].EndSchedule = end;
+                        else
+                        {
+                            timeSpan = TimeSpan.Parse(end);
+                            AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
+                        }
+                    }
+                }
+            }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
             foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
             {
                 if (row[1].ToString() == "EnterpriseName" || row[1].ToString() == "") continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
-                else
+                if (idx != -1)
                 {
-                    //AllWorkers.Add(new Worker(row[1].ToString(), "1", true));
-                    idx = AllWorkers.Count - 1;
+                    AllWorkers[idx].IsOnline = true;
                     AllWorkers[idx].ToInDirections(row[0].ToString());
                 }
             }
@@ -280,96 +350,12 @@ namespace Reskilling_Panel
                     if (AllWorkers[idx].IsOnline) continue;
                     AllWorkers[idx].ToInDirections(row[3].ToString());
                 }
-                else
-                {
-                    AllWorkers.Add(new Worker(row[2].ToString()));
-                    idx = AllWorkers.Count - 1;
-                    AllWorkers[idx].ToInDirections(row[3].ToString());
-                }
-            }
-            //Заполняем данные по обучению
-            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
-            {
-                string s = row[2].ToString();
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1)
-                {
-                    for (int i = 3; i < 18; i++)
-                        AllWorkers[idx].Training[i - 3] = row[i].ToString();
-                    //AllWorkers[idx].ToDirections();
-                }
-            }
-            //Заолняем ФИО известных сотрудников
-            DataColumnCollection dcc1 = excelDataImport.dicDataTable[1][0].Columns; // 1 - StatisticaFileName
-            int idxFullName = dcc1.IndexOf("ФИО"), idxLogins = dcc1.IndexOf("Login Name");
-            foreach (DataRow row in excelDataImport.dicDataTable[1][0].Rows)
-            {
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[idxLogins].ToString());
-                if (idx != -1)
-                {
-                    if(AllWorkers[idx].FullName != "NULL" && AllWorkers[idx].FullName != row[idxFullName].ToString().TrimEnd('.'))
-                    {
-                        lefttxtblock.Text = $"Ошибка! {AllWorkers[idx].FullName} и {row[idxFullName].ToString().TrimEnd('.')} зарегистрированы на одном логине: {AllWorkers[idx].AgentName}";
-                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                        return;
-                    }
-                    else
-                        AllWorkers[idx].FullName = row[idxFullName].ToString().TrimEnd('.');
-                }
-            }
-            //Заполняем время смены согласно графику
-            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
-            {
-                int offsetday = 5 + DateTime.Now.AddDays(1).Day;
-                string _fullName = row[4].ToString();
-                if (_fullName.EndsWith("."))
-                {
-                    _fullName = _fullName.TrimEnd('.');
-                    int idx = AllWorkers.FindIndex(x => x.FullName == _fullName.TrimEnd('.'));
-                    if (idx != -1)
-                    {
-                        string schema = row[offsetday].ToString();
-                        if (schema.IndexOf(':') != -1)
-                        {
-                            int offset = schema.IndexOf('-');
-                            string startScheduleNew = schema.Substring(0, offset);
-                            TimeSpan startNew = TimeSpan.Parse(startScheduleNew);
-                            string endScheduleNew = schema.Substring(offset + 1).TrimEnd(',');
-                            TimeSpan endNew = TimeSpan.Parse(endScheduleNew);
-                            string startScheduleOld = AllWorkers[idx].StartSchedule;
-                            if (startScheduleOld == "NULL") startScheduleOld = "23:59";
-                            TimeSpan startOld = TimeSpan.Parse(startScheduleOld);
-                            string endScheduleOld = AllWorkers[idx].EndSchedule;
-                            if (endScheduleOld == "NULL") endScheduleOld = "0:01";
-                            TimeSpan endOld = TimeSpan.Parse(endScheduleOld);
-                            if (startNew.TotalSeconds < startOld.TotalSeconds)
-                                AllWorkers[idx].StartSchedule = startScheduleNew;
-                            if (endNew.TotalSeconds > endOld.TotalSeconds)
-                                AllWorkers[idx].EndSchedule = endScheduleNew;
-                            continue;
-                        }
-                    }
-                }
-                int idxWorker = AllWorkers.FindIndex(x => x.FullName == _fullName);
-                if (idxWorker == -1) continue;
-                try
-                {
-                    string schema = row[offsetday].ToString();
-                    if (schema.IndexOf(':') != -1)
-                    {
-                        int offset = schema.IndexOf('-');
-                        AllWorkers[idxWorker].StartSchedule = schema.Substring(0, offset);
-                        AllWorkers[idxWorker].EndSchedule = schema.Substring(offset + 1).TrimEnd(',');
-                    }
-                }
-                catch (IndexOutOfRangeException)
-                {
-                    lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
-                }
             }
 
-         
+            stackFilter.Clear();
+            _workers.AddNewRange(AllWorkers);
+            cvsWrk.Filter += CvsWrk_Filter;
+            Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
         }
 
@@ -449,20 +435,37 @@ namespace Reskilling_Panel
                 int offsetday = 5 + DateTime.Now.Day;
                 string _fullName = row[4].ToString().TrimEnd('.');
                 string schema = row[offsetday].ToString();
-                if (schema.IndexOf(':') == -1 || _fullName.ToLower().StartsWith("вакансия")) continue;
-                int idx = AllWorkers.FindIndex(x => x.FullName == _fullName);
-                if(idx == -1)
+                if (_fullName.ToLower().StartsWith("вакансия")) continue;
+                if (schema.IndexOf(':') == -1) continue;
+                else
                 {
-                    string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
-                    List<string> _workerInfo = new List<string>
+                    int idx = AllWorkers.FindIndex(x => x.FullName == _fullName); //Есть такой сотрудник в онлайне?
+                    //Если нет, то добавляем
+                    if (idx == -1)
                     {
-                        _fullName
-                    };
-                    if (_login == null) _login = "NULL";
-                    else _workerInfo = dLoginFullName[_login];
-                    AllWorkers.Add(new Worker(_login, _workerInfo));
+                        string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
+                        List<string> _workerInfo = new List<string>
+                        {
+                            _fullName
+                        };
+                        if (_login == null) _login = "NULL";
+                        else _workerInfo = dLoginFullName[_login];
+                        AllWorkers.Add(new Worker(_login, _workerInfo));
+                        idx = AllWorkers.Count - 1;
+                    }
+                    int offset = schema.IndexOf('-');
+                    TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
+                    AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
+                    string end = schema.Substring(offset + 1).TrimEnd(',', '.');
+                    if (end == "24:00") AllWorkers[idx].EndSchedule = end;
+                    else
+                    {
+                        timeSpan = TimeSpan.Parse(end);
+                        AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
+                    }
                 }
-                _fullName = row[4].ToString();
+            }
+                /*_fullName = row[4].ToString();
                 if (_fullName.EndsWith("."))
                 {
                     _fullName = _fullName.TrimEnd('.');
@@ -491,30 +494,19 @@ namespace Reskilling_Panel
                         }
                     }
                 }
-                int idxWorker = AllWorkers.FindIndex(x => x.FullName == _fullName);
-                if (idxWorker == -1) continue;
                 try
                 {
                     schema = row[offsetday].ToString();
                     if (schema.IndexOf(':') != -1)
                     {
-                        int offset = schema.IndexOf('-');
-                        TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
-                        AllWorkers[idxWorker].StartSchedule = timeSpan.ToString(@"hh\:mm");
-                        string end = schema.Substring(offset + 1).TrimEnd(',', '.');
-                        if (end == "24:00") AllWorkers[idxWorker].EndSchedule = end;
-                        else
-                        {
-                            timeSpan = TimeSpan.Parse(end);
-                            AllWorkers[idxWorker].EndSchedule = timeSpan.ToString(@"hh\:mm");
-                        }
+                       
                     }
                 }
                 catch (IndexOutOfRangeException)
                 {
                     lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
-                }
-            }
+                }*/
+
             //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
             dataView = excelDataImport.dicDataTable[3][0].DefaultView;
             dataView.Sort = "F4 asc";
