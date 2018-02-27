@@ -181,8 +181,27 @@ namespace Reskilling_Panel
         private static HashSet<ContentOfFilter> tmpFilterMask_EndSchedule = new HashSet<ContentOfFilter>();
         public static ObservableRangeCollection<ContentOfFilter> FilterMask_EndSchedule { get; set; }
 
-        public static bool FreezeNumberWorker { get; set; }
         public static ObservableCollection<int> NumberWorkerPerDirection { get; set; }
+
+        public static bool _freezeNumberWorker;
+        public static bool FreezeNumberWorker
+        {
+            get { return _freezeNumberWorker; }
+            set
+            {
+                _freezeNumberWorker = value;
+                RaiseStaticPropertyChanged("FreezeNumberWorker");
+            }
+        }
+
+        public static event EventHandler<PropertyChangedEventArgs> StaticPropertyChanged;
+        public static void RaiseStaticPropertyChanged(string propName)
+        {
+            EventHandler<PropertyChangedEventArgs> handler = StaticPropertyChanged;
+            if (handler != null)
+                handler(null, new PropertyChangedEventArgs(propName));
+
+        }
 
         static Worker()
         {
@@ -296,7 +315,7 @@ namespace Reskilling_Panel
             for(int k = 0; k < 20; k++)
             {
                 if (k < 15)
-                    if (Directions[k] == "1") NumberWorkerPerDirection[k]++;
+                    if (Directions[k] == "1" && !FreezeNumberWorker) NumberWorkerPerDirection[k]++;
                 if (k == indexToSkip) continue;
                 ContentOfFilter ForFilter;
                 switch (k)
@@ -479,8 +498,9 @@ namespace Reskilling_Panel
             tmpFilterMask_EndSchedule.Clear();
             tmpFilterMask_StartSchedule.Clear();
             tmpFilterMask_TOPAZ.Clear();
-            for (int i = 0; i < 15; i++)
-                NumberWorkerPerDirection[i] = 0;
+            if(!FreezeNumberWorker)
+                for (int i = 0; i < 15; i++)
+                    NumberWorkerPerDirection[i] = 0;
             F_Cleared_TMP = true;
         }
 

@@ -256,7 +256,8 @@ namespace Reskilling_Panel
                 lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
             }
-
+            Worker.FreezeNumberWorker = false;
+            checkedContent = null;
             List<Worker> AllWorkers = new List<Worker>();
             //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
             Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
@@ -371,7 +372,8 @@ namespace Reskilling_Panel
                 lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                 return;
             }
-
+            Worker.FreezeNumberWorker = false;
+            checkedContent = null;
             List<Worker> AllWorkers = new List<Worker>();
 
             //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
