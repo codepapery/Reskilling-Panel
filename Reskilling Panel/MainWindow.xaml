@@ -498,7 +498,7 @@
                             <ComboBox Name="cbCentr09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -530,7 +530,7 @@
                             <ComboBox Name="cbSZ009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -561,7 +561,7 @@
                             <ComboBox Name="cbSZ09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -592,7 +592,7 @@
                             <ComboBox Name="cbSiberia009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -623,7 +623,7 @@
                             <ComboBox Name="cbSiberia09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -654,7 +654,7 @@
                             <ComboBox Name="cbUral009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -685,7 +685,7 @@
                             <ComboBox Name="cbUral09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -716,7 +716,7 @@
                             <ComboBox Name="cbVolga009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -748,7 +748,7 @@
                             <ComboBox Name="cbVolga09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -780,7 +780,7 @@
                             <ComboBox Name="cbSouth009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Suh}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -811,7 +811,7 @@
                             <ComboBox Name="cbSouth09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Suh}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -842,7 +842,7 @@
                             <ComboBox Name="cbDV009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Dv}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -874,7 +874,7 @@
                             <ComboBox Name="cbDV09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Dv}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -906,7 +906,7 @@
                             <ComboBox Name="cbTopaz" ItemsSource="{Binding Source={StaticResource cvsFilterMaskTpz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -937,7 +937,7 @@
                             <ComboBox Name="cbAll09" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll09}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -966,7 +966,7 @@
                             <ComboBox Name="cbAll009" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll009}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -996,7 +996,7 @@
                             <ComboBox Name="cbStartSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskSS}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -1010,7 +1010,7 @@
                             <ComboBox Name="cbEndSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskES}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>

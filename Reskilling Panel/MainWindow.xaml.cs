@@ -231,11 +231,11 @@ namespace Reskilling_Panel
 
         private void ApplyNewFilter()
         {
-            var s1 = Stopwatch.StartNew();
+            //var s1 = Stopwatch.StartNew();
             cvsWrk.View.Refresh();
             Worker.RefillingContentForFilterComplete(IndexToSkip);
-            s1.Stop();
-            Debug.WriteLine("Time elapsed: {0}", s1.Elapsed);
+            //s1.Stop();
+            //Debug.WriteLine("Time elapsed: {0}", s1.Elapsed);
         }
 
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
