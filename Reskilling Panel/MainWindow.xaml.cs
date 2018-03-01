@@ -622,7 +622,7 @@ namespace Reskilling_Panel
                     idxRowChanged = (int)RowPos - 1;
                     idxColumnChanged = (int)ColPos;
                     TBDirectionsCount = new TextBox();
-                    TBDirectionsCount.Margin = new Thickness(0, 5, 0, 10);
+                    TBDirectionsCount.Margin = new Thickness(5, 5, 5, 5);
                     TBDirectionsCount.VerticalContentAlignment = VerticalAlignment.Center;
                     TBDirectionsCount.Name = "TBLabel";
                     TBDirectionsCount.KeyUp += TextBox_KeyUp;

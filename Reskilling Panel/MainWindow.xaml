@@ -110,6 +110,19 @@
                 <scm:SortDescription PropertyName="Text"/>
             </CollectionViewSource.SortDescriptions>
         </CollectionViewSource>
+        <Style x:Key="AniBlink">
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="Mouse.MouseEnter">
+                    <EventTrigger.Actions>
+                        <BeginStoryboard>
+                            <Storyboard TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)">
+                                <ColorAnimation From="Transparent" To="Black" Duration="0:0:1" AutoReverse="True" RepeatBehavior="0:0:8" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger.Actions>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
@@ -361,7 +374,9 @@
                         <Label Content="На день"/>
                         <RadioButton x:Name="RBDay" HorizontalAlignment="Center" IsChecked="True" Checked="RadioButton_Checked"/>
                     </StackPanel>
+                    <Border Grid.Column="2" Grid.Row="1" BorderBrush="Transparent" BorderThickness="2" Style="{StaticResource AniBlink}"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[0], Mode=TwoWay}" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
+                    <Border Grid.Column="2" Grid.Row="2" BorderBrush="Transparent" BorderThickness="2" Style="{StaticResource AniBlink}"/>
                     <Label x:Name="LCentr09" Content="{Binding Path=RecommendedNumberOfWorkerDay[1], Mode=TwoWay}" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[2], Mode=TwoWay}" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerDay[3], Mode=TwoWay}" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
