@@ -66,6 +66,7 @@
     <Compile Include="Converters.cs" />
     <Compile Include="ContentOfFilter.cs" />
     <Compile Include="MainViewModel.cs" />
+    <Compile Include="Common\ObservableRangeCollection.cs" />
     <Compile Include="SettingsWindow.xaml.cs">
       <DependentUpon>SettingsWindow.xaml</DependentUpon>
     </Compile>
@@ -78,8 +79,8 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ExcelDataImport.cs" />
-    <Compile Include="FileOperation.cs" />
+    <Compile Include="Common\ExcelDataImport.cs" />
+    <Compile Include="Common\FileOperation.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
