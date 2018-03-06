@@ -63,7 +63,7 @@ namespace Reskilling_Panel
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public static Dictionary<int, List<ContentOfFilter>> OriginalInputFilter { get; protected set; } = new Dictionary<int, List<ContentOfFilter>>();
+        public static Dictionary<int, List<ContentOfFilter>> PreviousStateFilter { get; protected set; } = new Dictionary<int, List<ContentOfFilter>>();
         private static HashSet<ContentOfFilter> tmpFilterMask_Online = new HashSet<ContentOfFilter>();
         public static ObservableRangeCollection<ContentOfFilter> FilterMask_Online { get; set; }
 
@@ -406,26 +406,6 @@ namespace Reskilling_Panel
                         FilterMask_EndSchedule.AddNewRange(tmpFilterMask_EndSchedule);
                         break;
                 }
-            }
-            if(indexToSkip == -1)
-            {
-                OriginalInputFilter.Clear();
-                int idx = 0;
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Siberia);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Siberia);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Ural);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Ural);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Volga);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Volga);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Centr);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Centr);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_SZ);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_SZ);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_DV);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_DV);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_TOPAZ);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_South);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_South);
             }
             F_Cleared_TMP = false;
         }
