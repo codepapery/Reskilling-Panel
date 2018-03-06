@@ -223,8 +223,20 @@ namespace Reskilling_Panel
             if (e.Source is CheckBox cb)
             {
                 checkedContent = cb;
-                if (cb.IsChecked == false) stackFilter.Push(IndexToSkip);
-                else stackFilter.Pop();
+                if (cb.IsChecked == false)
+                {
+                    stackFilter.Push(IndexToSkip);
+                    ContentOfFilter contentOfFilter = new ContentOfFilter { Text = cb.Content.ToString() };
+                    int idx = Worker.OriginalInputFilter[IndexToSkip].IndexOf(contentOfFilter);
+                    if (idx != -1) Worker.OriginalInputFilter[IndexToSkip][idx].IsSelected = false;
+                }
+                else
+                {
+                    stackFilter.Pop();
+                    ContentOfFilter contentOfFilter = new ContentOfFilter { Text = cb.Content.ToString(), IsSelected = false };
+                    int idx = Worker.OriginalInputFilter[IndexToSkip].IndexOf(contentOfFilter);
+                    if (idx != -1) Worker.OriginalInputFilter[IndexToSkip][idx].IsSelected = true;
+                }
             }
             ApplyNewFilter();
         }
@@ -540,64 +552,64 @@ namespace Reskilling_Panel
                 switch (i)
                 {
                     case 0:
-                        count = Worker.FilterMask_Online.Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
                         break;
                     case 1:
-                        count = Worker.FilterMask_009_MRF_Siberia.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[0]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[0]);
                         break;
                     case 2:
-                        count = Worker.FilterMask_09_MRF_Siberia.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[1]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[1]);
                         break;
                     case 3:
-                        count = Worker.FilterMask_009_MRF_Ural.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[2]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[2]);
                         break;
                     case 4:
-                        count = Worker.FilterMask_09_MRF_Ural.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[3]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[3]);
                         break;
                     case 5:
-                        count = Worker.FilterMask_009_MRF_Volga.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[4]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[4]);
                         break;
                     case 6:
-                        count = Worker.FilterMask_09_MRF_Volga.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[5]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[5]);
                         break;
                     case 7:
-                        count = Worker.FilterMask_009_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[6]);
                         break;
                     case 8:
-                        count = Worker.FilterMask_09_MRF_Centr.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[7]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[7]);
                         break;
                     case 9:
-                        count = Worker.FilterMask_009_MRF_SZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[8]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[8]);
                         break;
                     case 10:
-                        count = Worker.FilterMask_09_MRF_SZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[9]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[9]);
                         break;
                     case 11:
-                        count = Worker.FilterMask_009_MRF_DV.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[10]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[10]);
                         break;
                     case 12:
-                        count = Worker.FilterMask_09_MRF_DV.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[11]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[11]);
                         break;
                     case 13:
-                        count = Worker.FilterMask_TOPAZ.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[12]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[12]);
                         break;
                     case 14:
-                        count = Worker.FilterMask_009_MRF_South.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[13]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[13]);
                         break;
                     case 15:
-                        count = Worker.FilterMask_09_MRF_South.Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[14]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[14]);
                         break;
                     case 16:
-                        count = Worker.FilterMask_All09.Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[1].ToString());
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[1].ToString());
                         break;
                     case 17:
-                        count = Worker.FilterMask_All009.Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[0].ToString());
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[0].ToString());
                         break;
                     case 18:
-                        count = Worker.FilterMask_StartSchedule.Where(w => w.IsSelected).Count(w => w.Text == _wkr.StartSchedule);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.StartSchedule);
                         break;
                     case 19:
-                        count = Worker.FilterMask_EndSchedule.Where(w => w.IsSelected).Count(w => w.Text == _wkr.EndSchedule);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.EndSchedule);
                         break;
                 }
             }
