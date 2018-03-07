@@ -411,6 +411,7 @@ namespace Reskilling_Panel
             {
                 OriginalInputFilter.Clear();
                 int idx = 0;
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_Online);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Siberia);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Siberia);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Ural);
@@ -426,6 +427,10 @@ namespace Reskilling_Panel
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_TOPAZ);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_South);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_South);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_All09);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_All009);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_StartSchedule);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_EndSchedule);
             }
             F_Cleared_TMP = false;
         }
