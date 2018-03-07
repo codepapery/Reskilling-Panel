@@ -343,66 +343,67 @@ namespace Reskilling_Panel
             for (int k = 0; k < 20; k++)
             {
                 if (k == indexToSkip) continue;
-                switch (k)
+                Filters filter = (Filters)k;
+                switch (filter)
                 {
-                    case 0:
+                    case Filters.ckOnline:
                         FilterMask_Online.AddNewRange(tmpFilterMask_Online);
                         break;
-                    case 1:
+                    case Filters.ckSiberia009:
                         FilterMask_009_MRF_Siberia.AddNewRange(tmpFilterMask_009_MRF_Siberia);
                         break;
-                    case 2:
+                    case Filters.ckSiberia09:
                         FilterMask_09_MRF_Siberia.AddNewRange(tmpFilterMask_09_MRF_Siberia);
                         break;
-                    case 3:
+                    case Filters.ckUral009:
                         FilterMask_009_MRF_Ural.AddNewRange(tmpFilterMask_009_MRF_Ural);
                         break;
-                    case 4:
+                    case Filters.ckUral09:
                         FilterMask_09_MRF_Ural.AddNewRange(tmpFilterMask_09_MRF_Ural);
                         break;
-                    case 5:
+                    case Filters.ckVolga009:
                         FilterMask_009_MRF_Volga.AddNewRange(tmpFilterMask_009_MRF_Volga);
                         break;
-                    case 6:
+                    case Filters.ckVolga09:
                         FilterMask_09_MRF_Volga.AddNewRange(tmpFilterMask_09_MRF_Volga);
                         break;
-                    case 7:
+                    case Filters.ckCentr009:
                         FilterMask_009_MRF_Centr.AddNewRange(tmpFilterMask_009_MRF_Centr);
                         break;
-                    case 8:
+                    case Filters.ckCentr09:
                         FilterMask_09_MRF_Centr.AddNewRange(tmpFilterMask_09_MRF_Centr);
                         break;
-                    case 9:
+                    case Filters.ckSZ009:
                         FilterMask_009_MRF_SZ.AddNewRange(tmpFilterMask_009_MRF_SZ);
                         break;
-                    case 10:
+                    case Filters.ckSZ09:
                         FilterMask_09_MRF_SZ.AddNewRange(tmpFilterMask_09_MRF_SZ);
                         break;
-                    case 11:
+                    case Filters.ckDV009:
                         FilterMask_009_MRF_DV.AddNewRange(tmpFilterMask_009_MRF_DV);
                         break;
-                    case 12:
+                    case Filters.ckDV09:
                         FilterMask_09_MRF_DV.AddNewRange(tmpFilterMask_09_MRF_DV);
                         break;
-                    case 13:
+                    case Filters.ckTopaz:
                         FilterMask_TOPAZ.AddNewRange(tmpFilterMask_TOPAZ);
                         break;
-                    case 14:
+                    case Filters.ckSouth009:
                         FilterMask_009_MRF_South.AddNewRange(tmpFilterMask_009_MRF_South);
                         break;
-                    case 15:
+                    case Filters.ckSouth09:
                         FilterMask_09_MRF_South.AddNewRange(tmpFilterMask_09_MRF_South);
                         break;
-                    case 16:
+                    case Filters.ckAll09:
                         FilterMask_All09.AddNewRange(tmpFilterMask_All09);
                         break;
-                    case 17:
+                    case Filters.ckAll009:
                         FilterMask_All009.AddNewRange(tmpFilterMask_All009);
                         break;
-                    case 18:
+                    case Filters.ckStartSchedule:
                         FilterMask_StartSchedule.AddNewRange(tmpFilterMask_StartSchedule);
                         break;
-                    case 19:
+                    case Filters.ckEndSchedule:
                         FilterMask_EndSchedule.AddNewRange(tmpFilterMask_EndSchedule);
                         break;
                 }
@@ -412,21 +413,21 @@ namespace Reskilling_Panel
                 OriginalInputFilter.Clear();
                 int idx = 0;
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_Online);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Centr);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Centr);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_SZ);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_SZ);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Siberia);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Siberia);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Ural);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Ural);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Volga);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Volga);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_Centr);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_Centr);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_SZ);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_SZ);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_South);
+                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_South);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_DV);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_DV);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_TOPAZ);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_009_MRF_South);
-                OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_09_MRF_South);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_All09);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_All009);
                 OriginalInputFilter[idx++] = new List<ContentOfFilter>(FilterMask_StartSchedule);

@@ -65,6 +65,7 @@
     </ApplicationDefinition>
     <Compile Include="Converters.cs" />
     <Compile Include="ContentOfFilter.cs" />
+    <Compile Include="Common\Enumerators.cs" />
     <Compile Include="MainViewModel.cs" />
     <Compile Include="Common\ObservableRangeCollection.cs" />
     <Compile Include="SettingsWindow.xaml.cs">
