@@ -403,11 +403,7 @@ namespace Reskilling_Panel
                 }
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            DataView dataView = excelDataImport.dicDataTable[2][0].DefaultView;
-            DataColumn dataColumn = excelDataImport.dicDataTable[2][0].Columns[0];
-            dataView.Sort = dataColumn.Caption + " asc";
-            DataTable sortedDT = dataView.ToTable();
-            foreach (DataRow row in sortedDT.Rows) // 2 - AgentSkillFileName
+            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
             {
                 string _login = row[1].ToString();
                 if ( _login == "EnterpriseName" || _login == "") continue;
@@ -501,11 +497,7 @@ namespace Reskilling_Panel
                 }*/
 
             //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
-            dataView = excelDataImport.dicDataTable[3][0].DefaultView;
-            dataColumn = excelDataImport.dicDataTable[3][0].Columns[3];
-            dataView.Sort = dataColumn.Caption + " asc";
-            sortedDT = dataView.ToTable();
-            foreach (DataRow row in sortedDT.Rows) // 3 - AgTeam29FileName
+            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
