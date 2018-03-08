@@ -404,7 +404,8 @@ namespace Reskilling_Panel
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
             DataView dataView = excelDataImport.dicDataTable[2][0].DefaultView;
-            dataView.Sort = "F1 asc";
+            DataColumn dataColumn = excelDataImport.dicDataTable[2][0].Columns[0];
+            dataView.Sort = dataColumn.Caption + " asc";
             DataTable sortedDT = dataView.ToTable();
             foreach (DataRow row in sortedDT.Rows) // 2 - AgentSkillFileName
             {
@@ -501,7 +502,8 @@ namespace Reskilling_Panel
 
             //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
             dataView = excelDataImport.dicDataTable[3][0].DefaultView;
-            dataView.Sort = "F4 asc";
+            dataColumn = excelDataImport.dicDataTable[3][0].Columns[3];
+            dataView.Sort = dataColumn.Caption + " asc";
             sortedDT = dataView.ToTable();
             foreach (DataRow row in sortedDT.Rows) // 3 - AgTeam29FileName
             {
