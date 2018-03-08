@@ -239,8 +239,14 @@ namespace Reskilling_Panel
             };
             int i = direct.IndexOf(directname);
             if (i != -1) Directions[i] = "1";
-            if (i == 0 || i == 2 || i == 4 || i == 6 || i == 8 || i == 10 || i == 13) CountAllDirections[0]++;
-            if (i == 1 || i == 3 || i == 5 || i == 7 || i == 9 || i == 11 || i == 14) CountAllDirections[1]++;
+            if (i == DirectionsEnum.Siberia009 || i == DirectionsEnum.Ural009 || 
+                i == DirectionsEnum.Volga009 || i == DirectionsEnum.Centr009 || 
+                i == DirectionsEnum.SZ009 || i == DirectionsEnum.DV009 || 
+                i == DirectionsEnum.South009) CountAllDirections[0]++;
+            if (i == DirectionsEnum.Siberia09 || i == DirectionsEnum.Ural09 || 
+                i == DirectionsEnum.Volga09 || i == DirectionsEnum.Centr09 || 
+                i == DirectionsEnum.SZ09 || i == DirectionsEnum.DV09 || 
+                i == DirectionsEnum.South09) CountAllDirections[1]++;
         }
 
         public void RefillingContentForFilter(int indexToSkip)
@@ -252,85 +258,86 @@ namespace Reskilling_Panel
                     if (Directions[k] == "1" && !FreezeNumberWorker) NumberWorkerPerDirection[k]++;
                 if (k == indexToSkip) continue;
                 ContentOfFilter ForFilter;
-                switch (k)
+                Filters filter = (Filters)k;
+                switch (filter)
                 {
-                    case 0:
+                    case Filters.ckOnline:
                         string Status = IsOnline == true ? "Online" : "Offline";
                         tmpFilterMask_Online.Add(new ContentOfFilter() { Text = Status });
                         break;
-                    case 1:
-                        ForFilter = new ContentOfFilter() { Text = Directions[0] };
+                    case Filters.ckSiberia009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Siberia009] };
                         tmpFilterMask_009_MRF_Siberia.Add(ForFilter);
                         break;
-                    case 2:
-                        ForFilter = new ContentOfFilter() { Text = Directions[1] };
+                    case Filters.ckSiberia09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Siberia09] };
                         tmpFilterMask_09_MRF_Siberia.Add(ForFilter);
                         break;
-                    case 3:
-                        ForFilter = new ContentOfFilter() { Text = Directions[2] };
+                    case Filters.ckUral009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Ural009] };
                         tmpFilterMask_009_MRF_Ural.Add(ForFilter);
                         break;
-                    case 4:
-                        ForFilter = new ContentOfFilter() { Text = Directions[3] };
+                    case Filters.ckUral09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Ural09] };
                         tmpFilterMask_09_MRF_Ural.Add(ForFilter);
                         break;
-                    case 5:
-                        ForFilter = new ContentOfFilter() { Text = Directions[4] };
+                    case Filters.ckVolga009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Volga009] };
                         tmpFilterMask_009_MRF_Volga.Add(ForFilter);
                         break;
-                    case 6:
-                        ForFilter = new ContentOfFilter() { Text = Directions[5] };
+                    case Filters.ckVolga09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Volga09] };
                         tmpFilterMask_09_MRF_Volga.Add(ForFilter);
                         break;
-                    case 7:
-                        ForFilter = new ContentOfFilter() { Text = Directions[6] };
+                    case Filters.ckCentr009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Centr009] };
                         tmpFilterMask_009_MRF_Centr.Add(ForFilter);
                         break;
-                    case 8:
-                        ForFilter = new ContentOfFilter() { Text = Directions[7] };
+                    case Filters.ckCentr09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Centr09] };
                         tmpFilterMask_09_MRF_Centr.Add(ForFilter);
                         break;
-                    case 9:
-                        ForFilter = new ContentOfFilter() { Text = Directions[8] };
+                    case Filters.ckSZ009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.SZ009] };
                         tmpFilterMask_009_MRF_SZ.Add(ForFilter);
                         break;
-                    case 10:
-                        ForFilter = new ContentOfFilter() { Text = Directions[9] };
+                    case Filters.ckSZ09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.SZ09] };
                         tmpFilterMask_09_MRF_SZ.Add(ForFilter);
                         break;
-                    case 11:
-                        ForFilter = new ContentOfFilter() { Text = Directions[10] };
+                    case Filters.ckDV009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.DV009] };
                         tmpFilterMask_009_MRF_DV.Add(ForFilter);
                         break;
-                    case 12:
-                        ForFilter = new ContentOfFilter() { Text = Directions[11] };
+                    case Filters.ckDV09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.DV09] };
                         tmpFilterMask_09_MRF_DV.Add(ForFilter);
                         break;
-                    case 13:
-                        ForFilter = new ContentOfFilter() { Text = Directions[12] };
+                    case Filters.ckTopaz:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.Topaz] };
                         tmpFilterMask_TOPAZ.Add(ForFilter);
                         break;
-                    case 14:
-                        ForFilter = new ContentOfFilter() { Text = Directions[13] };
+                    case Filters.ckSouth009:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.South009] };
                         tmpFilterMask_009_MRF_South.Add(ForFilter);
                         break;
-                    case 15:
-                        ForFilter = new ContentOfFilter() { Text = Directions[14] };
+                    case Filters.ckSouth09:
+                        ForFilter = new ContentOfFilter() { Text = Directions[DirectionsEnum.South09] };
                         tmpFilterMask_09_MRF_South.Add(ForFilter);
                         break;
-                    case 16:
+                    case Filters.ckAll09:
                         ForFilter = new ContentOfFilter() { Text = CountAllDirections[1].ToString() };
                         tmpFilterMask_All09.Add(ForFilter);
                         break;
-                    case 17:
+                    case Filters.ckAll009:
                         ForFilter = new ContentOfFilter() { Text = CountAllDirections[0].ToString() };
                         tmpFilterMask_All009.Add(ForFilter);
                         break;
-                    case 18:
+                    case Filters.ckStartSchedule:
                         ForFilter = new ContentOfFilter() { Text = StartSchedule };
                         tmpFilterMask_StartSchedule.Add(ForFilter);
                         break;
-                    case 19:
+                    case Filters.ckEndSchedule:
                         ForFilter = new ContentOfFilter() { Text = EndSchedule };
                         tmpFilterMask_EndSchedule.Add(ForFilter);
                         break;

@@ -141,49 +141,49 @@ namespace Reskilling_Panel
             switch (filter)
             {
                 case Filters.ckCentr009:
-                    SelectedWorker.ChangeContentInDirections(Directions.Centr009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr009);
                     break;
                 case Filters.ckCentr09:
-                    SelectedWorker.ChangeContentInDirections(Directions.Centr09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr09);
                     break;
                 case Filters.ckSZ009:
-                    SelectedWorker.ChangeContentInDirections(Directions.SZ009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ009);
                     break;
                 case Filters.ckSZ09:
-                    SelectedWorker.ChangeContentInDirections(Directions.SZ09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ09);
                     break;
                 case Filters.ckSiberia009:
-                    SelectedWorker.ChangeContentInDirections(Directions.Siberia009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia009);
                     break;
                 case Filters.ckSiberia09:
-                    SelectedWorker.ChangeContentInDirections(Directions.Siberia09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia09);
                     break;
                 case Filters.ckUral009:
-                    SelectedWorker.ChangeContentInDirections(Directions.Ural009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural009);
                     break;
                 case Filters.ckUral09:
-                    SelectedWorker.ChangeContentInDirections(Directions.Ural09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural09);
                     break;
                 case Filters.ckVolga009:
-                    SelectedWorker.ChangeContentInDirections(Directions.Volga009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga009);
                     break;
                 case Filters.ckVolga09:
-                    SelectedWorker.ChangeContentInDirections(Directions.Volga09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga09);
                     break;
                 case Filters.ckSouth009:
-                    SelectedWorker.ChangeContentInDirections(Directions.South009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.South009);
                     break;
                 case Filters.ckSouth09:
-                    SelectedWorker.ChangeContentInDirections(Directions.South09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.South09);
                     break;
                 case Filters.ckDV009:
-                    SelectedWorker.ChangeContentInDirections(Directions.DV009);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV009);
                     break;
                 case Filters.ckDV09:
-                    SelectedWorker.ChangeContentInDirections(Directions.DV09);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV09);
                     break;
                 case Filters.ckTopaz:
-                    SelectedWorker.ChangeContentInDirections(Directions.Topaz);
+                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Topaz);
                     break;
             }
         }
@@ -534,49 +534,49 @@ namespace Reskilling_Panel
                         count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
                         break;
                     case Filters.ckCentr009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Centr009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Centr009]);
                         break;
                     case Filters.ckCentr09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Centr09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Centr09]);
                         break;
                     case Filters.ckSZ009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.SZ009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.SZ009]);
                         break;
                     case Filters.ckSZ09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.SZ09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.SZ09]);
                         break;
                     case Filters.ckSiberia009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Siberia009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Siberia009]);
                         break;
                     case Filters.ckSiberia09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Siberia09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Siberia09]);
                         break;
                     case Filters.ckUral009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Ural009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Ural009]);
                         break;
                     case Filters.ckUral09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Ural09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Ural09]);
                         break;
                     case Filters.ckVolga009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Volga009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Volga009]);
                         break;
                     case Filters.ckVolga09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Volga09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Volga09]);
                         break;
                     case Filters.ckSouth009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.South009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.South009]);
                         break;
                     case Filters.ckSouth09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.South09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.South09]);
                         break;
                     case Filters.ckDV009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.DV009]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.DV009]);
                         break;
                     case Filters.ckDV09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.DV09]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.DV09]);
                         break;
                     case Filters.ckTopaz:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[Directions.Topaz]);
+                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Topaz]);
                         break;
                     case Filters.ckAll09:
                         count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[1].ToString());

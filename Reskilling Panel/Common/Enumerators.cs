@@ -24,7 +24,7 @@
         ckEndSchedule
     }
 
-    public static class Directions
+    public static class DirectionsEnum
     {
         public static readonly int Siberia009 = 0;
         public static readonly int Siberia09 = 1;
