@@ -309,13 +309,27 @@ namespace Reskilling_Panel
                         AllWorkers.Add(new Worker(_login, _workerInfo));
                         idx = AllWorkers.Count - 1;
                         int offset = schema.IndexOf('-');
-                        TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
+                        if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
+                        {
+                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
+                                $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                            lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                            lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                            return;
+                        }
                         AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
                         string end = schema.Substring(offset + 1).TrimEnd(',', '.');
                         if (end == "24:00") AllWorkers[idx].EndSchedule = end;
                         else
                         {
-                            timeSpan = TimeSpan.Parse(end);
+                            if (!TimeSpan.TryParse(end, out timeSpan))
+                            {
+                                lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
+                                    $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                                return;
+                            }
                             AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
                         }
                     }
@@ -443,58 +457,31 @@ namespace Reskilling_Panel
                         idx = AllWorkers.Count - 1;
                     }
                     int offset = schema.IndexOf('-');
-                    TimeSpan timeSpan = TimeSpan.Parse(schema.Substring(0, offset));
+                    if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
+                    {
+                        lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
+                            $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                        return;
+                    }
                     AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
                     string end = schema.Substring(offset + 1).TrimEnd(',', '.');
                     if (end == "24:00") AllWorkers[idx].EndSchedule = end;
                     else
                     {
-                        timeSpan = TimeSpan.Parse(end);
+                        if (!TimeSpan.TryParse(end, out timeSpan))
+                        {
+                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
+                                $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                            lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
+                            lefttxtblock.Background = new SolidColorBrush(Colors.Red);
+                            return;
+                        }
                         AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
                     }
                 }
             }
-                /*_fullName = row[4].ToString();
-                if (_fullName.EndsWith("."))
-                {
-                    _fullName = _fullName.TrimEnd('.');
-                    idx = AllWorkers.FindIndex(x => x.FullName == _fullName);
-                    if (idx != -1)
-                    {
-                        schema = row[offsetday].ToString();
-                        if (schema.IndexOf(':') != -1)
-                        {
-                            int offset = schema.IndexOf('-');
-                            string startScheduleNew = schema.Substring(0, offset);
-                            TimeSpan startNew = TimeSpan.Parse(startScheduleNew);
-                            string endScheduleNew = schema.Substring(offset + 1).TrimEnd(',');
-                            TimeSpan endNew = TimeSpan.Parse(endScheduleNew);
-                            string startScheduleOld = AllWorkers[idx].StartSchedule;
-                            if (startScheduleOld == "NULL") startScheduleOld = "23:59";
-                            TimeSpan startOld = TimeSpan.Parse(startScheduleOld);
-                            string endScheduleOld = AllWorkers[idx].EndSchedule;
-                            if (endScheduleOld == "NULL") endScheduleOld = "0:01";
-                            TimeSpan endOld = TimeSpan.Parse(endScheduleOld);
-                            if (startNew.TotalSeconds < startOld.TotalSeconds)
-                                AllWorkers[idx].StartSchedule = startScheduleNew;
-                            if (endNew.TotalSeconds > endOld.TotalSeconds)
-                                AllWorkers[idx].EndSchedule = endScheduleNew;
-                            continue;
-                        }
-                    }
-                }
-                try
-                {
-                    schema = row[offsetday].ToString();
-                    if (schema.IndexOf(':') != -1)
-                    {
-                       
-                    }
-                }
-                catch (IndexOutOfRangeException)
-                {
-                    lefttxtblock.Text = $"Ошибка! Нет данных за {DateTime.Today.ToShortDateString()}";
-                }*/
 
             //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
             foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
