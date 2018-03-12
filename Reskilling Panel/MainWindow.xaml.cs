@@ -19,7 +19,7 @@ namespace Reskilling_Panel
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
         private MainViewModel mainViewModel;
-        private TextBox TBDirectionsCount = null;
+        private TextBox TBDirectionEdit = null;
         private Label SaveLabel = null;
         private Workers _workers;
         private CollectionViewSource cvsWrk;
@@ -586,24 +586,24 @@ namespace Reskilling_Panel
         {
             Label label = e.Source as Label;
             if (label != null)
-                if (TBDirectionsCount == null)
+                if (TBDirectionEdit == null)
                 {
                     object RowPos = label.GetValue(Grid.RowProperty);
                     object ColPos = label.GetValue(Grid.ColumnProperty);
                     SaveLabel = label;
                     idxRowChanged = (int)RowPos - 1;
                     idxColumnChanged = (int)ColPos;
-                    TBDirectionsCount = new TextBox();
-                    TBDirectionsCount.Margin = new Thickness(5, 5, 5, 5);
-                    TBDirectionsCount.VerticalContentAlignment = VerticalAlignment.Center;
-                    TBDirectionsCount.Name = "TBLabel";
-                    TBDirectionsCount.KeyUp += TextBox_KeyUp;
-                    TBDirectionsCount.PreviewTextInput += TextValidation;
-                    Grid4Label.Children.Add(TBDirectionsCount);
-                    Grid4Label.RegisterName(TBDirectionsCount.Name, TBDirectionsCount);
-                    TBDirectionsCount.SetValue(Grid.RowProperty, RowPos);
-                    TBDirectionsCount.SetValue(Grid.ColumnProperty, ColPos);
-                    TBDirectionsCount.Focus();
+                    TBDirectionEdit = new TextBox();
+                    TBDirectionEdit.Margin = new Thickness(5, 5, 5, 5);
+                    TBDirectionEdit.VerticalContentAlignment = VerticalAlignment.Center;
+                    TBDirectionEdit.Name = "TBLabel";
+                    TBDirectionEdit.KeyUp += TextBox_KeyUp;
+                    TBDirectionEdit.PreviewTextInput += TextValidation;
+                    Grid4Label.Children.Add(TBDirectionEdit);
+                    Grid4Label.RegisterName(TBDirectionEdit.Name, TBDirectionEdit);
+                    TBDirectionEdit.SetValue(Grid.RowProperty, RowPos);
+                    TBDirectionEdit.SetValue(Grid.ColumnProperty, ColPos);
+                    TBDirectionEdit.Focus();
                 }
         }
 
@@ -628,9 +628,9 @@ namespace Reskilling_Panel
                             if (idxColumnChanged == 2) mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
                             if (idxColumnChanged == 3) mainViewModel.settingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
                         }
-                        Grid4Label.UnregisterName(TBDirectionsCount.Name);
-                        Grid4Label.Children.Remove(TBDirectionsCount);
-                        TBDirectionsCount = null;
+                        Grid4Label.UnregisterName(TBDirectionEdit.Name);
+                        Grid4Label.Children.Remove(TBDirectionEdit);
+                        TBDirectionEdit = null;
                         if(SaveLabel.Name == "LSiberia09")
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;

@@ -66,11 +66,13 @@
     <Compile Include="Converters.cs" />
     <Compile Include="ContentOfFilter.cs" />
     <Compile Include="Common\Enumerators.cs" />
+    <Compile Include="EventArguments.cs" />
     <Compile Include="MainViewModel.cs" />
     <Compile Include="Common\ObservableRangeCollection.cs" />
     <Compile Include="SettingsWindow.xaml.cs">
       <DependentUpon>SettingsWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CreateListOfWorkers.cs" />
     <Compile Include="Worker.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
