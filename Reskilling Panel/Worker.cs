@@ -138,7 +138,7 @@ namespace Reskilling_Panel
 
         static Worker()
         {
-            FreezeNumberWorker = true;
+            FreezeNumberWorker = false;
             FilterMask_Online = new ObservableRangeCollection<ContentOfFilter>();
             FilterMask_All009 = new ObservableRangeCollection<ContentOfFilter>();
             FilterMask_All09 = new ObservableRangeCollection<ContentOfFilter>();

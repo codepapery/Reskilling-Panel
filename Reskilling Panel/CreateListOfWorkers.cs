@@ -71,7 +71,7 @@ namespace Reskilling_Panel
                     }
                 }
                 if (CreateListOfWorkersForToday() && CreateListOfWorkersForTomorrow())
-                    ImportDataComplete?.Invoke(this, new ImportDataEventArgs("Import data successful."));
+                    ImportDataComplete?.Invoke(this, new ImportDataEventArgs("Данные успешно импортированы."));
             }
         }
 

@@ -8,7 +8,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace Reskilling_Panel
@@ -42,12 +41,12 @@ namespace Reskilling_Panel
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             cvsWrk.Filter += CvsWrk_Filter;
             stackFilter = new Stack<int>();
-            menuItemUpdateData.IsEnabled = false;
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
 
             createListOfWorkers = new CreateListOfWorkers();
             createListOfWorkers.ImportDataError += mainViewModel.OnImportDataError;
+            createListOfWorkers.ImportDataComplete += mainViewModel.OnImportDataComplete;
 
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
@@ -59,72 +58,64 @@ namespace Reskilling_Panel
             dtimer.Tick += new EventHandler(DispatcherTimer_Tick);
             dtimer.Interval = new TimeSpan(0, 0, 10);
             dtimer.Start();
+            _workers.CollectionChanged += (sender, e) =>
+            {
+                checkedContent = null;
+                mainViewModel.EnableUpdateMenuItem = true;
+                stackFilter.Clear();
+                Worker.RefillingContentForFilterComplete(-1);
+            };
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
-            if (((MenuItem)sender).Header.ToString() == "Настройки")
+            string headerMenuItem = ((MenuItem)sender).Header.ToString();
+            switch (headerMenuItem)
             {
-                SettingsWindow wSettings = new SettingsWindow(mainViewModel.SettingsAppView);
-                wSettings.ShowDialog();
-                if (wSettings.DialogResult == true)
-                {
-                    mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
-                    mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
-                }
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Выход")
-                Application.Current.Shutdown();
-
-            if (((MenuItem)sender).Header.ToString() == "О программе")
-                MessageBox.Show("Панель рескиллинга для 09/009.\nАвтор: Маторыкин С.А.", "О программе");
-
-            if (((MenuItem)sender).Header.ToString() == "Извлечь данные")
-            {
-                SelectedDate = DateTime.Now;
-                LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "На сегодня")
-            {
-                //lefttxtblock.Text = "";
-                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
-                SelectedDate = DateTime.Now;
-                LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                //WorkerForToday();
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "На завтра")
-            {
-                //lefttxtblock.Text = "";
-                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
-                SelectedDate = DateTime.Now.AddDays(1);
-                LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
-                //WorkerForTomorrow();
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Обновить данные")
-            {
-                //lefttxtblock.Text = "";
-                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
-                //if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString()) WorkerForToday();
-                //else WorkerForTomorrow();
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Применить повторно")
-            {
-                ApplyNewFilter();
-            }
-
-            if (((MenuItem)sender).Header.ToString() == "Сбросить")
-            {
-                stackFilter.Clear();
-                ApplyNewFilter();
+                case "Настройки":
+                    SettingsWindow wSettings = new SettingsWindow(mainViewModel.SettingsAppView);
+                    wSettings.ShowDialog();
+                    if (wSettings.DialogResult == true)
+                    {
+                        mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
+                        mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
+                    }
+                    break;
+                case "Выход":
+                    Application.Current.Shutdown();
+                    break;
+                case "О программе":
+                    MessageBox.Show("Панель рескиллинга для 09/009.\nАвтор: Маторыкин С.А.", "О программе");
+                    break;
+                case "Извлечь данные":
+                    SelectedDate = DateTime.Now;
+                    LSelectedDate.Content = DateTime.Now.ToShortDateString();
+                    createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
+                    break;
+                case "На сегодня":
+                    SelectedDate = DateTime.Now;
+                    LSelectedDate.Content = DateTime.Now.ToShortDateString();
+                    _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingToday);
+                    break;
+                case "На завтра":
+                    SelectedDate = DateTime.Now.AddDays(1);
+                    LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
+                    _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingTomorrow);
+                    break;
+                case "Обновить данные":
+                    createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
+                    if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString())
+                        _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingToday);
+                    else
+                        _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingTomorrow);
+                    break;
+                case "Применить повторно":
+                    ApplyNewFilter();
+                    break;
+                case "Сбросить":
+                    stackFilter.Clear();
+                    ApplyNewFilter();
+                    break;
             }
         }
 

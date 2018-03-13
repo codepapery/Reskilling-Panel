@@ -129,11 +129,11 @@
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
             <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
             <MenuItem Header="Извлечь данные" Height="25" Click="MenuItem_Click"/>
-            <MenuItem Header="Показать сотрудников" Height="25">
+            <MenuItem Header="Показать сотрудников" Height="25" IsEnabled="{Binding EnableShowWorkersMenuItem}">
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
-            <MenuItem x:Name="menuItemUpdateData" Header="Обновить данные" Height="25" Click="MenuItem_Click">
+            <MenuItem Header="Обновить данные" IsEnabled="{Binding EnableUpdateMenuItem}" Height="25" Click="MenuItem_Click">
             </MenuItem>
             <MenuItem Header="Настройки фильтра" Height="25">
                 <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>

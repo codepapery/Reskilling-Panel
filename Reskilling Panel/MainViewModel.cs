@@ -159,7 +159,27 @@ namespace Reskilling_Panel
     {
         private SettingsAppView _settingsAppView;
         private string _implementationStatus;
+        private bool _enableShowWorkersMenuItem;
+        private bool _enableUpdateMenuItem;
 
+        public bool EnableUpdateMenuItem
+        {
+            get { return _enableUpdateMenuItem; }
+            set
+            {
+                _enableUpdateMenuItem = value;
+                NotifyPropertyChanged();
+            }
+        }
+        public bool EnableShowWorkersMenuItem
+        {
+            get { return _enableShowWorkersMenuItem; }
+            set
+            {
+                _enableShowWorkersMenuItem = value;
+                NotifyPropertyChanged();
+            }
+        }
         public string ImplementationStatus
         {
             get { return _implementationStatus; }
@@ -198,6 +218,13 @@ namespace Reskilling_Panel
         public void OnImportDataError(object sender, ImportDataEventArgs e)
         {
             ImplementationStatus = e.Message;
+            EnableShowWorkersMenuItem = false;
+        }
+
+        public void OnImportDataComplete(object sender, ImportDataEventArgs e)
+        {
+            ImplementationStatus = e.Message;
+            EnableShowWorkersMenuItem = true;
         }
     }
 }
