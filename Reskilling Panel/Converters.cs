@@ -64,4 +64,39 @@ namespace Reskilling_Panel
             throw new NotImplementedException();
         }
     }
+
+    public class ColorByTypeMessageConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType,
+            object parameter, CultureInfo culture)
+        {
+            string type = parameter.ToString();
+            switch (type)
+            {
+                case "background":
+                    if(value == null) return new SolidColorBrush(Colors.White);
+                    else
+                    {
+                        string message = value.ToString();
+                        if (message.StartsWith("Ошибка")) return new SolidColorBrush(Colors.Red);
+                        else return new SolidColorBrush(Colors.White);
+                    }
+                case "foreground":
+                    if(value == null) return new SolidColorBrush(Colors.Black);
+                    else
+                    {
+                        string message = value.ToString();
+                        if (message.StartsWith("Ошибка")) return new SolidColorBrush(Colors.White);
+                        else return new SolidColorBrush(Colors.Black);
+                    }
+                default: throw new NotImplementedException("Converter parameter only background or foreground");
+            }
+        }
+
+        public object ConvertBack(object value, Type targetType,
+            object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

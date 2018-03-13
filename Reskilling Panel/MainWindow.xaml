@@ -12,6 +12,7 @@
         <local:MultiBindingConverter x:Key="MultiBindingConverter"/>
         <local:MultiBindingErrorConverter x:Key="MultiBindingErrorConverter"/>
         <local:ForegroundConverter x:Key="ForegroundConverter"/>
+        <local:ColorByTypeMessageConverter x:Key="ColorMessageConverter"/>
         <local:Workers x:Key="workers"/>
         <CollectionViewSource x:Key="cvsWorkers" Source="{StaticResource workers}"/>
         <CollectionViewSource Source="{Binding Path=(local:Worker.FilterMask_All009)}" x:Key="cvsFilterMaskAll009">
@@ -127,7 +128,8 @@
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
             <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
-            <MenuItem Header="Извлечь данные" Height="25">
+            <MenuItem Header="Извлечь данные" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="Показать сотрудников" Height="25">
                 <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
                 <MenuItem Header="На завтра" Click="MenuItem_Click"/>
             </MenuItem>
@@ -151,14 +153,16 @@
                     </Grid>
                 </ItemsPanelTemplate>
             </StatusBar.ItemsPanel>
-            <TextBlock x:Name="lefttxtblock"/>
+            <TextBlock Text="{Binding ImplementationStatus}" 
+                       Background="{Binding ImplementationStatus, Converter={StaticResource ColorMessageConverter}, ConverterParameter=background}" 
+                       Foreground="{Binding ImplementationStatus, Converter={StaticResource ColorMessageConverter}, ConverterParameter=foreground}"/>
             <StatusBarItem Grid.Column="1">
                 <TextBlock Text="{Binding TodayShortDate, StringFormat=Сегодня: {0}}" />
             </StatusBarItem>
         </StatusBar>
         <StackPanel DockPanel.Dock="Left">
             <GroupBox Header="Статистика" Margin="5,5,5,0">
-                <Grid x:Name="Grid4Label" ShowGridLines="True" DataContext="{Binding settingsAppView}">
+                <Grid x:Name="Grid4Label" ShowGridLines="True" DataContext="{Binding SettingsAppView}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition></ColumnDefinition>
                         <ColumnDefinition></ColumnDefinition>
@@ -423,7 +427,7 @@
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[13], Mode=TwoWay}" Grid.Column="3" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="Инфо панель" Height="136" Width="256" DataContext="{Binding settingsAppView}">
+            <GroupBox Header="Инфо панель" Height="136" Width="256" DataContext="{Binding SettingsAppView}">
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal">
                         <Label x:Name="LSelectedWorkers" Content="{Binding Source={StaticResource cvsWorkers}, Path=Count}"

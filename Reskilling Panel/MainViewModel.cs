@@ -129,7 +129,7 @@ namespace Reskilling_Panel
             return this.MemberwiseClone();
         }
 
-        public Dictionary<string, List<string>> ConvertStringToDic()
+        public Dictionary<string, List<string>> ConvertSettingsToDictionary()
         {
             Dictionary<string, List<string>> dictionary = new Dictionary<string, List<string>>
             {
@@ -158,8 +158,18 @@ namespace Reskilling_Panel
     public class MainViewModel : INotifyPropertyChanged
     {
         private SettingsAppView _settingsAppView;
+        private string _implementationStatus;
 
-        public SettingsAppView settingsAppView
+        public string ImplementationStatus
+        {
+            get { return _implementationStatus; }
+            set
+            {
+                _implementationStatus = value;
+                NotifyPropertyChanged();
+            }
+        }
+        public SettingsAppView SettingsAppView
         {
             get { return _settingsAppView; }
             set
@@ -168,7 +178,6 @@ namespace Reskilling_Panel
                 NotifyPropertyChanged();
             }
         }
-        
         public string TodayShortDate
         {
             get { return DateTime.Now.ToShortDateString(); }
@@ -178,15 +187,17 @@ namespace Reskilling_Panel
 
         public MainViewModel()
         {
-
-            settingsAppView = FileOperation.LoadingSetFile();
+            SettingsAppView = FileOperation.LoadingSetFile();
         }
 
         protected virtual void NotifyPropertyChanged([CallerMemberName] string propertyName = "")
         {
-            var handler = PropertyChanged;
-            if (handler != null)
-                handler(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public void OnImportDataError(object sender, ImportDataEventArgs e)
+        {
+            ImplementationStatus = e.Message;
         }
     }
 }

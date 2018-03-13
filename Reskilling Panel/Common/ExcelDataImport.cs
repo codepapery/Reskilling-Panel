@@ -11,7 +11,7 @@ namespace Reskilling_Panel
         private OleDbConnection cn;
         private DataTable tb;
         public string ErrorMessage;
-        public Dictionary<int, List<DataTable>> dicDataTable = new Dictionary<int, List<DataTable>>();
+        public Dictionary<int, List<DataTable>> ImportedTables = new Dictionary<int, List<DataTable>>();
 
         [HandleProcessCorruptedStateExceptions]
         public bool ImportDataTables(Dictionary<string, List<string>> dictionary)
@@ -74,11 +74,11 @@ namespace Reskilling_Panel
                         return false;
                     }
                     tb = ds.Tables[0];
-                    if (dicDataTable.ContainsKey(count))
-                        dicDataTable[count].Add(tb);
+                    if (ImportedTables.ContainsKey(count))
+                        ImportedTables[count].Add(tb);
                     else
                     {
-                        dicDataTable[count] = new List<DataTable>
+                        ImportedTables[count] = new List<DataTable>
                         {
                             tb
                         };

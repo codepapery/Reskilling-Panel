@@ -38,7 +38,7 @@ namespace Reskilling_Panel
             else
             {
                 //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
-                foreach (DataRow row in dataImport.dicDataTable[1][1].Rows)
+                foreach (DataRow row in dataImport.ImportedTables[1][1].Rows)
                 {
                     string _login = row[2].ToString();
                     if (!_login.StartsWith("09")) continue;
@@ -48,7 +48,7 @@ namespace Reskilling_Panel
                         if (dLoginFullName[_login].IndexOf(_fullName) != -1)
                         {
                             Clipboard.SetText(_fullName);
-                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Найдены дубликаты: {_login} и {_fullName}(скопирован в буфер обмена) " + "в {mainViewModel.settingsAppView.ST_LeaningList}."));
+                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Найдены дубликаты: {_login} и {_fullName}(скопирован в буфер обмена) в файле с обучением."));
                             return;
                         }
                         else
@@ -78,7 +78,7 @@ namespace Reskilling_Panel
         private bool CreateListOfWorkersForToday()
         {
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            foreach (DataRow row in dataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            foreach (DataRow row in dataImport.ImportedTables[2][0].Rows) // 2 - AgentSkillFileName
             {
                 string _login = row[1].ToString();
                 if (_login == "EnterpriseName" || _login == "") continue;
@@ -94,7 +94,7 @@ namespace Reskilling_Panel
                 }
             }
             //Заполняем время смены согласно графику и добавляем тех, кто еще будет работать сегодня
-            foreach (DataRow row in dataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            foreach (DataRow row in dataImport.ImportedTables[0][0].Rows)  // 0 - ScheduleFileName
             {
                 int offsetday = 5 + DateTime.Now.Day;
                 string _fullName = row[4].ToString().TrimEnd('.');
@@ -120,8 +120,7 @@ namespace Reskilling_Panel
                     int offset = schema.IndexOf('-');
                     if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
                     {
-                        ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная дата для {_fullName}." +" Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                            "{mainViewModel.settingsAppView.ScheduleNameContentList} за {SelectedDate.ToShortDateString()}"));
+                        ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная смена за {DateTime.Now.ToShortDateString()} для {_fullName} в файле с графиком."));
                         return false;
                     }
                     WorkersWhoAreWorkingToday[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
@@ -131,8 +130,7 @@ namespace Reskilling_Panel
                     {
                         if (!TimeSpan.TryParse(end, out timeSpan))
                         {
-                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная дата для {_fullName}." + " Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                "{mainViewModel.settingsAppView.ScheduleNameContentList} за {SelectedDate.ToShortDateString()}"));
+                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная смена за {DateTime.Now.ToShortDateString()} для {_fullName} в файле с графиком."));
                             return false;
                         }
                         WorkersWhoAreWorkingToday[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
@@ -141,7 +139,7 @@ namespace Reskilling_Panel
             }
 
             //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
-            foreach (DataRow row in dataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            foreach (DataRow row in dataImport.ImportedTables[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = WorkersWhoAreWorkingToday.FindIndex(x => x.AgentName == row[2].ToString());
@@ -157,7 +155,7 @@ namespace Reskilling_Panel
         private bool CreateListOfWorkersForTomorrow()
         {
             //Заполняем время смены согласно графику и добавляем тех, кто еще будет работать сегодня
-            foreach (DataRow row in dataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
+            foreach (DataRow row in dataImport.ImportedTables[0][0].Rows)  // 0 - ScheduleFileName
             {
                 int offsetday = 5 + DateTime.Now.AddDays(1).Day;
                 string _fullName = row[4].ToString().TrimEnd('.');
@@ -182,8 +180,7 @@ namespace Reskilling_Panel
                         int offset = schema.IndexOf('-');
                         if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
                         {
-                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная дата для {_fullName}." + " Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                "{mainViewModel.settingsAppView.ScheduleNameContentList} за {SelectedDate.ToShortDateString()}"));
+                            ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная смена за {DateTime.Now.AddDays(1).ToShortDateString()} для {_fullName} в файле с графиком."));
                             return false;
                         }
                         WorkersWhoAreWorkingTomorrow[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
@@ -193,8 +190,7 @@ namespace Reskilling_Panel
                         {
                             if (!TimeSpan.TryParse(end, out timeSpan))
                             {
-                                ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная дата для {_fullName}." + " Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                    "{mainViewModel.settingsAppView.ScheduleNameContentList} за {SelectedDate.ToShortDateString()}"));
+                                ImportDataError?.Invoke(this, new ImportDataEventArgs($"Ошибка! Некорректная смена за {DateTime.Now.AddDays(1).ToShortDateString()} для {_fullName} в файле с графиком."));
                                 return false;
                             }
                             WorkersWhoAreWorkingTomorrow[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
@@ -203,7 +199,7 @@ namespace Reskilling_Panel
                 }
             }
             //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            foreach (DataRow row in dataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
+            foreach (DataRow row in dataImport.ImportedTables[2][0].Rows) // 2 - AgentSkillFileName
             {
                 if (row[1].ToString() == "EnterpriseName" || row[1].ToString() == "") continue;
                 int idx = WorkersWhoAreWorkingTomorrow.FindIndex(x => x.AgentName == row[1].ToString());
@@ -214,7 +210,7 @@ namespace Reskilling_Panel
                 }
             }
             //Формируем список: Логин - Направления
-            foreach (DataRow row in dataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
+            foreach (DataRow row in dataImport.ImportedTables[3][0].Rows) // 3 - AgTeam29FileName
             {
                 if (!row[2].ToString().StartsWith("09")) continue;
                 int idx = WorkersWhoAreWorkingTomorrow.FindIndex(x => x.AgentName == row[2].ToString());

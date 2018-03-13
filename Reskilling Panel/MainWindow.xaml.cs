@@ -19,6 +19,7 @@ namespace Reskilling_Panel
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
         private MainViewModel mainViewModel;
+        private CreateListOfWorkers createListOfWorkers;
         private TextBox TBDirectionEdit = null;
         private Label SaveLabel = null;
         private Workers _workers;
@@ -45,9 +46,12 @@ namespace Reskilling_Panel
             mainViewModel = new MainViewModel();
             this.DataContext = mainViewModel;
 
+            createListOfWorkers = new CreateListOfWorkers();
+            createListOfWorkers.ImportDataError += mainViewModel.OnImportDataError;
+
             
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
 
@@ -61,14 +65,14 @@ namespace Reskilling_Panel
         {
             if (((MenuItem)sender).Header.ToString() == "Настройки")
             {
-                SettingsWindow wSettings = new SettingsWindow(mainViewModel.settingsAppView);
+                SettingsWindow wSettings = new SettingsWindow(mainViewModel.SettingsAppView);
                 wSettings.ShowDialog();
                 if (wSettings.DialogResult == true)
                 {
-                    mainViewModel.settingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
-                    lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.settingsAppView);
-                    lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                    lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                    mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
+                    //lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
+                    //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                    //lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 }
             }
 
@@ -78,33 +82,40 @@ namespace Reskilling_Panel
             if (((MenuItem)sender).Header.ToString() == "О программе")
                 MessageBox.Show("Панель рескиллинга для 09/009.\nАвтор: Маторыкин С.А.", "О программе");
 
-            if (((MenuItem)sender).Header.ToString() == "На сегодня")
+            if (((MenuItem)sender).Header.ToString() == "Извлечь данные")
             {
-                lefttxtblock.Text = "";
-                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now;
                 LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                WorkerForToday();
+                createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
+            }
+
+            if (((MenuItem)sender).Header.ToString() == "На сегодня")
+            {
+                //lefttxtblock.Text = "";
+                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                SelectedDate = DateTime.Now;
+                LSelectedDate.Content = DateTime.Now.ToShortDateString();
+                //WorkerForToday();
             }
 
             if (((MenuItem)sender).Header.ToString() == "На завтра")
             {
-                lefttxtblock.Text = "";
-                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                //lefttxtblock.Text = "";
+                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
                 SelectedDate = DateTime.Now.AddDays(1);
                 LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
-                WorkerForTomorrow();
+                //WorkerForTomorrow();
             }
 
             if (((MenuItem)sender).Header.ToString() == "Обновить данные")
             {
-                lefttxtblock.Text = "";
-                lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                lefttxtblock.Background = new SolidColorBrush(Colors.White);
-                if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString()) WorkerForToday();
-                else WorkerForTomorrow();
+                //lefttxtblock.Text = "";
+                //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                //lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                //if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString()) WorkerForToday();
+                //else WorkerForTomorrow();
             }
 
             if (((MenuItem)sender).Header.ToString() == "Применить повторно")
@@ -135,7 +146,7 @@ namespace Reskilling_Panel
             if (SelectedWorker.AgentName != "NULL")
             {
                 Clipboard.SetText(SelectedWorker.AgentName);
-                lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                //lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
             }
             Filters filter = (Filters)index;
             switch (filter)
@@ -190,8 +201,8 @@ namespace Reskilling_Panel
 
         private void DispatcherTimer_Tick(object sender, EventArgs e)
         {
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.settingsAppView.AgentSkillFileName);
+            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
+            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
@@ -234,9 +245,9 @@ namespace Reskilling_Panel
             if (cmb != null) cmb.Text = null;
         }
 
-        private void WorkerForTomorrow()
+        /*private void WorkerForTomorrow()
         {
-            Dictionary<string, List<string>> dic = mainViewModel.settingsAppView.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.SettingsAppView.ConvertSettingsToDictionary();
             ExcelDataImport excelDataImport = new ExcelDataImport();
 
             if (!excelDataImport.ImportDataTables(dic))
@@ -261,7 +272,7 @@ namespace Reskilling_Panel
                     if (dLoginFullName[_login].IndexOf(_fullName) != -1)
                     {
                         Clipboard.SetText(_fullName);
-                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.settingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
+                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.SettingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
                         lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                         lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                         return;
@@ -311,8 +322,8 @@ namespace Reskilling_Panel
                         int offset = schema.IndexOf('-');
                         if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
                         {
-                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
+                                $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
                             lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                             lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                             return;
@@ -324,8 +335,8 @@ namespace Reskilling_Panel
                         {
                             if (!TimeSpan.TryParse(end, out timeSpan))
                             {
-                                lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                    $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                                lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
+                                    $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
                                 lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                                 lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                                 return;
@@ -362,11 +373,11 @@ namespace Reskilling_Panel
             _workers.AddNewRange(AllWorkers);
             Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
-        }
+        }*/
 
-        private void WorkerForToday()
+        /*private void WorkerForToday()
         {
-            Dictionary<string, List<string>> dic = mainViewModel.settingsAppView.ConvertStringToDic();
+            Dictionary<string, List<string>> dic = mainViewModel.SettingsAppView.ConvertSettingsToDictionary();
             ExcelDataImport excelDataImport = new ExcelDataImport();
 
             if (!excelDataImport.ImportDataTables(dic))
@@ -392,7 +403,7 @@ namespace Reskilling_Panel
                     if (dLoginFullName[_login].IndexOf(_fullName) != -1)
                     {
                         Clipboard.SetText(_fullName);
-                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.settingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
+                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.SettingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
                         lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                         lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                         return;
@@ -459,8 +470,8 @@ namespace Reskilling_Panel
                     int offset = schema.IndexOf('-');
                     if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
                     {
-                        lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                            $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                        lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
+                            $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
                         lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                         lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                         return;
@@ -472,8 +483,8 @@ namespace Reskilling_Panel
                     {
                         if (!TimeSpan.TryParse(end, out timeSpan))
                         {
-                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.settingsAppView.ScheduleFileName}, лист: " +
-                                $"{mainViewModel.settingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
+                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
+                                $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
                             lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
                             lefttxtblock.Background = new SolidColorBrush(Colors.Red);
                             return;
@@ -498,7 +509,7 @@ namespace Reskilling_Panel
             _workers.AddNewRange(AllWorkers);
             Worker.RefillingContentForFilterComplete(-1);
             menuItemUpdateData.IsEnabled = true;
-        }
+        }*/
 
         private void CvsWrk_Filter(object sender, FilterEventArgs e)
         {
@@ -620,13 +631,13 @@ namespace Reskilling_Panel
                     {
                         if (txtBox.Text == "")
                         {
-                            if (idxColumnChanged == 2) mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
-                            if (idxColumnChanged == 3) mainViewModel.settingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
+                            if (idxColumnChanged == 2) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
+                            if (idxColumnChanged == 3) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
                         }
                         else
                         {
-                            if (idxColumnChanged == 2) mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
-                            if (idxColumnChanged == 3) mainViewModel.settingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
+                            if (idxColumnChanged == 2) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
+                            if (idxColumnChanged == 3) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
                         }
                         Grid4Label.UnregisterName(TBDirectionEdit.Name);
                         Grid4Label.Children.Remove(TBDirectionEdit);
@@ -635,17 +646,17 @@ namespace Reskilling_Panel
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
-                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
-                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
+                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
+                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
+                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.settingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
+                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
-                        lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.settingsAppView);
-                        lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                        lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                        //lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
+                        //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
+                        //lefttxtblock.Background = new SolidColorBrush(Colors.White);
                     }
                 }
             }
