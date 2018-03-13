@@ -70,9 +70,7 @@ namespace Reskilling_Panel
                 if (wSettings.DialogResult == true)
                 {
                     mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
-                    //lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
-                    //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                    //lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                    mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
                 }
             }
 
@@ -146,7 +144,7 @@ namespace Reskilling_Panel
             if (SelectedWorker.AgentName != "NULL")
             {
                 Clipboard.SetText(SelectedWorker.AgentName);
-                //lefttxtblock.Text = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                mainViewModel.ImplementationStatus = SelectedWorker.AgentName + " скопирован в буфер обмена.";
             }
             Filters filter = (Filters)index;
             switch (filter)
@@ -654,9 +652,7 @@ namespace Reskilling_Panel
                             mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
-                        //lefttxtblock.Text = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
-                        //lefttxtblock.Foreground = new SolidColorBrush(Colors.Black);
-                        //lefttxtblock.Background = new SolidColorBrush(Colors.White);
+                        mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
                     }
                 }
             }
