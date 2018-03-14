@@ -153,9 +153,9 @@
                     </Grid>
                 </ItemsPanelTemplate>
             </StatusBar.ItemsPanel>
-            <TextBlock Text="{Binding ImplementationStatus}" 
-                       Background="{Binding ImplementationStatus, Converter={StaticResource ColorMessageConverter}, ConverterParameter=background}" 
-                       Foreground="{Binding ImplementationStatus, Converter={StaticResource ColorMessageConverter}, ConverterParameter=foreground}"/>
+            <TextBlock Text="{Binding StatusOfExecution}" 
+                       Background="{Binding StatusOfExecution, Converter={StaticResource ColorMessageConverter}, ConverterParameter=background}" 
+                       Foreground="{Binding StatusOfExecution, Converter={StaticResource ColorMessageConverter}, ConverterParameter=foreground}"/>
             <StatusBarItem Grid.Column="1">
                 <TextBlock Text="{Binding TodayShortDate, StringFormat=Сегодня: {0}}" />
             </StatusBarItem>

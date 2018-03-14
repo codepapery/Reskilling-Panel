@@ -158,7 +158,7 @@ namespace Reskilling_Panel
     public class MainViewModel : INotifyPropertyChanged
     {
         private SettingsAppView _settingsAppView;
-        private string _implementationStatus;
+        private string _statusOfExecution;
         private bool _enableShowWorkersMenuItem;
         private bool _enableUpdateMenuItem;
 
@@ -180,12 +180,12 @@ namespace Reskilling_Panel
                 NotifyPropertyChanged();
             }
         }
-        public string ImplementationStatus
+        public string StatusOfExecution
         {
-            get { return _implementationStatus; }
+            get { return _statusOfExecution; }
             set
             {
-                _implementationStatus = value;
+                _statusOfExecution = value;
                 NotifyPropertyChanged();
             }
         }
@@ -217,13 +217,13 @@ namespace Reskilling_Panel
 
         public void OnImportDataError(object sender, ImportDataEventArgs e)
         {
-            ImplementationStatus = e.Message;
+            StatusOfExecution = e.Message;
             EnableShowWorkersMenuItem = false;
         }
 
         public void OnImportDataComplete(object sender, ImportDataEventArgs e)
         {
-            ImplementationStatus = e.Message;
+            StatusOfExecution = e.Message;
             EnableShowWorkersMenuItem = true;
         }
     }

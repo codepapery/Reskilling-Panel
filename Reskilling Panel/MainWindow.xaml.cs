@@ -78,7 +78,7 @@ namespace Reskilling_Panel
                     if (wSettings.DialogResult == true)
                     {
                         mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
-                        mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
+                        mainViewModel.StatusOfExecution = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
                     }
                     break;
                 case "Выход":
@@ -135,7 +135,7 @@ namespace Reskilling_Panel
             if (SelectedWorker.AgentName != "NULL")
             {
                 Clipboard.SetText(SelectedWorker.AgentName);
-                mainViewModel.ImplementationStatus = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                mainViewModel.StatusOfExecution = SelectedWorker.AgentName + " скопирован в буфер обмена.";
             }
             Filters filter = (Filters)index;
             switch (filter)
@@ -233,272 +233,6 @@ namespace Reskilling_Panel
             ComboBox cmb = e.Source as ComboBox;
             if (cmb != null) cmb.Text = null;
         }
-
-        /*private void WorkerForTomorrow()
-        {
-            Dictionary<string, List<string>> dic = mainViewModel.SettingsAppView.ConvertSettingsToDictionary();
-            ExcelDataImport excelDataImport = new ExcelDataImport();
-
-            if (!excelDataImport.ImportDataTables(dic))
-            {
-                lefttxtblock.Text = excelDataImport.ErrorMessage;
-                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                return;
-            }
-            Worker.FreezeNumberWorker = false;
-            checkedContent = null;
-            List<Worker> AllWorkers = new List<Worker>();
-            //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
-            Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
-            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
-            {
-                string _login = row[2].ToString();
-                if (!_login.StartsWith("09")) continue;
-                string _fullName = row[1].ToString();
-                if (dLoginFullName.ContainsKey(_login))
-                {
-                    if (dLoginFullName[_login].IndexOf(_fullName) != -1)
-                    {
-                        Clipboard.SetText(_fullName);
-                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.SettingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
-                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                        return;
-                    }
-                    else
-                    {
-                        dLoginFullName[_login].Add(_fullName);
-                        dLoginFullName[_login].Add("Training");
-                        for (int i = 3; i < 18; i++)
-                            dLoginFullName[_login].Add(row[i].ToString());
-                    }
-                }
-                else
-                {
-                    dLoginFullName[_login] = new List<string>
-                    {
-                        _fullName,
-                        "Training"
-                    };
-                    for (int i = 3; i < 18; i++)
-                        dLoginFullName[_login].Add(row[i].ToString());
-                }
-            }
-            //Заполняем время смены согласно графику и добавляем тех, кто еще будет работать сегодня
-            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
-            {
-                int offsetday = 5 + DateTime.Now.AddDays(1).Day;
-                string _fullName = row[4].ToString().TrimEnd('.');
-                string schema = row[offsetday].ToString();
-                if (_fullName.ToLower().StartsWith("вакансия")) continue;
-                if (schema.IndexOf(':') == -1) continue;
-                else
-                {
-                    int idx = AllWorkers.FindIndex(x => x.FullName == _fullName); //Есть такой сотрудник?
-                    //Если нет, то добавляем
-                    if (idx == -1)
-                    {
-                        string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
-                        List<string> _workerInfo = new List<string>
-                        {
-                            _fullName
-                        };
-                        if (_login == null) _login = "NULL";
-                        else _workerInfo = dLoginFullName[_login];
-                        AllWorkers.Add(new Worker(_login, _workerInfo));
-                        idx = AllWorkers.Count - 1;
-                        int offset = schema.IndexOf('-');
-                        if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
-                        {
-                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
-                                $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
-                            lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                            lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                            return;
-                        }
-                        AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
-                        string end = schema.Substring(offset + 1).TrimEnd(',', '.');
-                        if (end == "24:00") AllWorkers[idx].EndSchedule = end;
-                        else
-                        {
-                            if (!TimeSpan.TryParse(end, out timeSpan))
-                            {
-                                lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
-                                    $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
-                                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                                return;
-                            }
-                            AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
-                        }
-                    }
-                }
-            }
-            //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
-            {
-                if (row[1].ToString() == "EnterpriseName" || row[1].ToString() == "") continue;
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[1].ToString());
-                if (idx != -1)
-                {
-                    AllWorkers[idx].IsOnline = true;
-                    AllWorkers[idx].ToInDirections(row[0].ToString());
-                }
-            }
-            //Формируем список: Логин - Направления
-            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
-            {
-                if (!row[2].ToString().StartsWith("09")) continue;
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1)
-                {
-                    if (AllWorkers[idx].IsOnline) continue;
-                    AllWorkers[idx].ToInDirections(row[3].ToString());
-                }
-            }
-
-            stackFilter.Clear();
-            _workers.AddNewRange(AllWorkers);
-            Worker.RefillingContentForFilterComplete(-1);
-            menuItemUpdateData.IsEnabled = true;
-        }*/
-
-        /*private void WorkerForToday()
-        {
-            Dictionary<string, List<string>> dic = mainViewModel.SettingsAppView.ConvertSettingsToDictionary();
-            ExcelDataImport excelDataImport = new ExcelDataImport();
-
-            if (!excelDataImport.ImportDataTables(dic))
-            {
-                lefttxtblock.Text = excelDataImport.ErrorMessage;
-                lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                return;
-            }
-            Worker.FreezeNumberWorker = false;
-            checkedContent = null;
-            List<Worker> AllWorkers = new List<Worker>();
-
-            //Формируем список Логин - ФИО + данные по обучению и проверяем его на дубликаты
-            Dictionary<string, List<string>> dLoginFullName = new Dictionary<string, List<string>>();
-            foreach (DataRow row in excelDataImport.dicDataTable[1][1].Rows)
-            {
-                string _login = row[2].ToString();
-                if (!_login.StartsWith("09")) continue;
-                string _fullName = row[1].ToString();
-                if (dLoginFullName.ContainsKey(_login))
-                {
-                    if (dLoginFullName[_login].IndexOf(_fullName) != -1)
-                    {
-                        Clipboard.SetText(_fullName);
-                        lefttxtblock.Text = $"Ошибка! Найдены дубликаты: {_login} и {_fullName} в {mainViewModel.SettingsAppView.ST_LeaningList}. {_fullName} скопирован в буфер обмена.";
-                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                        return;
-                    }
-                    else
-                    {
-                        dLoginFullName[_login].Add(_fullName);
-                        dLoginFullName[_login].Add("Training");
-                        for (int i = 3; i < 18; i++)
-                            dLoginFullName[_login].Add(row[i].ToString());
-                    }
-                }
-                else
-                {
-                    dLoginFullName[_login] = new List<string>
-                    {
-                        _fullName,
-                        "Training"
-                    };
-                    for (int i = 3; i < 18; i++)
-                        dLoginFullName[_login].Add(row[i].ToString());
-                }
-            }
-            //Отмечаем тех кто онлайн и отмечаем подключенные направления
-            foreach (DataRow row in excelDataImport.dicDataTable[2][0].Rows) // 2 - AgentSkillFileName
-            {
-                string _login = row[1].ToString();
-                if ( _login == "EnterpriseName" || _login == "") continue;
-                int idx = AllWorkers.FindIndex(x => x.AgentName == _login);
-                if (idx != -1) AllWorkers[idx].ToInDirections(row[0].ToString());
-                else
-                {
-                    List<string> _workerInfo = null;
-                    if (dLoginFullName.ContainsKey(_login)) _workerInfo = dLoginFullName[_login];
-                    AllWorkers.Add(new Worker(_login, _workerInfo, true));
-                    idx = AllWorkers.Count - 1;
-                    AllWorkers[idx].ToInDirections(row[0].ToString());
-                }
-            }
-            //Заполняем время смены согласно графику и добавляем тех, кто еще будет работать сегодня
-            foreach (DataRow row in excelDataImport.dicDataTable[0][0].Rows)  // 0 - ScheduleFileName
-            {
-                int offsetday = 5 + DateTime.Now.Day;
-                string _fullName = row[4].ToString().TrimEnd('.');
-                string schema = row[offsetday].ToString();
-                if (_fullName.ToLower().StartsWith("вакансия")) continue;
-                if (schema.IndexOf(':') == -1) continue;
-                else
-                {
-                    int idx = AllWorkers.FindIndex(x => x.FullName == _fullName); //Есть такой сотрудник в онлайне?
-                    //Если нет, то добавляем
-                    if (idx == -1)
-                    {
-                        string _login = dLoginFullName.FirstOrDefault(x => x.Value.Contains(_fullName)).Key;
-                        List<string> _workerInfo = new List<string>
-                        {
-                            _fullName
-                        };
-                        if (_login == null) _login = "NULL";
-                        else _workerInfo = dLoginFullName[_login];
-                        AllWorkers.Add(new Worker(_login, _workerInfo));
-                        idx = AllWorkers.Count - 1;
-                    }
-                    int offset = schema.IndexOf('-');
-                    if (!TimeSpan.TryParse(schema.Substring(0, offset), out TimeSpan timeSpan))
-                    {
-                        lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
-                            $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
-                        lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                        lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                        return;
-                    }
-                    AllWorkers[idx].StartSchedule = timeSpan.ToString(@"hh\:mm");
-                    string end = schema.Substring(offset + 1).TrimEnd(',', '.');
-                    if (end == "24:00") AllWorkers[idx].EndSchedule = end;
-                    else
-                    {
-                        if (!TimeSpan.TryParse(end, out timeSpan))
-                        {
-                            lefttxtblock.Text = $"Ошибка! Некорректная дата. Файл: {mainViewModel.SettingsAppView.ScheduleFileName}, лист: " +
-                                $"{mainViewModel.SettingsAppView.ScheduleNameContentList} для {_fullName} за {SelectedDate.ToShortDateString()}";
-                            lefttxtblock.Foreground = new SolidColorBrush(Colors.White);
-                            lefttxtblock.Background = new SolidColorBrush(Colors.Red);
-                            return;
-                        }
-                        AllWorkers[idx].EndSchedule = timeSpan.ToString(@"hh\:mm");
-                    }
-                }
-            }
-
-            //Добавляем подключенные направления для тех кто работает сегодня, но не онлайн
-            foreach (DataRow row in excelDataImport.dicDataTable[3][0].Rows) // 3 - AgTeam29FileName
-            {
-                if (!row[2].ToString().StartsWith("09")) continue;
-                int idx = AllWorkers.FindIndex(x => x.AgentName == row[2].ToString());
-                if (idx != -1)
-                {
-                    if (AllWorkers[idx].IsOnline) continue;
-                    AllWorkers[idx].ToInDirections(row[3].ToString());
-                }
-            }
-            stackFilter.Clear();
-            _workers.AddNewRange(AllWorkers);
-            Worker.RefillingContentForFilterComplete(-1);
-            menuItemUpdateData.IsEnabled = true;
-        }*/
 
         private void CvsWrk_Filter(object sender, FilterEventArgs e)
         {
@@ -643,7 +377,7 @@ namespace Reskilling_Panel
                             mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
-                        mainViewModel.ImplementationStatus = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
+                        mainViewModel.StatusOfExecution = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
                     }
                 }
             }
