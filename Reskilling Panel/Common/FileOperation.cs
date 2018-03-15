@@ -41,10 +41,6 @@ namespace Reskilling_Panel
 
         public static int GetLastUpdateFileInMinutes(string filename)
         {
-            /*DateTime creation = File.GetLastWriteTime(filename);
-            DateTime current = DateTime.Now;
-            TimeSpan lastupdate = current - creation;
-            return (int)lastupdate.TotalMinutes;*/
             string fullPath = Path.GetFullPath(filename);
             string dateSavedValue = "";
             try
