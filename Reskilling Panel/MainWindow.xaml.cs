@@ -14,7 +14,6 @@ namespace Reskilling_Panel
 {
     public partial class MainWindow : Window
     {
-        private DateTime SelectedDate;
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
         private MainViewModel mainViewModel;
@@ -39,14 +38,12 @@ namespace Reskilling_Panel
             InitializeComponent();
             _workers = (Workers)this.Resources["workers"];
             cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
-            cvsWrk.Filter += CvsWrk_Filter;
+            //cvsWrk.Filter += CvsWrk_Filter;
             stackFilter = new Stack<int>();
-            mainViewModel = new MainViewModel();
+            mainViewModel = new MainViewModel(cvsWrk, _workers);
             this.DataContext = mainViewModel;
 
             createListOfWorkers = new CreateListOfWorkers();
-            createListOfWorkers.ImportDataError += mainViewModel.OnImportDataError;
-            createListOfWorkers.ImportDataComplete += mainViewModel.OnImportDataComplete;
 
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
@@ -65,58 +62,6 @@ namespace Reskilling_Panel
                 stackFilter.Clear();
                 Worker.RefillingContentForFilterComplete(-1);
             };
-        }
-
-        private void MenuItem_Click(object sender, RoutedEventArgs e)
-        {
-            string headerMenuItem = ((MenuItem)sender).Header.ToString();
-            switch (headerMenuItem)
-            {
-                case "Настройки":
-                    SettingsWindow wSettings = new SettingsWindow(mainViewModel.SettingsAppView);
-                    wSettings.ShowDialog();
-                    if (wSettings.DialogResult == true)
-                    {
-                        mainViewModel.SettingsAppView = (SettingsAppView)wSettings.CachedSettings.Clone();
-                        mainViewModel.StatusOfExecution = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
-                    }
-                    break;
-                case "Выход":
-                    Application.Current.Shutdown();
-                    break;
-                case "О программе":
-                    MessageBox.Show("Панель рескиллинга для 09/009.\nАвтор: Маторыкин С.А.", "О программе");
-                    break;
-                case "Извлечь данные":
-                    SelectedDate = DateTime.Now;
-                    LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                    createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
-                    break;
-                case "На сегодня":
-                    SelectedDate = DateTime.Now;
-                    LSelectedDate.Content = DateTime.Now.ToShortDateString();
-                    _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingToday);
-                    break;
-                case "На завтра":
-                    SelectedDate = DateTime.Now.AddDays(1);
-                    LSelectedDate.Content = DateTime.Now.AddDays(1).ToShortDateString();
-                    _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingTomorrow);
-                    break;
-                case "Обновить данные":
-                    createListOfWorkers.DataImport(mainViewModel.SettingsAppView.ConvertSettingsToDictionary());
-                    if (SelectedDate.ToShortDateString() == DateTime.Now.ToShortDateString())
-                        _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingToday);
-                    else
-                        _workers.AddNewRange(createListOfWorkers.WorkersWhoAreWorkingTomorrow);
-                    break;
-                case "Применить повторно":
-                    ApplyNewFilter();
-                    break;
-                case "Сбросить":
-                    stackFilter.Clear();
-                    ApplyNewFilter();
-                    break;
-            }
         }
 
         private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -194,29 +139,6 @@ namespace Reskilling_Panel
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
             LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
-        }
-
-        private void CheckBox_Click(object sender, RoutedEventArgs e)
-        {
-            if (e.Source is CheckBox cb)
-            {
-                checkedContent = cb;
-                if (cb.IsChecked == false)
-                {
-                    stackFilter.Push(IndexToSkip);
-                    ContentOfFilter contentOfFilter = new ContentOfFilter { Text = cb.Content.ToString() };
-                    int idx = Worker.OriginalInputFilter[IndexToSkip].IndexOf(contentOfFilter);
-                    if (idx != -1) Worker.OriginalInputFilter[IndexToSkip][idx].IsSelected = false;
-                }
-                else
-                {
-                    stackFilter.Pop();
-                    ContentOfFilter contentOfFilter = new ContentOfFilter { Text = cb.Content.ToString(), IsSelected = false };
-                    int idx = Worker.OriginalInputFilter[IndexToSkip].IndexOf(contentOfFilter);
-                    if (idx != -1) Worker.OriginalInputFilter[IndexToSkip][idx].IsSelected = true;
-                }
-            }
-            ApplyNewFilter();
         }
 
         private void ApplyNewFilter()

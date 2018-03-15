@@ -69,6 +69,7 @@
     <Compile Include="Common\EventArguments.cs" />
     <Compile Include="MainViewModel.cs" />
     <Compile Include="Common\ObservableRangeCollection.cs" />
+    <Compile Include="RelayCommand.cs" />
     <Compile Include="SettingsWindow.xaml.cs">
       <DependentUpon>SettingsWindow.xaml</DependentUpon>
     </Compile>

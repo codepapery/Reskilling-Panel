@@ -127,20 +127,20 @@
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Menu Height="25" Margin="5,10,5,0" DockPanel.Dock="Top">
-            <MenuItem Header="Настройки" Height="25" Click="MenuItem_Click"/>
-            <MenuItem Header="Извлечь данные" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="Настройки" Height="25" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
+            <MenuItem Header="Извлечь данные" Height="25" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
             <MenuItem Header="Показать сотрудников" Height="25" IsEnabled="{Binding EnableShowWorkersMenuItem}">
-                <MenuItem Header="На сегодня" Click="MenuItem_Click"/>
-                <MenuItem Header="На завтра" Click="MenuItem_Click"/>
+                <MenuItem Header="На сегодня" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
+                <MenuItem Header="На завтра" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
             </MenuItem>
-            <MenuItem Header="Обновить данные" IsEnabled="{Binding EnableUpdateMenuItem}" Height="25" Click="MenuItem_Click">
+            <MenuItem Header="Обновить данные" IsEnabled="{Binding EnableUpdateMenuItem}" Height="25" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}">
             </MenuItem>
             <MenuItem Header="Настройки фильтра" Height="25">
-                <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Click="MenuItem_Click"/>
-                <MenuItem Header="Сбросить" Width="204" HorizontalAlignment="Left" Click="MenuItem_Click"/>
+                <MenuItem Header="Применить повторно" HorizontalAlignment="Left" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
+                <MenuItem Header="Сбросить" Width="204" HorizontalAlignment="Left" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
             </MenuItem>
-            <MenuItem Header="Выход" Height="25" Click="MenuItem_Click"/>
-            <MenuItem Header="О программе" Height="25" Click="MenuItem_Click"/>
+            <MenuItem Header="Выход" Height="25" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
+            <MenuItem Header="О программе" Height="25" Command="{Binding SelectedMenuItemCommand}" CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=Header}"/>
         </Menu>
         <StatusBar DockPanel.Dock="Bottom" Margin="5,5,5,0" MinHeight="30">
             <StatusBar.ItemsPanel>
@@ -427,22 +427,21 @@
                     <Label Content="{Binding Path=RecommendedNumberOfWorkerEvening[13], Mode=TwoWay}" Grid.Column="3" Grid.Row="14" HorizontalAlignment="Center" MouseDoubleClick="Label_MouseDoubleClick"/>
                 </Grid>
             </GroupBox>
-            <GroupBox Header="Инфо панель" Height="136" Width="256" DataContext="{Binding SettingsAppView}">
+            <GroupBox Header="Инфо панель" Height="136" Width="256">
                 <StackPanel Orientation="Vertical">
                     <StackPanel Orientation="Horizontal">
                         <Label x:Name="LSelectedWorkers" Content="{Binding Source={StaticResource cvsWorkers}, Path=Count}"
                                ContentStringFormat="Количество сотрудников: {0}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label Content="Дата:"/>
-                        <Label x:Name="LSelectedDate" Content="01.01.1970"/>
+                        <Label Content="{Binding SelectedDate}" ContentStringFormat="Дата: {0}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label ContentStringFormat="Файл {0}:" Content="{Binding AgTeam29FileName}"/>
+                        <Label ContentStringFormat="Файл {0}:" Content="{Binding SettingsAppView.AgTeam29FileName}"/>
                         <Label x:Name="LLastUpdateMinute1" Content=""/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Label ContentStringFormat="Файл {0}:" Content="{Binding AgentSkillFileName}"/>
+                        <Label ContentStringFormat="Файл {0}:" Content="{Binding SettingsAppView.AgentSkillFileName}"/>
                         <Label x:Name="LLastUpdateMinute2" Content=""/>
                     </StackPanel>
                 </StackPanel>
@@ -456,7 +455,9 @@
                             <ComboBox Name="cbOnline" ItemsSource="{Binding Path=(local:Worker.FilterMask_Online)}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckOnline" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -485,7 +486,9 @@
                             <ComboBox Name="cbCentr009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckCentr009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -517,7 +520,9 @@
                             <ComboBox Name="cbCentr09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Cnr}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckCentr09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -549,7 +554,9 @@
                             <ComboBox Name="cbSZ009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSZ009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -580,7 +587,9 @@
                             <ComboBox Name="cbSZ09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSZ09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -611,7 +620,9 @@
                             <ComboBox Name="cbSiberia009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSiberia009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -642,7 +653,9 @@
                             <ComboBox Name="cbSiberia09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Sib}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSiberia09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -673,7 +686,9 @@
                             <ComboBox Name="cbUral009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckUral009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -704,7 +719,9 @@
                             <ComboBox Name="cbUral09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Url}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckUral09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -735,7 +752,9 @@
                             <ComboBox Name="cbVolga009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckVolga009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -767,7 +786,9 @@
                             <ComboBox Name="cbVolga09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Vlg}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckVolga09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -799,7 +820,9 @@
                             <ComboBox Name="cbSouth009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Suh}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSouth009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -830,7 +853,9 @@
                             <ComboBox Name="cbSouth09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Suh}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckSouth09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -861,7 +886,9 @@
                             <ComboBox Name="cbDV009" ItemsSource="{Binding Source={StaticResource cvsFilterMask009Dv}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckDV009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -893,7 +920,9 @@
                             <ComboBox Name="cbDV09" ItemsSource="{Binding Source={StaticResource cvsFilterMask09Dv}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckDV09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -925,7 +954,9 @@
                             <ComboBox Name="cbTopaz" ItemsSource="{Binding Source={StaticResource cvsFilterMaskTpz}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckTopaz" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -956,7 +987,9 @@
                             <ComboBox Name="cbAll09" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll09}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckAll09" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -985,7 +1018,9 @@
                             <ComboBox Name="cbAll009" ItemsSource="{Binding Source={StaticResource cvsFilterMaskAll009}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckAll009" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -1015,7 +1050,9 @@
                             <ComboBox Name="cbStartSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskSS}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckStartSchedule" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
@@ -1029,7 +1066,9 @@
                             <ComboBox Name="cbEndSchedule" ItemsSource="{Binding Source={StaticResource cvsFilterMaskES}}" SelectionChanged="CB_SelectionChanged">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" Checked="CheckBox_Click" Unchecked="CheckBox_Click" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
+                                        <CheckBox x:Name="ckEndSchedule" Content="{Binding Path=Text}" 
+                                                  Command="{Binding Path=DataContext.CheckedFilterElementCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                                                  CommandParameter="{Binding RelativeSource={RelativeSource Self}}" IsChecked="{Binding Path=IsSelected, Mode=TwoWay}"/>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
