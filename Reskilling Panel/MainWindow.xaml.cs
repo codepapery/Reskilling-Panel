@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Diagnostics;
-using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,34 +13,16 @@ namespace Reskilling_Panel
         private int idxRowChanged = -1;
         private int idxColumnChanged = -1;
         private MainViewModel mainViewModel;
-        private CreateListOfWorkers createListOfWorkers;
-        private TextBox TBDirectionEdit = null;
+        private TextBox EditValueDirection = null;
         private Label SaveLabel = null;
-        private Workers _workers;
-        private CollectionViewSource cvsWrk;
-        private CheckBox checkedContent = null;
-        private Stack<int> stackFilter;
-        private int IndexToSkip
-        {
-            get
-            {
-                if (checkedContent == null) return -1;
-                else return (int)Enum.Parse(typeof(Filters), checkedContent.Name);
-            }
-        }
 
         public MainWindow()
         {
             InitializeComponent();
-            _workers = (Workers)this.Resources["workers"];
-            cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
-            //cvsWrk.Filter += CvsWrk_Filter;
-            stackFilter = new Stack<int>();
+            Workers _workers = (Workers)this.Resources["workers"];
+            CollectionViewSource cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             mainViewModel = new MainViewModel(cvsWrk, _workers);
             this.DataContext = mainViewModel;
-
-            createListOfWorkers = new CreateListOfWorkers();
-
             
             int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
             int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
@@ -55,82 +33,6 @@ namespace Reskilling_Panel
             dtimer.Tick += new EventHandler(DispatcherTimer_Tick);
             dtimer.Interval = new TimeSpan(0, 0, 10);
             dtimer.Start();
-            _workers.CollectionChanged += (sender, e) =>
-            {
-                checkedContent = null;
-                mainViewModel.EnableUpdateMenuItem = true;
-                stackFilter.Clear();
-                Worker.RefillingContentForFilterComplete(-1);
-            };
-        }
-
-        private void DGWorker_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (DGWorker.SelectedItem == null) return;
-            int index;
-            try
-            {
-                index = DGWorker.CurrentCell.Column.DisplayIndex;
-            }
-            catch (NullReferenceException)
-            {
-                return;
-            }
-            Worker SelectedWorker = (Worker)DGWorker.SelectedItem;
-            if (SelectedWorker.AgentName != "NULL")
-            {
-                Clipboard.SetText(SelectedWorker.AgentName);
-                mainViewModel.StatusOfExecution = SelectedWorker.AgentName + " скопирован в буфер обмена.";
-            }
-            Filters filter = (Filters)index;
-            switch (filter)
-            {
-                case Filters.ckCentr009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr009);
-                    break;
-                case Filters.ckCentr09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr09);
-                    break;
-                case Filters.ckSZ009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ009);
-                    break;
-                case Filters.ckSZ09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ09);
-                    break;
-                case Filters.ckSiberia009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia009);
-                    break;
-                case Filters.ckSiberia09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia09);
-                    break;
-                case Filters.ckUral009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural009);
-                    break;
-                case Filters.ckUral09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural09);
-                    break;
-                case Filters.ckVolga009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga009);
-                    break;
-                case Filters.ckVolga09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga09);
-                    break;
-                case Filters.ckSouth009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.South009);
-                    break;
-                case Filters.ckSouth09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.South09);
-                    break;
-                case Filters.ckDV009:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV009);
-                    break;
-                case Filters.ckDV09:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV09);
-                    break;
-                case Filters.ckTopaz:
-                    SelectedWorker.ChangeContentInDirections(DirectionsEnum.Topaz);
-                    break;
-            }
         }
 
         private void DispatcherTimer_Tick(object sender, EventArgs e)
@@ -141,125 +43,34 @@ namespace Reskilling_Panel
             LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
 
-        private void ApplyNewFilter()
-        {
-            //var s1 = Stopwatch.StartNew();
-            cvsWrk.View.Refresh();
-            Worker.RefillingContentForFilterComplete(IndexToSkip);
-            //s1.Stop();
-            //Debug.WriteLine("Time elapsed: {0}", s1.Elapsed);
-        }
-
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ComboBox cmb = e.Source as ComboBox;
             if (cmb != null) cmb.Text = null;
         }
 
-        private void CvsWrk_Filter(object sender, FilterEventArgs e)
-        {
-            Worker _wkr = (Worker)e.Item;
-            int count = -1;
-            HashSet<int> filterSet = new HashSet<int>(stackFilter);
-            foreach(int i in filterSet)
-            {
-                if (count == 0) break;
-                Filters filter = (Filters)i;
-                switch (filter)
-                {
-                    case Filters.ckOnline:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == (_wkr.IsOnline == true ? "Online" : "Offline"));
-                        break;
-                    case Filters.ckCentr009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Centr009]);
-                        break;
-                    case Filters.ckCentr09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Centr09]);
-                        break;
-                    case Filters.ckSZ009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.SZ009]);
-                        break;
-                    case Filters.ckSZ09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.SZ09]);
-                        break;
-                    case Filters.ckSiberia009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Siberia009]);
-                        break;
-                    case Filters.ckSiberia09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Siberia09]);
-                        break;
-                    case Filters.ckUral009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Ural009]);
-                        break;
-                    case Filters.ckUral09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Ural09]);
-                        break;
-                    case Filters.ckVolga009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Volga009]);
-                        break;
-                    case Filters.ckVolga09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Volga09]);
-                        break;
-                    case Filters.ckSouth009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.South009]);
-                        break;
-                    case Filters.ckSouth09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.South09]);
-                        break;
-                    case Filters.ckDV009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.DV009]);
-                        break;
-                    case Filters.ckDV09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.DV09]);
-                        break;
-                    case Filters.ckTopaz:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.Directions[DirectionsEnum.Topaz]);
-                        break;
-                    case Filters.ckAll09:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[1].ToString());
-                        break;
-                    case Filters.ckAll009:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.CountAllDirections[0].ToString());
-                        break;
-                    case Filters.ckStartSchedule:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.StartSchedule);
-                        break;
-                    case Filters.ckEndSchedule:
-                        count = Worker.OriginalInputFilter[i].Where(w => w.IsSelected).Count(w => w.Text == _wkr.EndSchedule);
-                        break;
-                }
-            }
-            if (count == 0)
-            {
-                e.Accepted = false;
-                return;
-            }
-            _wkr.RefillingContentForFilter(IndexToSkip);
-            e.Accepted = true;
-        }
-
         private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             Label label = e.Source as Label;
             if (label != null)
-                if (TBDirectionEdit == null)
+                if (EditValueDirection == null)
                 {
                     object RowPos = label.GetValue(Grid.RowProperty);
                     object ColPos = label.GetValue(Grid.ColumnProperty);
                     SaveLabel = label;
                     idxRowChanged = (int)RowPos - 1;
                     idxColumnChanged = (int)ColPos;
-                    TBDirectionEdit = new TextBox();
-                    TBDirectionEdit.Margin = new Thickness(5, 5, 5, 5);
-                    TBDirectionEdit.VerticalContentAlignment = VerticalAlignment.Center;
-                    TBDirectionEdit.Name = "TBLabel";
-                    TBDirectionEdit.KeyUp += TextBox_KeyUp;
-                    TBDirectionEdit.PreviewTextInput += TextValidation;
-                    Grid4Label.Children.Add(TBDirectionEdit);
-                    Grid4Label.RegisterName(TBDirectionEdit.Name, TBDirectionEdit);
-                    TBDirectionEdit.SetValue(Grid.RowProperty, RowPos);
-                    TBDirectionEdit.SetValue(Grid.ColumnProperty, ColPos);
-                    TBDirectionEdit.Focus();
+                    EditValueDirection = new TextBox();
+                    EditValueDirection.Margin = new Thickness(5, 5, 5, 5);
+                    EditValueDirection.VerticalContentAlignment = VerticalAlignment.Center;
+                    EditValueDirection.Name = "TBLabel";
+                    EditValueDirection.KeyUp += TextBox_KeyUp;
+                    EditValueDirection.PreviewTextInput += TextValidation;
+                    Grid4Label.Children.Add(EditValueDirection);
+                    Grid4Label.RegisterName(EditValueDirection.Name, EditValueDirection);
+                    EditValueDirection.SetValue(Grid.RowProperty, RowPos);
+                    EditValueDirection.SetValue(Grid.ColumnProperty, ColPos);
+                    EditValueDirection.Focus();
                 }
         }
 
@@ -284,9 +95,9 @@ namespace Reskilling_Panel
                             if (idxColumnChanged == 2) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
                             if (idxColumnChanged == 3) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
                         }
-                        Grid4Label.UnregisterName(TBDirectionEdit.Name);
-                        Grid4Label.Children.Remove(TBDirectionEdit);
-                        TBDirectionEdit = null;
+                        Grid4Label.UnregisterName(EditValueDirection.Name);
+                        Grid4Label.Children.Remove(EditValueDirection);
+                        EditValueDirection = null;
                         if(SaveLabel.Name == "LSiberia09")
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;

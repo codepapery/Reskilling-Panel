@@ -447,7 +447,12 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        <DataGrid x:Name="DGWorker" ItemsSource="{Binding Source={StaticResource cvsWorkers}}" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" MouseDoubleClick="DGWorker_MouseDoubleClick"  Margin="5,12,5,0">
+        <DataGrid x:Name="DGWorker" ItemsSource="{Binding Source={StaticResource cvsWorkers}}" DockPanel.Dock="Right" FrozenColumnCount="1" SelectionMode="Single" AutoGenerateColumns="False" Margin="5,12,5,0">
+            <DataGrid.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" 
+                              Command="{Binding Path=DataContext.DoubleLeftClickCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" 
+                              CommandParameter="{Binding ElementName=DGWorker}"/>
+            </DataGrid.InputBindings>
             <DataGrid.Columns>
                 <DataGridTextColumn IsReadOnly="True" Width="110" Binding="{Binding Path=AgentName}">
                     <DataGridTextColumn.Header>

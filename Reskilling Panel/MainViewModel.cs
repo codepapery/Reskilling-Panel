@@ -164,14 +164,7 @@ namespace Reskilling_Panel
         private Workers _workers;
         private CollectionViewSource cvsWrk;
         private Stack<int> stackFilter;
-        private CheckBox checkedContent;
-        private int IndexToSkip
-        {
-            get
-            {
-                return (checkedContent == null) ? -1 : (int)Enum.Parse(typeof(Filters), checkedContent.Name);
-            }
-        }
+        private int IndexToSkip = -1;
 
         private SettingsAppView _settingsAppView;
         private string _statusOfExecution;
@@ -180,6 +173,7 @@ namespace Reskilling_Panel
         private bool _enableUpdateMenuItem;
         private RelayCommand _selectedMenuItemCommand;
         private RelayCommand _checkedFilterElementCommand;
+        private RelayCommand _doubleLeftClickCommand;
         private CreateListOfWorkers createListOfWorkers;
 
         public string SelectedDate
@@ -205,6 +199,14 @@ namespace Reskilling_Panel
             {
                 return _checkedFilterElementCommand ??
                   (_checkedFilterElementCommand = new RelayCommand(param => OnCheckedFilterElement(param)));
+            }
+        }
+        public RelayCommand DoubleLeftClickCommand
+        {
+            get
+            {
+                return _doubleLeftClickCommand ??
+                  (_doubleLeftClickCommand = new RelayCommand(param => OnDoubleLeftClick(param)));
             }
         }
         public bool EnableUpdateMenuItem
@@ -258,6 +260,13 @@ namespace Reskilling_Panel
             createListOfWorkers.ImportDataError += OnImportDataError;
             createListOfWorkers.ImportDataComplete += OnImportDataComplete;
             _workers = workers;
+            _workers.CollectionChanged += (sender, e) =>
+            {
+                IndexToSkip = -1;
+                EnableUpdateMenuItem = true;
+                stackFilter.Clear();
+                Worker.RefillingContentForFilterComplete(-1);
+            };
             cvsWrk = viewSource;
             cvsWrk.Filter += OnViewSourceFilter;
         }
@@ -359,7 +368,7 @@ namespace Reskilling_Panel
         {
             if (item is CheckBox cb)
             {
-                checkedContent = cb;
+                IndexToSkip = (int)Enum.Parse(typeof(Filters), cb.Name);
                 if (cb.IsChecked == false)
                 {
                     stackFilter.Push(IndexToSkip);
@@ -376,6 +385,78 @@ namespace Reskilling_Panel
                 }
             }
             ApplyNewFilter();
+        }
+
+        private void OnDoubleLeftClick(object item)
+        {
+            if (item is DataGrid dataGrid)
+            {
+                if (dataGrid.SelectedItem == null) return;
+                int index;
+                try
+                {
+                    index = dataGrid.CurrentCell.Column.DisplayIndex;
+                }
+                catch (NullReferenceException)
+                {
+                    return;
+                }
+                Worker SelectedWorker = (Worker)dataGrid.SelectedItem;
+                if (SelectedWorker.AgentName != "NULL")
+                {
+                    Clipboard.SetText(SelectedWorker.AgentName);
+                    StatusOfExecution = SelectedWorker.AgentName + " скопирован в буфер обмена.";
+                }
+                Filters filter = (Filters)index;
+                switch (filter)
+                {
+                    case Filters.ckCentr009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr009);
+                        break;
+                    case Filters.ckCentr09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Centr09);
+                        break;
+                    case Filters.ckSZ009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ009);
+                        break;
+                    case Filters.ckSZ09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.SZ09);
+                        break;
+                    case Filters.ckSiberia009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia009);
+                        break;
+                    case Filters.ckSiberia09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Siberia09);
+                        break;
+                    case Filters.ckUral009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural009);
+                        break;
+                    case Filters.ckUral09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Ural09);
+                        break;
+                    case Filters.ckVolga009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga009);
+                        break;
+                    case Filters.ckVolga09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Volga09);
+                        break;
+                    case Filters.ckSouth009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.South009);
+                        break;
+                    case Filters.ckSouth09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.South09);
+                        break;
+                    case Filters.ckDV009:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV009);
+                        break;
+                    case Filters.ckDV09:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.DV09);
+                        break;
+                    case Filters.ckTopaz:
+                        SelectedWorker.ChangeContentInDirections(DirectionsEnum.Topaz);
+                        break;
+                }
+            }
         }
 
         private void OnSelectedMenuItem(object item)
