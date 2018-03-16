@@ -9,8 +9,6 @@ namespace Reskilling_Panel
 {
     public partial class MainWindow : Window
     {
-        private int idxRowChanged = -1;
-        private int idxColumnChanged = -1;
         private MainViewModel mainViewModel;
         private TextBox EditValueDirection = null;
         private Label SaveLabel = null;
@@ -37,13 +35,12 @@ namespace Reskilling_Panel
                     object RowPos = label.GetValue(Grid.RowProperty);
                     object ColPos = label.GetValue(Grid.ColumnProperty);
                     SaveLabel = label;
-                    idxRowChanged = (int)RowPos - 1;
-                    idxColumnChanged = (int)ColPos;
                     EditValueDirection = new TextBox
                     {
                         Margin = new Thickness(5, 5, 5, 5),
                         VerticalContentAlignment = VerticalAlignment.Center,
-                        Name = "TBLabel"
+                        Name = "ValueDirectionEditor",
+                        Text = label.Content.ToString()
                     };
                     EditValueDirection.KeyUp += TextBox_KeyUp;
                     EditValueDirection.PreviewTextInput += TextValidation;
@@ -52,6 +49,7 @@ namespace Reskilling_Panel
                     EditValueDirection.SetValue(Grid.RowProperty, RowPos);
                     EditValueDirection.SetValue(Grid.ColumnProperty, ColPos);
                     EditValueDirection.Focus();
+                    EditValueDirection.SelectAll();
                 }
         }
 
@@ -59,36 +57,27 @@ namespace Reskilling_Panel
         {
             if (e.Key == Key.Enter)
             {
-                TextBox txtBox = e.Source as TextBox;
                 double dcount;
                 int d;
-                if (txtBox != null)
+                if (e.Source is TextBox txtBox)
                 {
-                    if (txtBox.Name == "TBLabel")
+                    if (txtBox.Name == "ValueDirectionEditor")
                     {
-                        if (txtBox.Text == "")
-                        {
-                            if (idxColumnChanged == 2) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = "0";
-                            if (idxColumnChanged == 3) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = "0";
-                        }
-                        else
-                        {
-                            if (idxColumnChanged == 2) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[idxRowChanged] = txtBox.Text;
-                            if (idxColumnChanged == 3) mainViewModel.SettingsAppView.RecommendedNumberOfWorkerEvening[idxRowChanged] = txtBox.Text;
-                        }
+                        if (txtBox.Text == "") SaveLabel.Content = "0";
+                        else SaveLabel.Content = txtBox.Text;
                         Grid4Label.UnregisterName(EditValueDirection.Name);
                         Grid4Label.Children.Remove(EditValueDirection);
                         EditValueDirection = null;
-                        if(SaveLabel.Name == "LSiberia09")
+                        if (SaveLabel.Name == "LSiberia09")
                         {
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.3;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[1] = d.ToString();//LCentr09
-                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[7] = d.ToString();//LUral09.Content = d.ToString();
-                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[9] = d.ToString();//LVolga09.Content = d.ToString();
+                            LCentr09.Content = d.ToString();
+                            LUral09.Content = d.ToString();
+                            LVolga09.Content = d.ToString();
                             dcount = Convert.ToDouble(LSiberia09.Content) * 0.55;
                             d = Convert.ToInt32(dcount);
-                            mainViewModel.SettingsAppView.RecommendedNumberOfWorkerDay[11] = d.ToString();//LSouth09.Content = d.ToString();
+                            LSouth09.Content = d.ToString();
                         }
                         SaveLabel = null;
                         mainViewModel.StatusOfExecution = FileOperation.SaveSetFile(mainViewModel.SettingsAppView);
