@@ -7,12 +7,12 @@ namespace Reskilling_Panel
     /// </summary>
     public partial class SettingsWindow : Window
     {
-        public SettingsAppView CachedSettings { get; protected set; }
+        public SettingsViewModel CachedSettings { get; protected set; }
 
-        public SettingsWindow(SettingsAppView settingsAppView)
+        public SettingsWindow(SettingsViewModel settingsAppView)
         {
             InitializeComponent();
-            CachedSettings = (SettingsAppView)settingsAppView.Clone();
+            CachedSettings = (SettingsViewModel)settingsAppView.Clone();
             this.DataContext = CachedSettings;
         }
 

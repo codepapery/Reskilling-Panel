@@ -8,30 +8,30 @@ namespace Reskilling_Panel
 {
     public static class FileOperation
     {
-        public static SettingsAppView LoadingSetFile()
+        public static SettingsViewModel LoadingSetFile()
         {
-            XmlSerializer formatter = new XmlSerializer(typeof(SettingsAppView));
-            SettingsAppView set;
+            XmlSerializer formatter = new XmlSerializer(typeof(SettingsViewModel));
+            SettingsViewModel set;
             try
             {
                 using (FileStream fs = new FileStream("Reskilling.xml", FileMode.OpenOrCreate))
                 {
-                    set = (SettingsAppView)formatter.Deserialize(fs);
+                    set = (SettingsViewModel)formatter.Deserialize(fs);
                 }
                 return set;
             }
             catch (InvalidOperationException)
             {
-                set = new SettingsAppView(true);
+                set = new SettingsViewModel(true);
                 SaveSetFile(set);
                 return set;
             }
 
         }
 
-        public static string SaveSetFile(SettingsAppView set)
+        public static string SaveSetFile(SettingsViewModel set)
         {
-            XmlSerializer formatter = new XmlSerializer(typeof(SettingsAppView));
+            XmlSerializer formatter = new XmlSerializer(typeof(SettingsViewModel));
             using (FileStream fs = new FileStream("Reskilling.xml", FileMode.Create))
             {
                 formatter.Serialize(fs, set);
@@ -39,7 +39,7 @@ namespace Reskilling_Panel
             return "Настройки сохранены в файл: Reskilling.xml";
         }
 
-        public static int GetLastUpdateFileInMinutes(string filename)
+        public static string GetLastUpdateFileInMinutes(string filename)
         {
             string fullPath = Path.GetFullPath(filename);
             string dateSavedValue = "";
@@ -56,12 +56,12 @@ namespace Reskilling_Panel
             }
             catch (ShellException)
             {
-                return -1;
+                return "-1";
             }
             DateTime lastSave = DateTime.Parse(dateSavedValue);
             DateTime current = DateTime.Now;
             TimeSpan lastUpdate = current - lastSave;
-            return (int)lastUpdate.TotalMinutes;
+            return ((int)lastUpdate.TotalMinutes).ToString();
         }
     }
 }

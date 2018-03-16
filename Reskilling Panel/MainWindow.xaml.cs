@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Threading;
 
 namespace Reskilling_Panel
 {
@@ -23,36 +22,16 @@ namespace Reskilling_Panel
             CollectionViewSource cvsWrk = (CollectionViewSource)this.Resources["cvsWorkers"];
             mainViewModel = new MainViewModel(cvsWrk, _workers);
             this.DataContext = mainViewModel;
-            
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
-            LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
-            LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
-
-            DispatcherTimer dtimer = new DispatcherTimer();
-            dtimer.Tick += new EventHandler(DispatcherTimer_Tick);
-            dtimer.Interval = new TimeSpan(0, 0, 10);
-            dtimer.Start();
-        }
-
-        private void DispatcherTimer_Tick(object sender, EventArgs e)
-        {
-            int minutesFile1 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgTeam29FileName);
-            int minutesFile2 = FileOperation.GetLastUpdateFileInMinutes(mainViewModel.SettingsAppView.AgentSkillFileName);
-            LLastUpdateMinute1.Content = minutesFile1.ToString() + " минут назад";
-            LLastUpdateMinute2.Content = minutesFile2.ToString() + " минут назад";
         }
 
         private void CB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            ComboBox cmb = e.Source as ComboBox;
-            if (cmb != null) cmb.Text = null;
+            if (e.Source is ComboBox cmb) cmb.Text = null;
         }
 
         private void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            Label label = e.Source as Label;
-            if (label != null)
+            if (e.Source is Label label)
                 if (EditValueDirection == null)
                 {
                     object RowPos = label.GetValue(Grid.RowProperty);
@@ -60,10 +39,12 @@ namespace Reskilling_Panel
                     SaveLabel = label;
                     idxRowChanged = (int)RowPos - 1;
                     idxColumnChanged = (int)ColPos;
-                    EditValueDirection = new TextBox();
-                    EditValueDirection.Margin = new Thickness(5, 5, 5, 5);
-                    EditValueDirection.VerticalContentAlignment = VerticalAlignment.Center;
-                    EditValueDirection.Name = "TBLabel";
+                    EditValueDirection = new TextBox
+                    {
+                        Margin = new Thickness(5, 5, 5, 5),
+                        VerticalContentAlignment = VerticalAlignment.Center,
+                        Name = "TBLabel"
+                    };
                     EditValueDirection.KeyUp += TextBox_KeyUp;
                     EditValueDirection.PreviewTextInput += TextValidation;
                     Grid4Label.Children.Add(EditValueDirection);
@@ -119,17 +100,6 @@ namespace Reskilling_Panel
         private void TextValidation(object sender, TextCompositionEventArgs e)
         {
             e.Handled = !new Regex("^[0-9]").IsMatch(e.Text);
-        }
-
-        private void RadioButton_Checked(object sender, RoutedEventArgs e)
-        {
-            RadioButton radioButton = e.Source as RadioButton;
-            if (radioButton.Name == "RBDay")
-            {
-                if (RBEvening != null) RBEvening.IsChecked = false;
-            }
-            else
-                RBDay.IsChecked = false;
         }
     }
 }

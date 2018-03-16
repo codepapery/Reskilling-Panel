@@ -1,164 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Threading;
 using System.Xml.Serialization;
 
 namespace Reskilling_Panel
 {
-    [Serializable]
-    public class SettingsAppView : INotifyPropertyChanged, ICloneable
-    {
-        private string _ScheduleFileName;
-        public string ScheduleFileName
-        {
-            get { return _ScheduleFileName; }
-            set
-            {
-                _ScheduleFileName = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _ScheduleNameContentList;
-        public string ScheduleNameContentList
-        {
-            get { return _ScheduleNameContentList; }
-            set
-            {
-                _ScheduleNameContentList = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _StatisticaFileName;
-        public string StatisticaFileName
-        {
-            get { return _StatisticaFileName; }
-            set
-            {
-                _StatisticaFileName = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _ST_NameContentList;
-        public string ST_NameContentList
-        {
-            get { return _ST_NameContentList; }
-            set
-            {
-                _ST_NameContentList = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _ST_LeaningList;
-        public string ST_LeaningList
-        {
-            get { return _ST_LeaningList; }
-            set
-            {
-                _ST_LeaningList = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _AgentSkillFileName;
-        public string AgentSkillFileName
-        {
-            get { return _AgentSkillFileName; }
-            set
-            {
-                _AgentSkillFileName = value;
-                OnPropertyChanged();
-            }
-        }
-        private string _AgTeam29FileName;
-        public string AgTeam29FileName
-        {
-            get { return _AgTeam29FileName; }
-            set
-            {
-                _AgTeam29FileName = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ObservableCollection<string> RecommendedNumberOfWorkerDay { get; set; }
-        public ObservableCollection<string> RecommendedNumberOfWorkerEvening { get; set; }
-
-        public SettingsAppView()
-        {
-            ScheduleFileName = "График 09.xlsx";
-            ScheduleNameContentList = "График$";
-            StatisticaFileName = "Статистика дня_.xlsx";
-            ST_NameContentList = "Списки$";
-            ST_LeaningList = "Обучение$";
-            AgentSkillFileName = "AGentSkillRT.xlsx";
-            AgTeam29FileName = "agTeam29.xlsx";
-
-            RecommendedNumberOfWorkerDay = new ObservableCollection<string>();
-            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>();
-        }
-
-        public SettingsAppView(bool firstrun = false)
-        {
-            ScheduleFileName = "График 09.xlsx";
-            ScheduleNameContentList = "График$";
-            StatisticaFileName = "Статистика дня_.xlsx";
-            ST_NameContentList = "Списки$";
-            ST_LeaningList = "Обучение$";
-            AgentSkillFileName = "AGentSkillRT.xlsx";
-            AgTeam29FileName = "agTeam29.xlsx";
-
-            RecommendedNumberOfWorkerDay = new ObservableCollection<string>
-            {
-                "10", "-1", "10", "15", "10", "-1", "10", "-1", "10", "-1", "15", "-1", "14", "15"
-            };
-            RecommendedNumberOfWorkerEvening = new ObservableCollection<string>
-            {
-                "9", "20", "9", "15", "9", "15", "9", "16", "9", "18", "12", "25", "6", "8"
-            };
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = "")
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public object Clone()
-        {
-            return this.MemberwiseClone();
-        }
-
-        public Dictionary<string, List<string>> ConvertSettingsToDictionary()
-        {
-            Dictionary<string, List<string>> dictionary = new Dictionary<string, List<string>>
-            {
-                [ScheduleFileName] = new List<string>
-                {
-                    ScheduleNameContentList
-                },
-                [StatisticaFileName] = new List<string>
-                {
-                    ST_NameContentList,
-                    ST_LeaningList
-                },
-                [AgentSkillFileName] = new List<string>
-                {
-                    ""
-                },
-                [AgTeam29FileName] = new List<string>
-                {
-                    ""
-                }
-            };
-            return dictionary;
-        }
-    }
-
     public class MainViewModel : INotifyPropertyChanged
     {
         private Workers _workers;
@@ -166,11 +18,15 @@ namespace Reskilling_Panel
         private Stack<int> stackFilter;
         private int IndexToSkip = -1;
 
-        private SettingsAppView _settingsAppView;
+        private SettingsViewModel _settingsAppView;
         private string _statusOfExecution;
         private string _selectedDate;
+        private string _lastUpdateForAgTeam29FileName;
+        private string _lastUpdateForAgentSkillFileName;
         private bool _enableShowWorkersMenuItem;
         private bool _enableUpdateMenuItem;
+        private bool _checkRadioButtonDay;
+        private bool _checkRadioButtonEvening;
         private RelayCommand _selectedMenuItemCommand;
         private RelayCommand _checkedFilterElementCommand;
         private RelayCommand _doubleLeftClickCommand;
@@ -227,6 +83,24 @@ namespace Reskilling_Panel
                 OnPropertyChanged();
             }
         }
+        public bool CheckRadioButtonDay
+        {
+            get { return _checkRadioButtonDay; }
+            set
+            {
+                _checkRadioButtonDay = value;
+                OnPropertyChanged();
+            }
+        }
+        public bool CheckRadioButtonEvening
+        {
+            get { return _checkRadioButtonEvening; }
+            set
+            {
+                _checkRadioButtonEvening = value;
+                OnPropertyChanged();
+            }
+        }
         public string StatusOfExecution
         {
             get { return _statusOfExecution; }
@@ -236,7 +110,25 @@ namespace Reskilling_Panel
                 OnPropertyChanged();
             }
         }
-        public SettingsAppView SettingsAppView
+        public string LastUpdateForAgTeam29FileName
+        {
+            get { return _lastUpdateForAgTeam29FileName; }
+            set
+            {
+                _lastUpdateForAgTeam29FileName = value;
+                OnPropertyChanged();
+            }
+        }
+        public string LastUpdateForAgentSkillFileName
+        {
+            get { return _lastUpdateForAgentSkillFileName; }
+            set
+            {
+                _lastUpdateForAgentSkillFileName = value;
+                OnPropertyChanged();
+            }
+        }
+        public SettingsViewModel SettingsAppView
         {
             get { return _settingsAppView; }
             set
@@ -269,6 +161,13 @@ namespace Reskilling_Panel
             };
             cvsWrk = viewSource;
             cvsWrk.Filter += OnViewSourceFilter;
+            CheckRadioButtonDay = true;
+            CheckRadioButtonEvening = false;
+
+            DispatcherTimer dtimer = new DispatcherTimer();
+            dtimer.Tick += new EventHandler(OnDispatcherTimer);
+            dtimer.Interval = new TimeSpan(0, 0, 10);
+            dtimer.Start();
         }
 
         private void ApplyNewFilter()
@@ -279,7 +178,19 @@ namespace Reskilling_Panel
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
+            if (propertyName == "CheckRadioButtonEvening")
+            {
+                if (CheckRadioButtonEvening) CheckRadioButtonDay = false;
+            }
+            else if (propertyName == "CheckRadioButtonDay")
+                if (CheckRadioButtonDay) CheckRadioButtonEvening = false;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private void OnDispatcherTimer(object sender, EventArgs e)
+        {
+            LastUpdateForAgTeam29FileName = FileOperation.GetLastUpdateFileInMinutes(SettingsAppView.AgTeam29FileName);
+            LastUpdateForAgentSkillFileName = FileOperation.GetLastUpdateFileInMinutes(SettingsAppView.AgentSkillFileName);
         }
 
         private void OnViewSourceFilter(object sender, FilterEventArgs e)
@@ -470,7 +381,7 @@ namespace Reskilling_Panel
                     settingsWindow.ShowDialog();
                     if (settingsWindow.DialogResult == true)
                     {
-                        SettingsAppView = (SettingsAppView)settingsWindow.CachedSettings.Clone();
+                        SettingsAppView = (SettingsViewModel)settingsWindow.CachedSettings.Clone();
                         StatusOfExecution = FileOperation.SaveSetFile(SettingsAppView);
                     }
                     break;
